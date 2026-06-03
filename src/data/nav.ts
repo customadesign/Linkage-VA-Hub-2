@@ -44,7 +44,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: 'Cross-Border Payments', href: '/payments', icon: 'globe' },
       { label: 'Community', href: '/employer', icon: 'community' },
-      { label: 'About', href: '/employer', icon: 'info' },
+      { label: 'About', href: '/about', icon: 'info' },
       { label: 'Blockchain-Backed Records', href: '/verify', icon: 'blocks' },
       { label: 'Resources', href: '/employer', icon: 'folder' },
     ],
@@ -93,7 +93,7 @@ export const footerColumns = [
     heading: 'Community',
     links: [
       { label: 'Mission', href: '/employer' },
-      { label: 'About', href: '/employer' },
+      { label: 'About', href: '/about' },
       { label: 'Resources', href: '/employer' },
       { label: 'Contact', href: '/employer' },
     ],

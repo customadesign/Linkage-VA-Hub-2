@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+// Trust mini-flow — kept consistent with /payments (Discover → Agree → Fund → Work → Approve → Release).
+const flow = ['Discover', 'Agree', 'Fund', 'Work', 'Approve', 'Release'];
+
+const vaPoints = [
+  'Paid in dollar-denominated stablecoin — no remittance fees eating your pay.',
+  'Funds are locked in escrow before you start, so you know the work is real.',
+  'Instant payout the moment your work is approved — no 3–5 day wire wait.',
+];
+
+const employerPoints = [
+  'Your money sits in escrow and only releases when you approve the work.',
+  'Spending caps keep every engagement inside the budget you agreed.',
+  'Built-in dispute protection on every time entry and deliverable.',
+];
+
+const team = [
+  { src: '/images/about/about-08.jpg', alt: 'Linkage virtual assistant portrait', w: 1600, h: 1066 },
+  { src: '/images/about/about-09.jpg', alt: 'Linkage virtual assistant portrait', w: 1600, h: 1066 },
+  { src: '/images/about/about-10.jpg', alt: 'Linkage virtual assistant portrait', w: 1600, h: 1066 },
+  { src: '/images/about/about-11.jpg', alt: 'Linkage virtual assistant portrait', w: 1600, h: 1066 },
+  { src: '/images/about/about-12.jpg', alt: 'Linkage team member working in the Angeles City office', w: 1200, h: 1600 },
+  { src: '/images/about/about-13.jpg', alt: 'Linkage team collaborating in the Angeles City office', w: 1200, h: 1600 },
+  { src: '/images/about/about-14.jpg', alt: 'Linkage team member at a workstation in Angeles City', w: 1200, h: 1600 },
+  { src: '/images/about/about-05.jpg', alt: 'Linkage team at work in the Angeles City office', w: 1600, h: 1200 },
+];
+---
+
+<BaseLayout
+  title="About Us | Linkage VA Hub"
+  description="Linkage VA Hub bridges Western businesses with world-class Filipino virtual assistants — backed by fast, escrow-protected cross-border payments that protect both sides."
+>
+  <!-- HERO -->
+  <section class="ab-hero">
+    <div class="container ab-hero-grid">
+      <div class="ab-hero-copy">
+        <span class="ab-eyebrow"><Icon name="globe" size={16} /> About Linkage VA Hub</span>
+        <h1>Bridging Western businesses with world-class Filipino virtual assistants</h1>
+        <p class="ab-hero-sub">
+          We make it simple to hire, work with, and pay exceptional Filipino talent across borders —
+          so growing companies get the support they need and skilled VAs get paid quickly and securely.
+        </p>
+        <div class="ab-hero-cta">
+          <a class="btn btn-primary" href="/post-a-job">Hire a VA</a>
+          <a class="btn btn-outline" href="/find-a-job">Find Work</a>
+        </div>
+      </div>
+      <div class="ab-hero-media">
+        <img
+          src="/images/about/about-01.jpg"
+          alt="The Linkage team putting their hands in together"
+          width="1600"
+          height="1066"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR VISION -->
+  <section class="section ab-vision">
+    <div class="container ab-vision-grid">
+      <div class="ab-vision-media">
+        <img
+          src="/images/about/about-02.jpg"
+          alt="Linkage team members celebrating together"
+          width="1600"
+          height="1066"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="ab-vision-copy">
+        <span class="ab-eyebrow ab-eyebrow-soft"><Icon name="bolt" size={16} /> Our vision</span>
+        <h2>Talent shouldn't be limited by borders</h2>
+        <p>
+          Linkage VA Hub exists to make it easy for Western customers to hire virtual assistants
+          through one trusted platform — with cross-border payments that just work. The vision is
+          simple: a Western business finds the right person in the Philippines, agrees on the work,
+          and pays with confidence.
+        </p>
+        <p>
+          The VA gets paid quickly and securely, and the employer is protected too — because funds
+          move through an escrow system that only releases money once approved work is delivered.
+          Warm, fair, and built for the long term on both sides of the world.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE PROTECT BOTH SIDES -->
+  <section class="section ab-protect">
+    <div class="container">
+      <div class="ab-head">
+        <span class="ab-eyebrow ab-eyebrow-soft"><Icon name="shield" size={16} /> Protected both ways</span>
+        <h2>How we protect both sides</h2>
+        <p>One escrow flow, two people looked after — the VA who does the work and the employer who funds it.</p>
+      </div>
+
+      <div class="ab-protect-grid">
+        <div class="ab-protect-card">
+          <span class="ab-protect-ico"><Icon name="headset" size={24} /></span>
+          <h3>For virtual assistants</h3>
+          <ul>
+            {vaPoints.map((p) => (
+              <li><Icon name="check" size={17} /> {p}</li>
+            ))}
+          </ul>
+          <a class="btn btn-outline btn-sm" href="/find-a-job">Find VA Work</a>
+        </div>
+
+        <div class="ab-protect-card ab-protect-card-alt">
+          <span class="ab-protect-ico"><Icon name="briefcase" size={24} /></span>
+          <h3>For employers</h3>
+          <ul>
+            {employerPoints.map((p) => (
+              <li><Icon name="check" size={17} /> {p}</li>
+            ))}
+          </ul>
+          <a class="btn btn-outline btn-sm" href="/post-a-job">Post a Job</a>
+        </div>
+      </div>
+
+      <div class="ab-flow">
+        <span class="ab-flow-label"><Icon name="lock" size={15} /> Funds release only on approved work</span>
+        <ol class="ab-flow-steps">
+          {flow.map((step, i) => (
+            <li class="ab-flow-step">
+              <span class="ab-flow-num">{i + 1}</span>{step}
+            </li>
+          ))}
+        </ol>
+        <a class="ab-flow-link" href="/payments">See how cross-border payments work →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR TEAM -->
+  <section class="section ab-team">
+    <div class="container">
+      <div class="ab-head">
+        <span class="ab-eyebrow ab-eyebrow-soft"><Icon name="users" size={16} /> Our team</span>
+        <h2>The people behind Linkage</h2>
+        <p>A growing team of virtual assistants and support staff based in Angeles City, Philippines.</p>
+      </div>
+      <div class="ab-team-grid">
+        {team.map((photo) => (
+          <figure class="ab-team-tile">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.w}
+              height={photo.h}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT CTA -->
+  <section class="ab-cta">
+    <div class="container ab-cta-grid">
+      <div class="ab-cta-card">
+        <h2>Ready to hire a VA?</h2>
+        <p>Post a role and meet vetted Filipino virtual assistants, with escrow-protected payments built in.</p>
+        <a class="btn btn-primary" href="/post-a-job">Hire a VA</a>
+      </div>
+      <div class="ab-cta-card ab-cta-card-va">
+        <h2>Looking for work?</h2>
+        <p>Join Linkage as a virtual assistant and get paid quickly, securely, and fairly — every time.</p>
+        <a class="btn btn-outline ab-cta-outline" href="/find-a-job">Find Work</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ab-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    border-radius: var(--radius-pill); padding: 7px 14px;
+    font-size: 13px; font-weight: 600; margin-bottom: 18px;
+  }
+  .ab-eyebrow-soft { background: var(--color-primary-soft); color: var(--color-primary); border: 1px solid transparent; }
+
+  /* HERO */
+  .ab-hero {
+    background: linear-gradient(135deg, #1f8ed1 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+    color: #fff; padding: 72px 0 64px;
+  }
+  .ab-hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+  .ab-hero .ab-eyebrow { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
+  .ab-hero h1 { color: #fff; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 18px; }
+  .ab-hero-sub { color: rgba(255, 255, 255, 0.92); font-size: 17px; max-width: 540px; margin: 0 0 28px; }
+  .ab-hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ab-hero .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+  .ab-hero .btn-outline:hover { background: #fff; color: var(--color-primary); border-color: #fff; }
+  .ab-hero-media img {
+    width: 100%; height: auto; display: block; border-radius: var(--radius-lg);
+    box-shadow: 0 24px 50px rgba(8, 41, 70, 0.35); object-fit: cover;
+  }
+
+  /* VISION */
+  .ab-vision-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+  .ab-vision-media img {
+    width: 100%; height: auto; display: block; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card); object-fit: cover;
+  }
+  .ab-vision-copy h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 16px; }
+  .ab-vision-copy p { color: var(--color-text-muted); font-size: 16px; margin: 0 0 16px; }
+  .ab-vision-copy p:last-child { margin-bottom: 0; }
+
+  /* SECTION HEAD */
+  .ab-head { text-align: center; max-width: 660px; margin: 0 auto 40px; }
+  .ab-head .ab-eyebrow { margin-bottom: 14px; }
+  .ab-head h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 12px; }
+  .ab-head p { color: var(--color-text-muted); font-size: 16px; margin: 0; }
+
+  /* PROTECT */
+  .ab-protect { background: var(--color-bg-alt); }
+  .ab-protect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ab-protect-card {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    padding: 32px 30px; box-shadow: var(--shadow-soft);
+  }
+  .ab-protect-card-alt { background: var(--color-primary-soft); border-color: transparent; }
+  .ab-protect-ico {
+    width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+    background: var(--color-primary); color: #fff; margin-bottom: 18px;
+  }
+  .ab-protect-card h3 { font-size: 20px; margin: 0 0 18px; }
+  .ab-protect-card ul { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 13px; }
+  .ab-protect-card li { display: flex; gap: 10px; font-size: 14.5px; color: var(--color-text); }
+  .ab-protect-card li :global(svg) { color: var(--color-primary); flex: none; margin-top: 2px; }
+
+  .ab-flow {
+    margin-top: 28px; background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+    padding: 26px 28px; text-align: center;
+  }
+  .ab-flow-label {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600;
+    color: var(--color-text-muted); margin-bottom: 16px;
+  }
+  .ab-flow-label :global(svg) { color: var(--color-primary); flex: none; }
+  .ab-flow-steps {
+    list-style: none; margin: 0 0 18px; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+  }
+  .ab-flow-step {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--color-primary-soft); color: var(--color-primary);
+    border-radius: var(--radius-pill); padding: 8px 16px 8px 8px; font-weight: 600; font-size: 14px;
+  }
+  .ab-flow-num {
+    width: 22px; height: 22px; flex: none; border-radius: 50%;
+    background: var(--color-primary); color: #fff; font-size: 12px;
+    display: grid; place-items: center;
+  }
+  .ab-flow-link { font-weight: 600; font-size: 14.5px; color: var(--color-primary); }
+  .ab-flow-link:hover { text-decoration: underline; }
+
+  /* TEAM */
+  .ab-team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .ab-team-tile { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); background: var(--color-bg-alt); }
+  .ab-team-tile img {
+    width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+  }
+
+  /* SPLIT CTA */
+  .ab-cta { padding: 0 0 64px; }
+  .ab-cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ab-cta-card {
+    border-radius: var(--radius-lg); padding: 44px 40px; text-align: center;
+    background: var(--color-primary-soft);
+  }
+  .ab-cta-card-va { background: var(--color-dark-900); }
+  .ab-cta-card h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 12px; }
+  .ab-cta-card p { color: var(--color-text-muted); font-size: 15.5px; margin: 0 0 24px; }
+  .ab-cta-card-va h2 { color: #fff; }
+  .ab-cta-card-va p { color: var(--color-grey-600); }
+  .ab-cta-outline { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+  .ab-cta-outline:hover { background: #fff; color: var(--color-dark-900); border-color: #fff; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .ab-hero-grid, .ab-vision-grid, .ab-protect-grid, .ab-cta-grid { grid-template-columns: 1fr; gap: 32px; }
+    .ab-vision-media { order: -1; }
+    .ab-team-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .ab-hero { padding: 52px 0 44px; }
+    .ab-team-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  }
+</style>
