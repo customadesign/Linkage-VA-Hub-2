@@ -4,8 +4,12 @@ import Icon from '../components/Icon.astro';
 import VACard from '../components/VACard.astro';
 import JobCard from '../components/JobCard.astro';
 import { homeVas } from '../data/vas';
-import { jobs } from '../data/jobs';
+import { jobListings } from '../data/marketplace';
 import { howItWorks, valueProps, stats, testimonial, popularSearches } from '../data/home';
+
+// "Jobs Available Now" shows the first six canonical listings (2×3 grid),
+// each linking to its real /job/[slug] detail page.
+const homeJobs = jobListings.slice(0, 6);
 
 const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
 ---
@@ -110,7 +114,7 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         </div>
       </div>
       <div class="grid-3">
-        {jobs.map((job) => <JobCard job={job} />)}
+        {homeJobs.map((job) => <JobCard job={job} />)}
       </div>
     </div>
   </section>

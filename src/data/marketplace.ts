@@ -19,6 +19,7 @@ export interface JobListing {
   salary: string;
   experience: 'Entry Level' | 'Intermediate' | 'Expert Level';
   jobType: string;
+  payType: 'Hourly' | 'Monthly' | 'Fixed';
   category: string;
   postedAgo: string;
   location: string;
@@ -39,7 +40,7 @@ export interface JobListing {
 
 export const jobListings: JobListing[] = [
   {
-    slug: 'sample-job',
+    slug: 'executive-assistant-saudi-startup',
     title: 'Executive Assistant for Saudi Startup',
     company: 'Nimbus Ventures',
     companyType: 'Technology • Startup',
@@ -48,6 +49,7 @@ export const jobListings: JobListing[] = [
     salary: '$800 – $1,200 / mo',
     experience: 'Expert Level',
     jobType: 'Full-Time',
+    payType: 'Monthly',
     category: 'Executive Assistant',
     postedAgo: '2 days ago',
     location: 'Remote · Riyadh hours',
@@ -112,6 +114,7 @@ export const jobListings: JobListing[] = [
     salary: '$700 – $950 / mo',
     experience: 'Intermediate',
     jobType: 'Full-Time',
+    payType: 'Monthly',
     category: 'Customer Support',
     postedAgo: '3 days ago',
     location: 'Remote · US hours',
@@ -160,6 +163,7 @@ export const jobListings: JobListing[] = [
     salary: '$900 – $1,300 / mo',
     experience: 'Intermediate',
     jobType: 'Full-Time',
+    payType: 'Monthly',
     category: 'Social Media',
     postedAgo: '5 days ago',
     location: 'Remote · Flexible hours',
@@ -205,9 +209,10 @@ export const jobListings: JobListing[] = [
     companyType: 'Real Estate',
     logoColor: '#0DA678',
     workSetup: 'Remote',
-    salary: '$650 – $900 / mo',
+    salary: '$10 – $14 / hr',
     experience: 'Intermediate',
     jobType: 'Part-Time',
+    payType: 'Hourly',
     category: 'Bookkeeping',
     postedAgo: '1 week ago',
     location: 'Remote · US hours',
@@ -253,9 +258,10 @@ export const jobListings: JobListing[] = [
     companyType: 'Logistics',
     logoColor: '#F2994A',
     workSetup: 'Remote',
-    salary: '$500 – $700 / mo',
+    salary: '$6 – $9 / hr',
     experience: 'Entry Level',
     jobType: 'Full-Time',
+    payType: 'Hourly',
     category: 'Data Entry',
     postedAgo: '1 week ago',
     location: 'Remote · Flexible hours',
@@ -304,6 +310,7 @@ export const jobListings: JobListing[] = [
     salary: '$700 – $1,000 / mo',
     experience: 'Intermediate',
     jobType: 'Full-Time',
+    payType: 'Monthly',
     category: 'Lead Generation',
     postedAgo: '2 weeks ago',
     location: 'Remote · US hours',

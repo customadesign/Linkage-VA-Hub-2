@@ -1,9 +1,9 @@
 ---
-import type { Job } from '../data/jobs';
-interface Props { job: Job; }
+import type { JobListing } from '../data/marketplace';
+interface Props { job: JobListing; }
 const { job } = Astro.props;
 const visibleSkills = job.skills.slice(0, 3);
-const extra = job.skills.length > 3 ? job.skills.length - 3 : 3;
+const extra = job.skills.length - visibleSkills.length;
 ---
 <article class="job-card">
   <h3 class="job-title">{job.title}</h3>
@@ -11,12 +11,12 @@ const extra = job.skills.length > 3 ? job.skills.length - 3 : 3;
 
   <ul class="job-skills">
     {visibleSkills.map((s) => <li class="tag-grey">{s}</li>)}
-    <li class="tag-grey more">+{extra}</li>
+    {extra > 0 && <li class="tag-grey more">+{extra}</li>}
   </ul>
 
   <hr class="job-rule" />
 
-  <p class="job-desc">{job.description}</p>
+  <p class="job-desc">{job.summary}</p>
 
   <dl class="job-meta">
     <div>
@@ -25,19 +25,19 @@ const extra = job.skills.length > 3 ? job.skills.length - 3 : 3;
     </div>
     <div>
       <dt><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.6-2.5 1.6-2.5.7-2.5 1.7 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></dt>
-      <dd>{job.rate}</dd>
+      <dd>{job.salary}</dd>
     </div>
     <div>
       <dt><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></dt>
-      <dd>{job.commitment}</dd>
+      <dd>{job.jobType}</dd>
     </div>
     <div>
       <dt><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="1.7" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0"/><path d="M12 14l4-3"/></svg></dt>
-      <dd>{job.level}</dd>
+      <dd>{job.experience}</dd>
     </div>
   </dl>
 
-  <a class="btn btn-outline btn-block" href="/job/executive-assistant">View Details</a>
+  <a class="btn btn-outline btn-block" href={`/job/${job.slug}`}>View Details</a>
 </article>
 
 <style>
