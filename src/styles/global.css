@@ -171,6 +171,42 @@ p { margin: 0 0 1em; }
   .container, .container-wide { padding-inline: 18px; }
 }
 
+/* Listing pagination (markup also generated client-side, so styles live here
+   rather than in a scoped component) */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 44px;
+}
+.pagination[hidden] { display: none; }
+.pagination .page-num,
+.pagination .page-arrow {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-dark-900);
+  cursor: pointer;
+}
+.pagination .page-num:hover,
+.pagination .page-arrow:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.pagination .page-num.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.pagination .page-arrow[aria-disabled='true'] { opacity: 0.4; pointer-events: none; }
+
 /* ---------- Shared form components ---------- */
 .form-page { background: #fff; padding: 56px 0 76px; }
 .form-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }

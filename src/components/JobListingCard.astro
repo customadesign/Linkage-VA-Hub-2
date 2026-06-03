@@ -3,16 +3,47 @@ import type { JobListing } from '../data/marketplace';
 
 interface Props {
   job: JobListing;
+  order?: number;
 }
-const { job } = Astro.props;
+const { job, order = 0 } = Astro.props;
 const initials = job.company
   .split(' ')
   .map((w) => w[0])
   .slice(0, 2)
   .join('');
+
+const searchText = [
+  job.title,
+  job.company,
+  job.companyType,
+  job.summary,
+  ...job.categories,
+  ...job.skills,
+  ...job.description,
+]
+  .join(' ')
+  .toLowerCase();
+
+// Monthly-equivalent figure for the "Highest Salary" sort. Salaries mix
+// units ($/mo and $/hr), so hourly rates are scaled to ~160 hrs/month so the
+// sort compares like with like.
+const salaryTop = Math.max(
+  0,
+  ...(job.salary.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || ['0']).map(Number),
+);
+const salaryNum = /\/?\s*hr|hour/i.test(job.salary) ? salaryTop * 160 : salaryTop;
 ---
 
-<article class="job-card">
+<article
+  class="job-card"
+  data-listing-item
+  data-order={order}
+  data-text={searchText}
+  data-sort-salary={salaryNum}
+  data-f-category={job.category.toLowerCase()}
+  data-f-setup={job.workSetup.toLowerCase()}
+  data-f-level={job.experience.toLowerCase()}
+>
   <div class="job-main">
     <div class="job-logo" style={`--logo:${job.logoColor}`} aria-hidden="true">{initials}</div>
     <div class="job-head">

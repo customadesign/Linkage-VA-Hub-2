@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VaListingCard from '../components/VaListingCard.astro';
-import ListingPagination from '../components/ListingPagination.astro';
 import MarketplaceCta from '../components/MarketplaceCta.astro';
 import { vaCategoryOptions, vaRateOptions } from '../data/marketplace';
 import { vas as vaListings } from '../data/vas';
@@ -11,6 +10,7 @@ import { vas as vaListings } from '../data/vas';
   title="Find a Virtual Assistant — Linkage VA Hub"
   description="Browse skilled, vetted Filipino virtual assistants. Filter by specialty and rate, then view full profiles and hire."
 >
+  <div data-listing data-listing-page-size="6">
   <section class="listing-hero">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -23,27 +23,27 @@ import { vas as vaListings } from '../data/vas';
         Hand-picked, vetted VAs ready to help your business grow. Find the perfect match today.
       </p>
 
-      <form class="search-bar" role="search" onsubmit="event.preventDefault();">
+      <form class="search-bar" role="search">
         <span class="search-ico" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
         </span>
         <label class="sr-only" for="va-q">Search VAs by skill or role</label>
-        <input id="va-q" type="text" placeholder="Search by skill, role, or name" />
+        <input id="va-q" type="search" data-listing-search placeholder="Search by skill, role, or name" />
         <button type="submit" class="btn btn-primary search-btn">Search</button>
       </form>
 
       <div class="filters" role="group" aria-label="Filter virtual assistants">
         <label class="select">
           <span class="sr-only">Specialty</span>
-          <select>{vaCategoryOptions.map((o) => <option>{o}</option>)}</select>
+          <select aria-label="Filter by specialty" data-listing-filter="specialty" data-listing-param="specialty" data-listing-match="includes" data-listing-any="All Specialties">{vaCategoryOptions.map((o) => <option>{o}</option>)}</select>
         </label>
         <label class="select">
           <span class="sr-only">Rate</span>
-          <select>{vaRateOptions.map((o) => <option>{o}</option>)}</select>
+          <select aria-label="Filter by rate" data-listing-filter="rate" data-listing-param="rate" data-listing-match="rate" data-listing-any="Any Rate">{vaRateOptions.map((o) => <option>{o}</option>)}</select>
         </label>
-        <button type="button" class="btn btn-outline more-filters">
+        <button type="button" class="btn btn-outline more-filters" data-listing-reset>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-          Filters
+          Reset
         </button>
       </div>
     </div>
@@ -52,30 +52,41 @@ import { vas as vaListings } from '../data/vas';
   <section class="listing-body">
     <div class="container">
       <div class="results-head">
-        <h2 class="results-count">{vaListings.length} Virtual Assistants <span>available</span></h2>
+        <h2 class="results-count" aria-live="polite"><span data-listing-count>{vaListings.length}</span> Virtual Assistants <span>available</span></h2>
         <label class="sort">
           <span>Sort by:</span>
-          <select>
-            <option>Top Rated</option>
-            <option>Most Reviews</option>
-            <option>Lowest Rate</option>
+          <select aria-label="Sort virtual assistants" data-listing-sort>
+            <option data-sort-key="rating-desc">Top Rated</option>
+            <option data-sort-key="reviews-desc">Most Reviews</option>
+            <option data-sort-key="rate-asc">Lowest Rate</option>
+            <option data-sort-key="rate-desc">Highest Rate</option>
           </select>
         </label>
       </div>
 
-      <div class="va-grid">
-        {vaListings.map((va) => <VaListingCard va={va} />)}
+      <div class="va-grid" data-listing-items>
+        {vaListings.map((va, i) => <VaListingCard va={va} order={i} />)}
       </div>
 
-      <ListingPagination current={1} total={5} />
+      <p class="listing-empty" data-listing-empty hidden>
+        No virtual assistants match your search. <button type="button" class="link-btn" data-listing-reset>Clear filters</button> to see all VAs.
+      </p>
+
+      <nav class="pagination" aria-label="Pagination" data-listing-pagination hidden></nav>
     </div>
   </section>
+  </div>
 
   <MarketplaceCta
     heading="Ready to Build Your Dream Team?"
     subtext="Post a job and let qualified Filipino virtual assistants come to you."
   />
 </BaseLayout>
+
+<script>
+  import { initListingFilters } from '../scripts/listingFilter';
+  initListingFilters();
+</script>
 
 <style>
   .listing-hero {
@@ -174,6 +185,24 @@ import { vas as vaListings } from '../data/vas';
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
+  }
+
+  .listing-empty {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    padding: 48px 16px;
+    margin: 0;
+  }
+  .link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--color-primary);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
   }
 
   @media (max-width: 980px) {

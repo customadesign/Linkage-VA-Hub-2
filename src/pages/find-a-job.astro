@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JobListingCard from '../components/JobListingCard.astro';
-import ListingPagination from '../components/ListingPagination.astro';
 import MarketplaceCta from '../components/MarketplaceCta.astro';
 import {
   jobListings,
@@ -15,6 +14,7 @@ import {
   title="Find a Job — Linkage VA Hub"
   description="Browse remote virtual assistant jobs with global employers. Filter by category, work setup, and experience level."
 >
+  <div data-listing data-listing-page-size="5">
   <section class="listing-hero">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -27,27 +27,27 @@ import {
         Find meaningful remote work with vetted employers from around the world.
       </p>
 
-      <form class="search-bar" role="search" onsubmit="event.preventDefault();">
+      <form class="search-bar" role="search">
         <span class="search-ico" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
         </span>
         <label class="sr-only" for="job-q">Search jobs by title or keyword</label>
-        <input id="job-q" type="text" placeholder="Search jobs by title, skill, or keyword" />
+        <input id="job-q" type="search" data-listing-search placeholder="Search jobs by title, skill, or keyword" />
         <button type="submit" class="btn btn-primary search-btn">Search</button>
       </form>
 
       <div class="filters" role="group" aria-label="Filter jobs">
         <label class="select">
           <span class="sr-only">Category</span>
-          <select>{jobCategoryOptions.map((o) => <option>{o}</option>)}</select>
+          <select aria-label="Filter by category" data-listing-filter="category" data-listing-param="category" data-listing-any="All Categories">{jobCategoryOptions.map((o) => <option>{o}</option>)}</select>
         </label>
         <label class="select">
           <span class="sr-only">Work setup</span>
-          <select>{jobSetupOptions.map((o) => <option>{o}</option>)}</select>
+          <select aria-label="Filter by work setup" data-listing-filter="setup" data-listing-param="setup" data-listing-match="includes" data-listing-any="Any Setup">{jobSetupOptions.map((o) => <option>{o}</option>)}</select>
         </label>
         <label class="select">
           <span class="sr-only">Experience level</span>
-          <select>{jobLevelOptions.map((o) => <option>{o}</option>)}</select>
+          <select aria-label="Filter by experience level" data-listing-filter="level" data-listing-param="level" data-listing-any="Any Level">{jobLevelOptions.map((o) => <option>{o}</option>)}</select>
         </label>
       </div>
     </div>
@@ -56,27 +56,38 @@ import {
   <section class="listing-body">
     <div class="container">
       <div class="results-head">
-        <h2 class="results-count">Jobs Available <span>({jobListings.length})</span></h2>
+        <h2 class="results-count" aria-live="polite">Jobs Available (<span data-listing-count>{jobListings.length}</span>)</h2>
         <label class="sort">
           <span>Sort by:</span>
-          <select>
-            <option>Newest</option>
-            <option>Highest Salary</option>
-            <option>Most Relevant</option>
+          <select aria-label="Sort jobs" data-listing-sort>
+            <option data-sort-key="newest">Newest</option>
+            <option data-sort-key="salary-desc">Highest Salary</option>
+            <option data-sort-key="salary-asc">Lowest Salary</option>
+            <option data-sort-key="relevant">Most Relevant</option>
           </select>
         </label>
       </div>
 
-      <div class="job-list">
-        {jobListings.map((job) => <JobListingCard job={job} />)}
+      <div class="job-list" data-listing-items>
+        {jobListings.map((job, i) => <JobListingCard job={job} order={i} />)}
       </div>
 
-      <ListingPagination current={1} total={4} />
+      <p class="listing-empty" data-listing-empty hidden>
+        No jobs match your search. <button type="button" class="link-btn" data-listing-reset>Clear filters</button> to see all jobs.
+      </p>
+
+      <nav class="pagination" aria-label="Pagination" data-listing-pagination hidden></nav>
     </div>
   </section>
+  </div>
 
   <MarketplaceCta />
 </BaseLayout>
+
+<script>
+  import { initListingFilters } from '../scripts/listingFilter';
+  initListingFilters();
+</script>
 
 <style>
   .listing-hero {
@@ -172,6 +183,24 @@ import {
   .sort select { position: relative; padding-right: 34px; }
 
   .job-list { display: flex; flex-direction: column; gap: 18px; }
+
+  .listing-empty {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    padding: 48px 16px;
+    margin: 0;
+  }
+  .link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--color-primary);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
 
   @media (max-width: 560px) {
     .search-bar { flex-wrap: wrap; border-radius: var(--radius-lg); }

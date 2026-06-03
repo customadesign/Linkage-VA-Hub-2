@@ -3,12 +3,29 @@ import type { VA } from '../data/vas';
 
 interface Props {
   va: VA;
+  order?: number;
 }
-const { va } = Astro.props;
+const { va, order = 0 } = Astro.props;
 const full = Math.round(va.rating);
+
+const searchText = [va.name, va.role, va.bio, ...va.skills, ...va.highlights]
+  .join(' ')
+  .toLowerCase();
+const specialtyText = [va.role, ...va.skills, ...va.highlights]
+  .join(' ')
+  .toLowerCase();
 ---
 
-<article class="va-card">
+<article
+  class="va-card"
+  data-listing-item
+  data-order={order}
+  data-text={searchText}
+  data-f-specialty={specialtyText}
+  data-sort-rate={va.rate}
+  data-sort-rating={va.rating}
+  data-sort-reviews={va.reviews}
+>
   <button type="button" class="va-save" aria-label={`Save ${va.name}`}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
   </button>
