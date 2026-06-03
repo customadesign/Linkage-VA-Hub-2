@@ -5,6 +5,9 @@
 // The source directory does not expose real rates, ratings/reviews, or video
 // durations through its public data path, so those fields remain absent.
 
+import { certificatesForVa, toVerifiedRecord, type CertificateDetail } from './certificates';
+import type { VerifiedCert } from './assessments';
+
 export interface ProfileStat {
   icon: string;
   label: string;
@@ -38,12 +41,10 @@ export interface Review {
   text: string;
 }
 
-export interface Certification {
-  title: string;
-  issuer: string;
-  completed: string;
-  description: string;
-}
+// Certifications are derived deterministically (see ./certificates) since the
+// source directory does not expose them; CertificateDetail carries everything
+// the cert list, branded certificate, and /verify page need.
+export type Certification = CertificateDetail;
 
 export interface RatingBar {
   stars: number;
@@ -120,6 +121,7 @@ function build(s: VaSource): VA {
   const badges = s.verified ? ['Linkage Certified', 'Verified Profile'] : ['Linkage Certified'];
   return {
     ...s,
+    certifications: certificatesForVa({ vaNumber: s.vaNumber, role: s.role, skills: s.skills }),
     rateRange,
     badges,
     stats: [
@@ -8828,4 +8830,17 @@ export function profileTabs(slug: string): ProfileTab[] {
     { key: 'reviews', label: 'Reviews', href: `${base}/reviews/` },
     { key: 'certificate', label: 'Certifications', href: `${base}/certificate/` },
   ];
+}
+
+// Look up a single derived certificate by VA slug + certificate ID.
+export function getCertificate(slug: string, certId: string): Certification | undefined {
+  const va = getVa(slug);
+  if (!va) return undefined;
+  const q = certId.trim().toUpperCase();
+  return va.certifications.find((c) => c.certId.toUpperCase() === q);
+}
+
+// Every VA certificate mapped to the /verify record shape (holder = VA number).
+export function allCertificateRecords(): VerifiedCert[] {
+  return vas.flatMap((v) => v.certifications.map((c) => toVerifiedRecord(v.vaNumber, c)));
 }

@@ -11,17 +11,7 @@ const { va } = Astro.props as { va: VA };
 const certSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="11" rx="2"/><circle cx="12" cy="9" r="2.4"/><path d="M9.5 13l-1 7.5 3.5-2 3.5 2-1-7.5"/></svg>';
 const shieldSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
 
-// UI-first mock blockchain data — deterministic per cert so it stays stable
-// between builds. No real web3 integration yet; minting is wired later.
-const hex = '0123456789abcdef';
-function mockToken(seed: string, i: number) {
-  let h = 0;
-  for (let j = 0; j < seed.length; j++) h = (h * 31 + seed.charCodeAt(j)) >>> 0;
-  const token = 4000 + ((h + i * 137) % 1800);
-  const a = hex[(h >> 4) & 15] + hex[h & 15];
-  const b = hex[(h >> 8) & 15] + hex[(h >> 12) & 15];
-  return { token, addr: `0x${a}…${b}${i}` };
-}
+const shortAddr = (c: string) => `${c.slice(0, 6)}…${c.slice(-4)}`;
 ---
 
 <ProfileLayout va={va} active="certificate" title={`${va.name} — Certifications | Linkage VA Hub`}>
@@ -30,29 +20,26 @@ function mockToken(seed: string, i: number) {
     <a class="pf-cert-verifylink" href="/verify">Verify these certificates →</a>
   </div>
 
-  {va.certifications.map((c, i) => {
-    const t = mockToken(c.title, i);
-    return (
-      <div class="pf-entry">
-        <div class="pf-cert-head">
-          <span class="pf-cert-ico"><Fragment set:html={certSvg} /></span>
-          <div class="pf-cert-body">
-            <p class="pf-entry-title">{c.title}</p>
-            <p class="pf-cert-meta">{c.issuer} · {c.completed}</p>
-            <p>{c.description}</p>
-            <p class="pf-cert-chain">
-              <Fragment set:html={shieldSvg} />
-              Issued on Polygon · Token #{t.token} · {t.addr}
-            </p>
-          </div>
-          <div class="pf-cert-actions">
-            <a class="pf-cert-link" href="/verify">View Certificate</a>
-            <span class="pf-cert-nft"><Fragment set:html={shieldSvg} /> NFT-Verified</span>
-          </div>
+  {va.certifications.map((c) => (
+    <div class="pf-entry">
+      <div class="pf-cert-head">
+        <span class="pf-cert-ico"><Fragment set:html={certSvg} /></span>
+        <div class="pf-cert-body">
+          <p class="pf-entry-title">{c.title}</p>
+          <p class="pf-cert-meta">{c.issuer} · {c.completed} · {c.certId}</p>
+          <p>{c.description}</p>
+          <p class="pf-cert-chain">
+            <Fragment set:html={shieldSvg} />
+            Issued on {c.chain} · Token #{c.tokenId} · {shortAddr(c.contract)}
+          </p>
+        </div>
+        <div class="pf-cert-actions">
+          <a class="pf-cert-link" href={`/va-profile/${va.slug}/certificate/${c.certId}/`}>View Certificate</a>
+          <span class="pf-cert-nft"><Fragment set:html={shieldSvg} /> NFT-Verified</span>
         </div>
       </div>
-    );
-  })}
+    </div>
+  ))}
 </ProfileLayout>
 
 <style is:global>

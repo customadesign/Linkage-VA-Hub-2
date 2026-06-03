@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Icon from '../../../../components/Icon.astro';
+import { vas, type VA, type Certification } from '../../../../data/vas';
+
+export function getStaticPaths() {
+  return vas.flatMap((va) =>
+    va.certifications.map((cert) => ({
+      params: { slug: va.slug, certId: cert.certId },
+      props: { va, cert },
+    })),
+  );
+}
+
+const { va, cert } = Astro.props as { va: VA; cert: Certification };
+
+const verifyUrl = `/verify?id=${encodeURIComponent(cert.certId)}`;
+const shortContract = `${cert.contract.slice(0, 8)}…${cert.contract.slice(-6)}`;
+const shortTx = `${cert.txHash.slice(0, 10)}…${cert.txHash.slice(-8)}`;
+const bandClass = `cd-band cd-band-${cert.scoreBand.toLowerCase()}`;
+---
+
+<BaseLayout
+  title={`${cert.title} — ${cert.certId} | Linkage VA Hub`}
+  description={`Branded Linkage certificate ${cert.certId} awarded to ${va.vaNumber} for the ${cert.title}. Blockchain-backed and independently verifiable.`}
+>
+  <section class="cd-page">
+    <div class="container">
+      <nav class="cd-breadcrumb">
+        <a href={`/va-profile/${va.slug}/certificate/`}>&larr; Back to {va.vaNumber}’s certifications</a>
+      </nav>
+
+      <!-- The credential document -->
+      <article class="cd-cert" id="certificate">
+        <div class="cd-frame">
+          <div class="cd-watermark" aria-hidden="true"><Icon name="shield" size={420} /></div>
+
+          <header class="cd-head">
+            <img class="cd-logo" src="/brand/linkage-logo.png" alt="Linkage" height="38" />
+            <span class="cd-eyebrow">Certificate of Achievement</span>
+          </header>
+
+          <div class="cd-body">
+            <p class="cd-presented">This certifies that</p>
+            <p class="cd-recipient">{va.vaNumber}</p>
+            <p class="cd-presented">has successfully completed the</p>
+            <h1 class="cd-title">{cert.title}</h1>
+            <p class="cd-track">{cert.track} · {cert.issuer}</p>
+
+            <div class="cd-score">
+              <span class={bandClass}>{cert.scoreBand}</span>
+              <span class="cd-score-pct">{cert.scorePercent}% overall</span>
+            </div>
+          </div>
+
+          <div class="cd-seal" aria-label="NFT verified seal">
+            <Icon name="shield" size={30} />
+            <span>NFT<br />Verified</span>
+          </div>
+
+          <footer class="cd-foot">
+            <div class="cd-foot-col">
+              <span class="cd-foot-label">Certificate ID</span>
+              <strong class="cd-foot-mono">{cert.certId}</strong>
+            </div>
+            <div class="cd-foot-col">
+              <span class="cd-foot-label">Issued</span>
+              <strong>{cert.issueDate}</strong>
+            </div>
+            <div class="cd-foot-col">
+              <span class="cd-foot-label">Valid until</span>
+              <strong>{cert.expiryDate}</strong>
+            </div>
+            <div class="cd-foot-col cd-foot-sign">
+              <span class="cd-sign-name">Linkage</span>
+              <span class="cd-foot-label">Issuing Authority</span>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Trust / blockchain panel -->
+      <div class="cd-meta">
+        <div class="cd-chain">
+          <p class="cd-chain-title"><Icon name="blocks" size={16} /> Blockchain record</p>
+          <ul>
+            <li><span>Network</span><strong>{cert.chain}</strong></li>
+            <li><span>Token ID</span><strong>#{cert.tokenId}</strong></li>
+            <li><span>Contract</span><code>{shortContract}</code></li>
+            <li><span>Transaction</span><code>{shortTx}</code></li>
+          </ul>
+          <p class="cd-mock-note">Chain data is an illustrative placeholder — on-chain minting is wired in a later release.</p>
+        </div>
+
+        <div class="cd-verify">
+          <p class="cd-verify-title"><Icon name="shield" size={16} /> Verify this certificate</p>
+          <p class="cd-verify-text">
+            Employers can independently confirm this credential against its blockchain record.
+          </p>
+          <a class="btn btn-primary btn-block" href={verifyUrl}>Verify {cert.certId}</a>
+          <button type="button" class="btn btn-outline btn-block" id="cd-print">
+            <Icon name="share" size={15} /> Print / Save as PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('cd-print')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cd-page { background: var(--color-bg-alt); padding: 32px 0 64px; }
+  .cd-breadcrumb { margin-bottom: 18px; }
+  .cd-breadcrumb a { color: var(--color-primary); font-weight: 600; font-size: 14px; }
+  .cd-breadcrumb a:hover { text-decoration: underline; }
+
+  /* Certificate document */
+  .cd-cert {
+    max-width: 860px; margin: 0 auto;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 14px;
+  }
+  .cd-frame {
+    position: relative; overflow: hidden;
+    border: 2px solid var(--color-primary);
+    outline: 6px solid var(--color-primary-soft);
+    outline-offset: -12px;
+    border-radius: 12px;
+    padding: 52px 56px 30px;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(13,114,185,0.06), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    text-align: center;
+  }
+  .cd-watermark {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: var(--color-primary);
+    opacity: 0.035; pointer-events: none;
+  }
+
+  .cd-head {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    position: relative; z-index: 1;
+  }
+  .cd-logo { height: 38px; width: auto; }
+  .cd-eyebrow {
+    text-transform: uppercase; letter-spacing: 3px;
+    font-size: 13px; font-weight: 700; color: var(--color-primary);
+  }
+  .cd-eyebrow::before, .cd-eyebrow::after { content: '—'; opacity: 0.5; margin: 0 10px; }
+
+  .cd-body { position: relative; z-index: 1; margin: 26px 0 30px; }
+  .cd-presented { color: var(--color-text-muted); font-size: 15px; margin: 0; }
+  .cd-recipient {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 5vw, 46px); font-weight: 700;
+    color: var(--color-dark-900); margin: 8px 0 18px;
+  }
+  .cd-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(22px, 3.4vw, 32px); font-weight: 700;
+    color: var(--color-primary); margin: 8px auto 6px; max-width: 620px;
+    line-height: 1.25;
+  }
+  .cd-track { color: var(--color-text-muted); font-size: 14px; margin: 0 0 18px; }
+
+  .cd-score { display: inline-flex; align-items: center; gap: 12px; }
+  .cd-band { font-size: 13px; font-weight: 800; padding: 6px 15px; border-radius: var(--radius-pill); }
+  .cd-band-pass { color: var(--color-primary); background: var(--color-primary-soft); }
+  .cd-band-merit { color: #6b3fd1; background: #efeaff; }
+  .cd-band-distinction { color: #b07400; background: #fff4d6; }
+  .cd-score-pct { color: var(--color-dark-900); font-weight: 600; font-size: 14px; }
+
+  /* Seal */
+  .cd-seal {
+    position: absolute; right: 40px; bottom: 92px; z-index: 1;
+    width: 92px; height: 92px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: radial-gradient(circle at 50% 35%, #1f8ed1, var(--color-primary-700));
+    color: #fff; text-align: center; line-height: 1.05;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+    box-shadow: 0 6px 16px rgba(8,77,126,0.35);
+    border: 3px solid rgba(255,255,255,0.65);
+  }
+  .cd-seal :global(svg) { color: #fff; }
+
+  .cd-foot {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    border-top: 1px solid var(--color-border); padding-top: 22px; margin-top: 8px;
+    text-align: left;
+  }
+  .cd-foot-col { display: flex; flex-direction: column; gap: 3px; }
+  .cd-foot-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted); font-weight: 700; }
+  .cd-foot-col strong { color: var(--color-dark-900); font-size: 14px; }
+  .cd-foot-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cd-foot-sign { align-items: flex-end; text-align: right; }
+  .cd-sign-name { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; color: var(--color-primary); font-weight: 700; }
+
+  /* Meta panels */
+  .cd-meta {
+    max-width: 860px; margin: 22px auto 0;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px;
+  }
+  .cd-chain, .cd-verify {
+    background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-soft);
+  }
+  .cd-chain-title, .cd-verify-title {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 14px;
+    font-weight: 700; color: var(--color-dark-900); font-size: 14px;
+  }
+  .cd-chain-title :global(svg), .cd-verify-title :global(svg) { color: var(--color-primary); }
+  .cd-chain ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .cd-chain li { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 13.5px; }
+  .cd-chain li span { color: var(--color-text-muted); }
+  .cd-chain li strong { color: var(--color-dark-900); }
+  .cd-chain code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--color-dark-900); }
+  .cd-mock-note { margin: 14px 0 0; font-size: 12px; color: var(--color-text-muted); font-style: italic; }
+
+  .cd-verify-text { margin: 0 0 16px; font-size: 13.5px; color: var(--color-text-muted); }
+  .cd-verify .btn { margin-bottom: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .cd-verify .btn:last-child { margin-bottom: 0; }
+
+  @media (max-width: 760px) {
+    .cd-frame { padding: 38px 24px 24px; }
+    .cd-foot { grid-template-columns: 1fr 1fr; }
+    .cd-foot-sign { align-items: flex-start; text-align: left; }
+    .cd-seal { right: 20px; bottom: auto; top: 24px; width: 70px; height: 70px; font-size: 9.5px; }
+    .cd-meta { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    :global(header), :global(footer), .cd-breadcrumb, .cd-meta { display: none !important; }
+    .cd-page { background: #fff; padding: 0; }
+    .cd-cert { box-shadow: none; max-width: 100%; }
+  }
+</style>

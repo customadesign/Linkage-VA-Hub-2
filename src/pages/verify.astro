@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { verifiedCerts } from '../data/assessments';
+import { verifiedCerts, type VerifiedCert } from '../data/assessments';
+import { allCertificateRecords } from '../data/vas';
 
 // Expose the mock records to the client for lookup (UI-first, no backend).
+// Every VA's derived certificate is verifiable here; the named sample records
+// take precedence so the "Try a sample" chips stay stable.
 const recordsJson = JSON.stringify(
-  verifiedCerts.reduce<Record<string, (typeof verifiedCerts)[number]>>((acc, c) => {
+  [...allCertificateRecords(), ...verifiedCerts].reduce<Record<string, VerifiedCert>>((acc, c) => {
     acc[c.certId.toUpperCase()] = c;
     return acc;
   }, {}),
@@ -168,6 +171,13 @@ const sampleIds = verifiedCerts.map((c) => c.certId);
       show(input.value);
     });
   });
+
+  // Prefill + auto-verify from ?id= (e.g. a certificate's "Verify" link / QR).
+  const prefill = new URLSearchParams(window.location.search).get('id');
+  if (prefill) {
+    input.value = prefill;
+    show(prefill);
+  }
 </script>
 
 <style>
