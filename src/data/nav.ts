@@ -42,6 +42,7 @@ export const navItems: NavItem[] = [
   {
     label: 'Why Linkage',
     children: [
+      { label: 'Cross-Border Payments', href: '/payments', icon: 'globe' },
       { label: 'Community', href: '/employer', icon: 'community' },
       { label: 'About', href: '/employer', icon: 'info' },
       { label: 'Blockchain-Backed Records', href: '/verify', icon: 'blocks' },
@@ -73,6 +74,7 @@ export const footerColumns = [
     heading: 'Marketplace',
     links: [
       { label: 'Enter Marketplace', href: '/find-a-virtual-assistant' },
+      { label: 'Cross-Border Payments', href: '/payments' },
       { label: 'For Businesses', href: '/employer' },
       { label: 'For VAs', href: '/job-seekers' },
       { label: 'Marketplace Preview', href: '/find-a-virtual-assistant' },

@@ -115,6 +115,23 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
     </div>
   </section>
 
+  <!-- PAYMENTS STRIP -->
+  <section class="pay-strip">
+    <div class="container-wide pay-strip-grid">
+      <div class="pay-strip-copy">
+        <span class="pay-strip-eyebrow"><Icon name="globe" size={16} /> Cross-Border Payments</span>
+        <h2>Pay Philippine talent like they're next door</h2>
+        <p>The first native cross-border payment rail between Western companies and Filipino VAs — funds held in escrow, released only when you approve.</p>
+        <a class="btn btn-primary" href="/payments">Explore Payments</a>
+      </div>
+      <ul class="pay-strip-points">
+        <li><span class="pay-strip-ico"><Icon name="lock" size={20} /></span><div><strong>Escrow-protected</strong><span>Funds locked in audited smart contracts until you approve.</span></div></li>
+        <li><span class="pay-strip-ico"><Icon name="bolt" size={20} /></span><div><strong>Instant stablecoin payout</strong><span>USDC, USD1, USDT or card — near-instant on release.</span></div></li>
+        <li><span class="pay-strip-ico"><Icon name="scale" size={20} /></span><div><strong>Dispute safety</strong><span>Item-level resolution with a full audit trail.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- VALUE PROP -->
   <section class="section">
     <div class="container-wide value-grid">
@@ -332,6 +349,25 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
     line-height: 1;
   }
 
+  /* PAYMENTS STRIP */
+  .pay-strip { background: var(--color-dark-900); padding: 60px 0; }
+  .pay-strip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .pay-strip-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-pill); padding: 6px 13px; font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 16px;
+  }
+  .pay-strip-copy h2 { color: #fff; font-size: 30px; margin: 0 0 12px; max-width: 420px; }
+  .pay-strip-copy > p { color: var(--color-grey-600); font-size: 16px; max-width: 440px; margin: 0 0 24px; }
+  .pay-strip-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .pay-strip-points li { display: flex; gap: 14px; align-items: flex-start; }
+  .pay-strip-ico {
+    flex: none; width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1); color: #fff; display: grid; place-items: center;
+  }
+  .pay-strip-points strong { display: block; color: #fff; font-size: 16px; margin-bottom: 2px; }
+  .pay-strip-points span { color: var(--color-grey-600); font-size: 14px; }
+
   /* VALUE PROP */
   .value-grid {
     display: grid;
@@ -416,7 +452,7 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
 
   /* RESPONSIVE */
   @media (max-width: 1024px) {
-    .hero-grid, .value-grid, .cta-grid { grid-template-columns: 1fr; }
+    .hero-grid, .value-grid, .cta-grid, .pay-strip-grid { grid-template-columns: 1fr; }
     .hero-copy h1 { font-size: 46px; }
     .grid-3, .steps { grid-template-columns: 1fr 1fr; }
     .stats { grid-template-columns: 1fr 1fr; gap: 32px; }

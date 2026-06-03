@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const steps = [
+  { icon: 'search', title: 'Discover', body: 'Browse vetted, admin-approved VAs and shortlist the right fit for your role.' },
+  { icon: 'handshake', title: 'Agree', body: 'Lock in scope, rate, and a spending cap — hourly retainer or fixed-scope package.' },
+  { icon: 'wallet', title: 'Fund', body: 'Move stablecoin into escrow. The contract only goes live once funding is confirmed.' },
+  { icon: 'monitor', title: 'Work', body: 'Your VA logs time or submits deliverables against the agreed scope.' },
+  { icon: 'check', title: 'Approve', body: 'You review the work. Nothing releases until you approve it — money never auto-pays.' },
+  { icon: 'bolt', title: 'Release', body: 'On approval, escrow releases instantly: VA payout and platform fee split in one step.' },
+];
+
+const stablecoins = [
+  { label: 'USDC', note: 'ERC-20 & TRC-20' },
+  { label: 'USD1', note: 'ERC-20 & TRC-20' },
+  { label: 'USDT', note: 'ERC-20 & TRC-20' },
+];
+
+const compareRows = [
+  { feature: 'Settlement speed', traditional: '3–5 business days', linkage: 'Near-instant on approval' },
+  { feature: 'Fees', traditional: 'Wire + intermediary fees', linkage: 'Low, transparent fee split' },
+  { feature: 'FX', traditional: 'Hidden spread on every transfer', linkage: 'Dollar-denominated stablecoin' },
+  { feature: 'Funds protection', traditional: 'Paid up front, little recourse', linkage: 'Held in escrow until you approve' },
+  { feature: 'Disputes', traditional: 'Chargebacks or none at all', linkage: 'Built-in, item-level resolution' },
+  { feature: 'Audit trail', traditional: 'Scattered receipts', linkage: 'Full, verifiable record' },
+];
+
+const employerBenefits = [
+  'Funds stay in escrow until you approve the work — no paying into the void.',
+  'Spending caps keep every engagement inside the budget you agreed.',
+  'Dispute protection on every time entry and deliverable, item by item.',
+  'Dollar-denominated payments with no surprise FX spread.',
+];
+
+const vaBenefits = [
+  'Money is funded and locked before you start — proof the work is real.',
+  'Instant payout the moment your work is approved, no 3–5 day wait.',
+  'Keep more of what you earn — no remittance fees eating your pay.',
+  'A fair, evidence-based process if anything is ever disputed.',
+];
+
+const faqs = [
+  {
+    q: 'Do I need to understand crypto to use this?',
+    a: 'No. You agree a rate, fund the contract, approve the work, and the payout happens. Stablecoins are simply dollar-pegged digital dollars — the escrow handles the mechanics for you.',
+  },
+  {
+    q: 'What is a stablecoin?',
+    a: 'A stablecoin is a digital dollar that holds a 1:1 value with the US dollar. Linkage supports USDC, USD1, and USDT, so the amount you fund is the amount that gets paid — no currency swings.',
+  },
+  {
+    q: 'When does my VA actually get paid?',
+    a: 'Only after you approve the time logged or the deliverable submitted. Money never releases automatically — approval is always the trigger.',
+  },
+  {
+    q: 'What if I am not happy with the work?',
+    a: 'Any time entry, deliverable, or contract can be disputed. Release pauses on just that item while your VA responds with evidence. Outcomes can be full approval, partial release, refund, or a split — all on a clear audit trail.',
+  },
+  {
+    q: 'Can I pay by card instead?',
+    a: 'Yes. Card payment is available as a fallback if you would rather not fund with stablecoin. The same escrow protection applies.',
+  },
+  {
+    q: 'Is my personal information on the blockchain?',
+    a: 'No. Only payment events and proofs are recorded on-chain. Your personal and business details stay off-chain and private.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cross-Border Payments — Stablecoin Escrow for Philippine Talent | Linkage"
+  description="The first native cross-border payment rail between Western companies and Philippine talent. Blockchain-native escrow releases funds only on your approval. USDC, USD1, USDT, or card."
+>
+  <!-- HERO -->
+  <section class="pay-hero">
+    <div class="container">
+      <span class="pay-eyebrow"><Icon name="globe" size={16} /> Cross-Border Payments</span>
+      <h1>The first native cross-border payment rail between Western companies and Philippine talent</h1>
+      <p class="pay-hero-sub">
+        Pay your Filipino virtual assistant like they're next door. Funds sit in blockchain-native
+        escrow and release the instant you approve the work — near-instant, low-cost, and
+        dollar-denominated, with built-in escrow discipline for both sides.
+      </p>
+      <div class="pay-hero-cta">
+        <a class="btn btn-primary" href="/post-a-job">Post a Job</a>
+        <a class="btn btn-outline pay-outline-light" href="/find-a-virtual-assistant">Find a Virtual Assistant</a>
+      </div>
+      <ul class="pay-coin-row">
+        <li class="pay-coin-label"><Icon name="coins" size={18} /> Funded with</li>
+        {stablecoins.map((c) => (
+          <li class="pay-coin"><strong>{c.label}</strong><span>{c.note}</span></li>
+        ))}
+        <li class="pay-coin pay-coin-card"><Icon name="card" size={16} /> <strong>Card</strong><span>fallback</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ESCROW FLOW STEPPER -->
+  <section class="section pay-flow">
+    <div class="container">
+      <div class="pay-head">
+        <h2>How escrow payments work</h2>
+        <p>Six steps from handshake to payout. A contract only becomes active after funding is confirmed — and money never auto-releases.</p>
+      </div>
+      <ol class="pay-steps">
+        {steps.map((step, i) => (
+          <li class="pay-step">
+            <span class="pay-step-num">{i + 1}</span>
+            <span class="pay-step-ico"><Icon name={step.icon} size={24} /></span>
+            <strong>{step.title}</strong>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- DISPUTE PROTECTION -->
+  <section class="section pay-dispute">
+    <div class="container">
+      <div class="pay-dispute-grid">
+        <div class="pay-dispute-copy">
+          <span class="pay-eyebrow pay-eyebrow-dark"><Icon name="scale" size={16} /> Built-in dispute protection</span>
+          <h2>Fairness for both sides, item by item</h2>
+          <p>
+            Any time entry, deliverable, or contract can be disputed. Release pauses on that one
+            item — never the whole engagement — while your VA responds with evidence. Every step is
+            logged on a full audit trail.
+          </p>
+          <a class="btn btn-primary" href="/verify">See the trust layer</a>
+        </div>
+        <ul class="pay-dispute-list">
+          <li><span class="pay-tick"><Icon name="lock" size={18} /></span><div><strong>Targeted pause</strong><p>Only the disputed item is held — approved work keeps flowing.</p></div></li>
+          <li><span class="pay-tick"><Icon name="clipboard" size={18} /></span><div><strong>Evidence-based</strong><p>The VA responds with proof of the work delivered.</p></div></li>
+          <li><span class="pay-tick"><Icon name="scale" size={18} /></span><div><strong>Flexible outcomes</strong><p>Approve, partial release, refund, or split — whatever is fair.</p></div></li>
+          <li><span class="pay-tick"><Icon name="shield" size={18} /></span><div><strong>Full audit trail</strong><p>Every decision is recorded and verifiable end to end.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section pay-compare">
+    <div class="container">
+      <div class="pay-head">
+        <h2>Traditional remittance vs. Linkage escrow</h2>
+        <p>Wires and PayPal weren't built for paying Philippine talent. Stablecoin escrow is.</p>
+      </div>
+      <div class="pay-table-wrap">
+        <table class="pay-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Wires / PayPal</th>
+              <th class="pay-col-linkage">Linkage escrow</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compareRows.map((row) => (
+              <tr>
+                <th scope="row">{row.feature}</th>
+                <td class="pay-td-old">{row.traditional}</td>
+                <td class="pay-td-new"><Icon name="check" size={16} /> {row.linkage}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="pay-privacy"><Icon name="lock" size={15} /> Privacy first: only payment events and proofs go on-chain. Personal data stays off-chain.</p>
+    </div>
+  </section>
+
+  <!-- DUAL BENEFIT -->
+  <section class="section pay-benefits">
+    <div class="container">
+      <div class="pay-head">
+        <h2>Better for both sides of the contract</h2>
+        <p>Escrow discipline protects the Western company and the Filipino VA at the same time.</p>
+      </div>
+      <div class="pay-benefit-grid">
+        <div class="pay-benefit-card">
+          <span class="pay-benefit-ico"><Icon name="briefcase" size={24} /></span>
+          <h3>For employers</h3>
+          <ul>
+            {employerBenefits.map((b) => (
+              <li><Icon name="check" size={17} /> {b}</li>
+            ))}
+          </ul>
+          <a class="btn btn-outline btn-sm" href="/post-a-job">Post a Job</a>
+        </div>
+        <div class="pay-benefit-card pay-benefit-card-va">
+          <span class="pay-benefit-ico"><Icon name="headset" size={24} /></span>
+          <h3>For virtual assistants</h3>
+          <ul>
+            {vaBenefits.map((b) => (
+              <li><Icon name="check" size={17} /> {b}</li>
+            ))}
+          </ul>
+          <a class="btn btn-outline btn-sm" href="/find-a-job">Find VA Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STACK -->
+  <section class="section pay-trust">
+    <div class="container">
+      <div class="pay-trust-inner">
+        <span class="pay-trust-ico"><Icon name="blocks" size={28} /></span>
+        <h2>Escrow + verifiable credentials = the full trust stack</h2>
+        <p>
+          Stablecoin escrow protects the money. NFT-backed certificates prove the skills. Together
+          they give you a verified VA and a payment you control from first dollar to final release.
+        </p>
+        <a class="btn btn-primary" href="/verify">Verify a Certificate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section pay-faq">
+    <div class="container">
+      <div class="pay-head">
+        <h2>Payment questions, answered</h2>
+        <p>Plain English — no crypto background required.</p>
+      </div>
+      <div class="pay-faq-list">
+        {faqs.map((f) => (
+          <details class="pay-faq-item">
+            <summary>{f.q}<span class="pay-faq-mark" aria-hidden="true">+</span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="pay-cta-band">
+    <div class="container">
+      <h2>Pay Philippine talent like they're next door</h2>
+      <p>Escrow-protected, instant stablecoin payout, dispute safety built in.</p>
+      <div class="pay-cta-actions">
+        <a class="btn btn-primary pay-cta-primary" href="/post-a-job">Post a Job</a>
+        <a class="btn btn-outline pay-outline-light" href="/find-a-virtual-assistant">Find a Virtual Assistant</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .pay-hero {
+    background: linear-gradient(135deg, #1f8ed1 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+    color: #fff; padding: 72px 0 64px; text-align: center;
+  }
+  .pay-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-pill); padding: 7px 14px; font-size: 13px; font-weight: 600; margin-bottom: 18px;
+  }
+  .pay-hero h1 { color: #fff; font-size: clamp(30px, 4.4vw, 50px); line-height: 1.1; letter-spacing: -0.5px; max-width: 920px; margin: 0 auto 18px; }
+  .pay-hero-sub { color: rgba(255, 255, 255, 0.92); font-size: 17px; max-width: 680px; margin: 0 auto 28px; }
+  .pay-hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
+  .pay-outline-light { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+  .pay-outline-light:hover { background: #fff; color: var(--color-primary); border-color: #fff; }
+
+  .pay-coin-row {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 12px;
+  }
+  .pay-coin-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
+  .pay-coin {
+    display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.2;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius); padding: 9px 16px;
+  }
+  .pay-coin strong { font-size: 15px; font-weight: 800; color: #fff; }
+  .pay-coin span { font-size: 11px; color: rgba(255, 255, 255, 0.78); }
+  .pay-coin-card { flex-direction: row; align-items: center; gap: 7px; }
+  .pay-coin-card span { font-size: 12px; }
+
+  /* SECTION HEAD */
+  .pay-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+  .pay-head h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 12px; }
+  .pay-head p { color: var(--color-text-muted); font-size: 16px; margin: 0; }
+
+  /* FLOW STEPPER */
+  .pay-flow { background: var(--color-bg-alt); }
+  .pay-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: none;
+  }
+  .pay-step {
+    position: relative; background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 30px 24px 26px; box-shadow: var(--shadow-soft);
+  }
+  .pay-step-num {
+    position: absolute; top: 18px; right: 20px; font-size: 26px; font-weight: 800;
+    color: var(--color-primary-soft); line-height: 1;
+  }
+  .pay-step-ico {
+    width: 50px; height: 50px; display: grid; place-items: center; margin-bottom: 16px;
+    border-radius: 14px; background: var(--color-primary-soft); color: var(--color-primary);
+  }
+  .pay-step strong { display: block; font-size: 18px; color: var(--color-dark-900); margin-bottom: 7px; }
+  .pay-step p { margin: 0; font-size: 14px; color: var(--color-text-muted); }
+
+  /* DISPUTE */
+  .pay-dispute-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .pay-eyebrow-dark {
+    background: var(--color-primary-soft); border-color: transparent; color: var(--color-primary);
+  }
+  .pay-dispute-copy h2 { font-size: clamp(24px, 3vw, 32px); margin: 14px 0 14px; }
+  .pay-dispute-copy > p { color: var(--color-text-muted); font-size: 16px; margin: 0 0 24px; }
+  .pay-dispute-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pay-dispute-list li { display: flex; gap: 12px; }
+  .pay-tick {
+    flex: none; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--color-primary-soft); color: var(--color-primary);
+    display: grid; place-items: center;
+  }
+  .pay-dispute-list strong { display: block; font-size: 15px; color: var(--color-dark-900); margin-bottom: 3px; }
+  .pay-dispute-list p { margin: 0; font-size: 13.5px; color: var(--color-text-muted); }
+
+  /* COMPARISON */
+  .pay-compare { background: var(--color-bg-alt); }
+  .pay-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+  .pay-table { width: 100%; border-collapse: collapse; background: #fff; min-width: 640px; }
+  .pay-table th, .pay-table td { padding: 16px 20px; text-align: left; font-size: 14.5px; border-bottom: 1px solid var(--color-border); }
+  .pay-table thead th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--color-text-muted); font-weight: 700; }
+  .pay-table tbody th { color: var(--color-dark-900); font-weight: 700; width: 26%; }
+  .pay-col-linkage, .pay-td-new { background: var(--color-primary-soft); }
+  .pay-table thead .pay-col-linkage { color: var(--color-primary); }
+  .pay-td-old { color: var(--color-text-muted); }
+  .pay-td-new { color: var(--color-dark-900); font-weight: 600; }
+  .pay-td-new :global(svg) { color: var(--color-primary); vertical-align: -3px; margin-right: 4px; }
+  .pay-table tbody tr:last-child th, .pay-table tbody tr:last-child td { border-bottom: 0; }
+  .pay-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; font-size: 13.5px; color: var(--color-text-muted); }
+  .pay-privacy :global(svg) { color: var(--color-primary); flex: none; }
+
+  /* BENEFITS */
+  .pay-benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pay-benefit-card {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    padding: 32px 30px; box-shadow: var(--shadow-soft);
+  }
+  .pay-benefit-card-va { background: var(--color-primary-soft); border-color: transparent; }
+  .pay-benefit-ico {
+    width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+    background: var(--color-primary); color: #fff; margin-bottom: 18px;
+  }
+  .pay-benefit-card h3 { font-size: 20px; margin: 0 0 18px; }
+  .pay-benefit-card ul { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 13px; }
+  .pay-benefit-card li { display: flex; gap: 10px; font-size: 14.5px; color: var(--color-text); }
+  .pay-benefit-card li :global(svg) { color: var(--color-primary); flex: none; margin-top: 2px; }
+
+  /* TRUST STACK */
+  .pay-trust { background: var(--color-dark-900); }
+  .pay-trust-inner { text-align: center; max-width: 720px; margin: 0 auto; }
+  .pay-trust-ico {
+    width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 20px;
+    background: rgba(255, 255, 255, 0.1); color: #fff;
+  }
+  .pay-trust h2 { color: #fff; font-size: clamp(23px, 3vw, 31px); margin: 0 0 14px; }
+  .pay-trust p { color: var(--color-grey-600); font-size: 16px; margin: 0 0 26px; }
+
+  /* FAQ */
+  .pay-faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .pay-faq-item {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+    padding: 4px 22px; box-shadow: var(--shadow-soft);
+  }
+  .pay-faq-item summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 18px 0; font-size: 16px; font-weight: 700; color: var(--color-dark-900);
+  }
+  .pay-faq-item summary::-webkit-details-marker { display: none; }
+  .pay-faq-mark { flex: none; font-size: 24px; font-weight: 400; color: var(--color-primary); line-height: 1; transition: transform 0.2s ease; }
+  .pay-faq-item[open] .pay-faq-mark { transform: rotate(45deg); }
+  .pay-faq-item > p { margin: 0; padding: 0 0 20px; font-size: 14.5px; color: var(--color-text-muted); }
+
+  /* CLOSING CTA */
+  .pay-cta-band {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-700) 100%);
+    color: #fff; padding: 64px 0; text-align: center;
+  }
+  .pay-cta-band h2 { color: #fff; font-size: clamp(26px, 3.4vw, 38px); margin: 0 0 12px; }
+  .pay-cta-band > .container > p { color: rgba(255, 255, 255, 0.92); font-size: 17px; margin: 0 0 28px; }
+  .pay-cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pay-cta-primary { background: var(--color-dark-900); }
+  .pay-cta-primary:hover { background: #0f1838; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .pay-steps { grid-template-columns: 1fr 1fr; }
+    .pay-dispute-grid, .pay-benefit-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 560px) {
+    .pay-steps { grid-template-columns: 1fr; }
+    .pay-dispute-list { grid-template-columns: 1fr; }
+    .pay-hero { padding: 56px 0 48px; }
+  }
+</style>

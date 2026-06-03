@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="escrow-blurb">
+  <div class="container">
+    <div class="escrow-blurb-card">
+      <span class="escrow-blurb-ico"><Icon name="lock" size={26} /></span>
+      <div class="escrow-blurb-copy">
+        <span class="escrow-blurb-eyebrow"><Icon name="globe" size={15} /> Cross-Border Payments</span>
+        <h2>Every contract is protected by stablecoin escrow</h2>
+        <p>Fund the work up front, and your money stays in escrow until you approve it — near-instant payout, no FX spread, and built-in dispute safety for both sides.</p>
+      </div>
+      <a class="btn btn-primary" href="/payments">How escrow works</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .escrow-blurb { padding: 40px 0; background: #fff; }
+  .escrow-blurb-card {
+    display: flex; align-items: center; gap: 24px;
+    background: var(--color-primary-soft); border-radius: var(--radius-lg);
+    padding: 28px 32px;
+  }
+  .escrow-blurb-ico {
+    flex: none; width: 56px; height: 56px; border-radius: 16px;
+    background: var(--color-primary); color: #fff; display: grid; place-items: center;
+  }
+  .escrow-blurb-copy { flex: 1; min-width: 0; }
+  .escrow-blurb-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.4px; color: var(--color-primary); margin-bottom: 8px;
+  }
+  .escrow-blurb-copy h2 { font-size: 22px; margin: 0 0 8px; }
+  .escrow-blurb-copy p { margin: 0; font-size: 15px; color: var(--color-text); }
+  .escrow-blurb .btn { flex: none; }
+
+  @media (max-width: 720px) {
+    .escrow-blurb-card { flex-direction: column; align-items: flex-start; text-align: left; gap: 18px; }
+    .escrow-blurb .btn { width: 100%; }
+  }
+</style>
