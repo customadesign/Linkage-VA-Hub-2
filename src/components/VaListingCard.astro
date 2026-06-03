@@ -62,6 +62,7 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   </div>
 
   <p class="va-bio">{va.bio}</p>
+  <a class="va-readmore" href={`/va-profile/${va.slug}/`}>Read more</a>
 
   <div class="va-skills">
     {va.skills.map((s) => <span class="tag">{s}</span>)}
@@ -139,7 +140,25 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   .va-nft svg { flex: none; }
   .va-nft:hover { filter: brightness(1.08); }
 
-  .va-bio { margin: 16px 0; font-size: 14px; color: var(--color-text); line-height: 1.6; }
+  .va-bio {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--color-text);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .va-readmore {
+    display: inline-block;
+    margin: 6px 0 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .va-readmore:hover { text-decoration: underline; }
 
   .va-skills, .va-highlights {
     display: flex;
@@ -151,7 +170,7 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   .va-rate { font-size: 13px; font-weight: 700; color: var(--color-dark-900); margin-left: auto; }
 
   .va-actions {
-    margin-top: 20px;
+    margin-top: auto;
     padding-top: 18px;
     border-top: 1px solid var(--color-border);
     display: grid;
