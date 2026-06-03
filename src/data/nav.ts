@@ -49,14 +49,7 @@ export const navItems: NavItem[] = [
       { label: 'Resources', href: '/employer', icon: 'folder' },
     ],
   },
-  {
-    label: 'Pricing',
-    children: [
-      { label: 'Business Pricing', href: '/post-a-job', icon: 'tag' },
-      { label: 'Training Pricing', href: '/start-training', icon: 'tag' },
-      { label: 'Marketplace Pricing', href: '/find-a-virtual-assistant', icon: 'store' },
-    ],
-  },
+  { label: 'Pricing', href: '/pricing' },
 ];
 
 export const footerColumns = [
@@ -67,7 +60,7 @@ export const footerColumns = [
       { label: 'Training', href: '/start-training' },
       { label: 'Find Work', href: '/find-a-job' },
       { label: 'Why Linkage', href: '/employer' },
-      { label: 'Pricing', href: '/post-a-job' },
+      { label: 'Pricing', href: '/pricing' },
     ],
   },
   {

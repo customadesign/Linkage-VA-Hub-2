@@ -20,26 +20,32 @@ import Icon from './Icon.astro';
       <ul class="nav-list">
         {
           navItems.map((group) => (
-            <li class="nav-item">
-              <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-                {group.label}
-                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <div class="dropdown">
-                <ul>
-                  {group.children?.map((it) => (
-                    <li>
-                      <a href={it.href}>
-                        <span class="d-icon"><Icon name={it.icon} size={20} /></span>
-                        {it.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
+            group.children ? (
+              <li class="nav-item">
+                <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+                  {group.label}
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                    <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="dropdown">
+                  <ul>
+                    {group.children.map((it) => (
+                      <li>
+                        <a href={it.href}>
+                          <span class="d-icon"><Icon name={it.icon} size={20} /></span>
+                          {it.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li class="nav-item">
+                <a class="nav-link" href={group.href}>{group.label}</a>
+              </li>
+            )
           ))
         }
       </ul>
@@ -63,21 +69,27 @@ import Icon from './Icon.astro';
     <ul>
       {
         navItems.map((group) => (
-          <li class="m-group">
-            <details>
-              <summary>{group.label}</summary>
-              <ul>
-                {group.children?.map((it) => (
-                  <li>
-                    <a href={it.href}>
-                      <span class="d-icon"><Icon name={it.icon} size={18} /></span>
-                      {it.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </li>
+          group.children ? (
+            <li class="m-group">
+              <details>
+                <summary>{group.label}</summary>
+                <ul>
+                  {group.children.map((it) => (
+                    <li>
+                      <a href={it.href}>
+                        <span class="d-icon"><Icon name={it.icon} size={18} /></span>
+                        {it.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li class="m-group">
+              <a class="m-link" href={group.href}>{group.label}</a>
+            </li>
+          )
         ))
       }
       <li class="m-actions">
@@ -146,6 +158,13 @@ import Icon from './Icon.astro';
   .nav-item:hover .nav-trigger,
   .nav-trigger[aria-expanded='true'] { color: var(--color-primary); }
   .nav-item:hover .nav-trigger svg { transform: rotate(180deg); }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    color: var(--color-dark-900); padding: 10px 13px; border-radius: 8px;
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--color-primary); }
 
   .dropdown {
     position: absolute;
@@ -265,6 +284,12 @@ import Icon from './Icon.astro';
     font-size: 15px;
     color: var(--color-text);
   }
+  .m-link {
+    display: block; padding: 14px 4px;
+    font-weight: 700; color: var(--color-dark-900);
+    text-decoration: none; border-bottom: 1px solid var(--color-border);
+  }
+  .m-link:hover { color: var(--color-primary); }
   .m-actions {
     display: flex;
     flex-direction: column;
