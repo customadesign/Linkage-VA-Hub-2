@@ -6,7 +6,8 @@ interface Props {
   order?: number;
 }
 const { va, order = 0 } = Astro.props;
-const full = Math.round(va.rating);
+const hasRating = va.rating != null && va.reviews > 0;
+const full = hasRating ? Math.round(va.rating!) : 0;
 
 const searchText = [va.name, va.role, va.bio, ...va.skills, ...va.highlights]
   .join(' ')
@@ -22,8 +23,8 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   data-order={order}
   data-text={searchText}
   data-f-specialty={specialtyText}
-  data-sort-rate={va.rate}
-  data-sort-rating={va.rating}
+  data-sort-rate={va.rate ?? ''}
+  data-sort-rating={va.rating ?? 0}
   data-sort-reviews={va.reviews}
 >
   <button type="button" class="va-save" aria-label={`Save ${va.name}`}>
@@ -42,9 +43,15 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
     </h3>
     <p class="va-role">{va.role}</p>
     <div class="va-rating">
-      <span class="stars" aria-hidden="true">{'★'.repeat(full)}{'☆'.repeat(5 - full)}</span>
-      <span class="va-score">{va.rating.toFixed(1)}</span>
-      <span class="va-reviews">({va.reviews} reviews)</span>
+      {hasRating ? (
+        <>
+          <span class="stars" aria-hidden="true">{'★'.repeat(full)}{'☆'.repeat(5 - full)}</span>
+          <span class="va-score">{va.rating!.toFixed(1)}</span>
+          <span class="va-reviews">({va.reviews} reviews)</span>
+        </>
+      ) : (
+        <span class="va-reviews">No reviews yet</span>
+      )}
     </div>
     {va.verified && (
       <a class="va-nft" href="/verify" title="Certifications verified on-chain">
@@ -61,7 +68,7 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   </div>
   <div class="va-highlights">
     {va.highlights.map((h) => <span class="tag tag-grey">{h}</span>)}
-    <span class="va-rate">${va.rate}/hr</span>
+    <span class="va-rate">{va.rate == null ? va.rateRange : `$${va.rate}/hr`}</span>
   </div>
 
   <div class="va-actions">

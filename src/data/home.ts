@@ -43,9 +43,9 @@ export const stats = [
 export const testimonial = {
   quote:
     'My VA Handles All My Inbox, Scheduling, And Research. I Got Back 15 Hours A Week — It Completely Changed How I Run My Business.',
-  name: 'Maria Santos',
-  role: 'Executive Assistant',
-  avatar: 'https://i.pravatar.cc/120?img=47',
+  name: 'Linkage Client',
+  role: 'Business Owner',
+  avatar: '/brand/linkage-logo.png',
   rating: 5,
 };
 

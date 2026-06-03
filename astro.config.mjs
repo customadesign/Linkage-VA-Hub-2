@@ -5,12 +5,12 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   output: 'static',
   site: 'https://linkage-va-hub.example.com',
-  // Legacy single-profile URLs now resolve to the default VA (Maria Santos)
+  // Legacy single-profile URLs now resolve to the default anonymized VA profile
   // so existing links keep working after the move to /va-profile/[slug]/.
   redirects: {
-    '/va-profile': '/va-profile/maria-santos/',
-    '/va-profile/work-history': '/va-profile/maria-santos/work-history/',
-    '/va-profile/reviews': '/va-profile/maria-santos/reviews/',
-    '/va-profile/certificate': '/va-profile/maria-santos/certificate/',
+    '/va-profile': '/va-profile/va-5179/',
+    '/va-profile/work-history': '/va-profile/va-5179/work-history/',
+    '/va-profile/reviews': '/va-profile/va-5179/reviews/',
+    '/va-profile/certificate': '/va-profile/va-5179/certificate/',
   },
 });

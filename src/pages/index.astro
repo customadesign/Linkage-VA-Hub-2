@@ -59,8 +59,8 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         </div>
         <div class="happy-clients">
           <div class="avatars">
-            {[47, 12, 45, 32, 24].map((n) => (
-              <img src={`https://i.pravatar.cc/48?img=${n}`} alt="" width="34" height="34" loading="lazy" />
+            {homeVas.slice(0, 5).map((va) => (
+              <img src={va.avatar} alt="" width="34" height="34" loading="lazy" />
             ))}
           </div>
           <strong>584+</strong>
@@ -222,8 +222,8 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         <div class="cta-clients">
           <span>58M+ Happy Clients</span>
           <div class="avatars">
-            {[5, 9, 14, 24].map((n) => (
-              <img src={`https://i.pravatar.cc/40?img=${n}`} alt="" width="30" height="30" loading="lazy" />
+            {homeVas.slice(0, 4).map((va) => (
+              <img src={va.avatar} alt="" width="30" height="30" loading="lazy" />
             ))}
           </div>
         </div>

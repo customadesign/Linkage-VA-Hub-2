@@ -2,6 +2,7 @@
 import type { VA } from '../data/vas';
 interface Props { va: VA; }
 const { va } = Astro.props;
+const hasRating = va.rating != null && va.reviews > 0;
 ---
 <article class="va-card">
   <div class="va-head">
@@ -13,11 +14,13 @@ const { va } = Astro.props;
       </h3>
       <p class="va-role">{va.role}</p>
     </div>
-    <div class="va-rating">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--color-primary)" aria-hidden="true"><path d="M12 2l2.9 6.3 6.8.7-5.1 4.6 1.4 6.7L12 17.8 6 20.9l1.4-6.7L2.3 9.6l6.8-.7z"/></svg>
-      <strong>{va.rating.toFixed(1)}</strong>
-      <span>({va.reviews})</span>
-    </div>
+    {hasRating && (
+      <div class="va-rating">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--color-primary)" aria-hidden="true"><path d="M12 2l2.9 6.3 6.8.7-5.1 4.6 1.4 6.7L12 17.8 6 20.9l1.4-6.7L2.3 9.6l6.8-.7z"/></svg>
+        <strong>{va.rating!.toFixed(1)}</strong>
+        <span>({va.reviews})</span>
+      </div>
+    )}
   </div>
 
   <p class="va-loc">
@@ -30,7 +33,7 @@ const { va } = Astro.props;
   </ul>
 
   <div class="va-foot">
-    <span class="va-rate"><strong>${va.rate}</strong>/hr</span>
+    <span class="va-rate">{va.rate == null ? va.rateRange : <><strong>${va.rate}</strong>/hr</>}</span>
     <a class="btn btn-primary btn-sm" href={`/va-profile/${va.slug}/`}>View Profile</a>
   </div>
 </article>

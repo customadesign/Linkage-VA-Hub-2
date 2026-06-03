@@ -479,7 +479,7 @@ export interface VerifiedCert {
 export const verifiedCerts: VerifiedCert[] = [
   {
     certId: 'LNK-EA-4821',
-    holder: 'Maria Santos',
+    holder: 'VA#4821',
     assessment: 'Executive Assistant Certification',
     track: 'Executive Support',
     scoreBand: 'Distinction',
@@ -493,7 +493,7 @@ export const verifiedCerts: VerifiedCert[] = [
   },
   {
     certId: 'LNK-CS-4477',
-    holder: 'James Dela Cruz',
+    holder: 'VA#4477',
     assessment: 'Customer Support Specialist',
     track: 'Customer Support',
     scoreBand: 'Merit',
@@ -507,7 +507,7 @@ export const verifiedCerts: VerifiedCert[] = [
   },
   {
     certId: 'LNK-AI-5310',
-    holder: 'Andrea Reyes',
+    holder: 'VA#9132',
     assessment: 'AI Tools for VAs',
     track: 'Modern Skills',
     scoreBand: 'Distinction',

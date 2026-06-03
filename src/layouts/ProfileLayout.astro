@@ -9,6 +9,7 @@ interface Props {
 }
 const { va: profile, active, title } = Astro.props;
 const tabs = profileTabs(profile.slug);
+const hasRating = profile.rating != null && profile.reviews > 0;
 
 const ico: Record<string, string> = {
   star: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.8 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor" stroke="none"/>',
@@ -44,7 +45,10 @@ function svg(name: string, size = 18) {
             <h1>{profile.name}</h1>
             <p class="pf-role">{profile.title}</p>
             <div class="pf-meta">
-              <span class="pf-meta-item pf-star"><Fragment set:html={svg('star', 16)} /> {profile.rating} ({profile.reviews} reviews)</span>
+              <span class="pf-meta-item pf-star">
+                <Fragment set:html={svg('star', 16)} />
+                {hasRating ? `${profile.rating} (${profile.reviews} reviews)` : 'No reviews yet'}
+              </span>
               <span class="pf-meta-item"><Fragment set:html={svg('pin', 16)} /> {profile.location}</span>
               <span class="pf-meta-item"><Fragment set:html={svg('calendar', 16)} /> Member since {profile.memberSince}</span>
             </div>

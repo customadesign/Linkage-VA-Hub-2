@@ -36,7 +36,7 @@ export const navItems: NavItem[] = [
       { label: "For VA's", href: '/job-seekers', icon: 'headset' },
       { label: 'Apply as a VA', href: '/apply-as-va', icon: 'monitor' },
       { label: 'Career Path', href: '/job-seekers', icon: 'steps' },
-      { label: 'Certification Profile', href: '/va-profile/maria-santos/certificate/', icon: 'badge' },
+      { label: 'Certification Profile', href: '/va-profile/va-5179/certificate/', icon: 'badge' },
     ],
   },
   {
