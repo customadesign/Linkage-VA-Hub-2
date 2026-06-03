@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { verifiedCerts } from '../data/assessments';
+
+// Expose the mock records to the client for lookup (UI-first, no backend).
+const recordsJson = JSON.stringify(
+  verifiedCerts.reduce<Record<string, (typeof verifiedCerts)[number]>>((acc, c) => {
+    acc[c.certId.toUpperCase()] = c;
+    return acc;
+  }, {}),
+);
+const sampleIds = verifiedCerts.map((c) => c.certId);
+---
+
+<BaseLayout
+  title="Verify a Certificate — NFT Credential Check | Linkage VA Hub"
+  description="Independently verify a Linkage VA certification. Enter a certificate ID to confirm the holder, assessment, score, and blockchain token."
+>
+  <section class="vf-hero">
+    <div class="container">
+      <span class="vf-eyebrow"><Icon name="shield" size={16} /> Employer Trust Tool</span>
+      <h1>Verify a Certificate</h1>
+      <p>
+        Every Linkage certification is issued as a blockchain-backed NFT. Enter a certificate ID below to
+        independently confirm it’s genuine — who earned it, which assessment, and how they scored.
+      </p>
+
+      <form class="vf-form" id="vf-form" novalidate>
+        <label class="sr-only" for="vf-input">Certificate ID</label>
+        <input
+          class="vf-input"
+          id="vf-input"
+          type="text"
+          name="certId"
+          placeholder="Enter certificate ID (e.g. LNK-EA-4821)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit" class="btn btn-primary">Verify</button>
+      </form>
+      <p class="vf-samples">
+        Try a sample:
+        {sampleIds.map((id, i) => (
+          <>
+            <button type="button" class="vf-sample" data-sample={id}>{id}</button>{i < sampleIds.length - 1 ? <span class="vf-dot">·</span> : null}
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section class="vf-result-section">
+    <div class="container">
+      <!-- Verified result -->
+      <div class="vf-result vf-verified" id="vf-verified" hidden>
+        <div class="vf-badge-row">
+          <span class="vf-status vf-status-ok"><Icon name="check" size={18} /> Verified on-chain</span>
+          <span class="vf-band" data-band></span>
+        </div>
+        <div class="vf-grid">
+          <div class="vf-field"><span>Certificate holder</span><strong data-f="holder"></strong></div>
+          <div class="vf-field"><span>Assessment</span><strong data-f="assessment"></strong></div>
+          <div class="vf-field"><span>Track</span><strong data-f="track"></strong></div>
+          <div class="vf-field"><span>Score band</span><strong data-f="band"></strong></div>
+          <div class="vf-field"><span>Issued</span><strong data-f="issueDate"></strong></div>
+          <div class="vf-field"><span>Valid until</span><strong data-f="expiryDate"></strong></div>
+        </div>
+        <div class="vf-chain">
+          <p class="vf-chain-title"><Icon name="blocks" size={16} /> Blockchain record</p>
+          <ul>
+            <li><span>Network</span><strong data-f="chain"></strong></li>
+            <li><span>Token ID</span><strong data-f="tokenId"></strong></li>
+            <li><span>Contract</span><code data-f="contract"></code></li>
+            <li><span>Transaction</span><a class="vf-explorer" data-f="explorer" href="#" rel="noopener nofollow"><span data-f="txHash"></span> <Icon name="share" size={13} /></a></li>
+          </ul>
+          <p class="vf-mock-note">Explorer link and chain data are illustrative placeholders — on-chain minting is wired in a later release.</p>
+        </div>
+      </div>
+
+      <!-- Not found -->
+      <div class="vf-result vf-notfound" id="vf-notfound" hidden>
+        <span class="vf-status vf-status-bad"><Icon name="info" size={18} /> No certificate found</span>
+        <p>We couldn’t find a certificate with that ID. Double-check the ID with the VA, or try one of the sample IDs above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section vf-how">
+    <div class="container">
+      <h2 class="vf-how-h">How verification works</h2>
+      <div class="vf-steps">
+        <div class="vf-step">
+          <span class="vf-step-ico"><Icon name="badge" size={22} /></span>
+          <strong>1. VA passes an assessment</strong>
+          <p>On passing, Linkage mints an NFT certificate recording the holder, assessment, and score band.</p>
+        </div>
+        <div class="vf-step">
+          <span class="vf-step-ico"><Icon name="search" size={22} /></span>
+          <strong>2. You enter the ID</strong>
+          <p>Paste the certificate ID from a VA profile or application into the box above.</p>
+        </div>
+        <div class="vf-step">
+          <span class="vf-step-ico"><Icon name="shield" size={22} /></span>
+          <strong>3. Proof, instantly</strong>
+          <p>The credential is confirmed against its blockchain record — impossible to forge or alter.</p>
+        </div>
+      </div>
+      <div class="vf-cta">
+        <a class="btn btn-primary" href="/find-a-virtual-assistant">Hire NFT-Certified VAs</a>
+        <a class="btn btn-outline" href="/course-catalog">Explore the Course Catalog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ recordsJson }}>
+  const records = JSON.parse(recordsJson);
+  const form = document.getElementById('vf-form');
+  const input = document.getElementById('vf-input');
+  const verified = document.getElementById('vf-verified');
+  const notfound = document.getElementById('vf-notfound');
+
+  function set(field, value) {
+    verified.querySelectorAll(`[data-f="${field}"]`).forEach((el) => {
+      el.textContent = value;
+    });
+  }
+
+  function show(id) {
+    const q = id.trim().toUpperCase();
+    if (!q) return;
+    const rec = records[q];
+    if (rec) {
+      notfound.hidden = true;
+      set('holder', rec.holder);
+      set('assessment', rec.assessment);
+      set('track', rec.track);
+      set('band', `${rec.scoreBand} · ${rec.scorePercent}%`);
+      set('issueDate', rec.issueDate);
+      set('expiryDate', rec.expiryDate);
+      set('chain', rec.chain);
+      set('tokenId', `#${rec.tokenId}`);
+      set('contract', rec.contract);
+      set('txHash', `${rec.txHash.slice(0, 10)}…${rec.txHash.slice(-6)}`);
+      const bandEl = verified.querySelector('[data-band]');
+      bandEl.textContent = rec.scoreBand;
+      bandEl.className = `vf-band vf-band-${rec.scoreBand.toLowerCase()}`;
+      const link = verified.querySelector('[data-f="explorer"]');
+      link.setAttribute('href', `https://polygonscan.com/tx/${rec.txHash}`);
+      verified.hidden = false;
+      verified.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      verified.hidden = true;
+      notfound.hidden = false;
+      notfound.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    show(input.value);
+  });
+  document.querySelectorAll('[data-sample]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      input.value = btn.getAttribute('data-sample');
+      show(input.value);
+    });
+  });
+</script>
+
+<style>
+  .vf-hero {
+    background: linear-gradient(135deg, #1f8ed1 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+    color: #fff; padding: 60px 0 56px; text-align: center;
+  }
+  .vf-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-pill); padding: 7px 14px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
+  }
+  .vf-hero h1 { color: #fff; font-size: clamp(30px, 4vw, 44px); margin: 0 0 12px; }
+  .vf-hero > .container > p { color: rgba(255, 255, 255, 0.92); font-size: 17px; max-width: 620px; margin: 0 auto 28px; }
+
+  .vf-form { display: flex; gap: 10px; max-width: 540px; margin: 0 auto; }
+  .vf-input {
+    flex: 1; min-width: 0; font-family: inherit; font-size: 15px;
+    padding: 14px 18px; border: 1px solid transparent; border-radius: var(--radius-pill);
+    background: #fff; color: var(--color-text);
+  }
+  .vf-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(255,255,255,0.4); }
+  .vf-form .btn-primary { background: var(--color-dark-900); flex: none; }
+  .vf-form .btn-primary:hover { background: #0f1838; }
+
+  .vf-samples { margin: 18px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+  .vf-sample { background: none; border: 0; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0 4px; }
+  .vf-dot { opacity: 0.6; }
+
+  .vf-result-section:not(:empty) { }
+  .vf-result {
+    max-width: 760px; margin: -28px auto 0;
+    background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    padding: 28px 30px; position: relative; z-index: 2;
+  }
+  .vf-verified { border-top: 4px solid var(--color-success); }
+  .vf-notfound { border-top: 4px solid #e23b3b; text-align: center; }
+  .vf-notfound p { margin: 14px 0 0; color: var(--color-text-muted); }
+
+  .vf-badge-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .vf-status { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; }
+  .vf-status-ok { color: var(--color-success); }
+  .vf-status-bad { color: #e23b3b; }
+  .vf-band { font-size: 13px; font-weight: 800; padding: 5px 13px; border-radius: var(--radius-pill); }
+  .vf-band-pass { color: var(--color-primary); background: var(--color-primary-soft); }
+  .vf-band-merit { color: #6b3fd1; background: #efeaff; }
+  .vf-band-distinction { color: #b07400; background: #fff4d6; }
+
+  .vf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 20px; }
+  .vf-field { display: flex; flex-direction: column; gap: 3px; }
+  .vf-field span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--color-text-muted); font-weight: 700; }
+  .vf-field strong { font-size: 15px; color: var(--color-dark-900); }
+
+  .vf-chain { margin-top: 24px; padding: 20px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .vf-chain-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--color-dark-900); font-size: 14px; margin: 0 0 14px; }
+  .vf-chain-title :global(svg) { color: var(--color-primary); }
+  .vf-chain ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .vf-chain li { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 13.5px; }
+  .vf-chain li span { color: var(--color-text-muted); }
+  .vf-chain li strong { color: var(--color-dark-900); }
+  .vf-chain code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--color-dark-900); word-break: break-all; text-align: right; }
+  .vf-explorer { display: inline-flex; align-items: center; gap: 6px; color: var(--color-primary); font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .vf-explorer:hover { text-decoration: underline; }
+  .vf-mock-note { margin: 14px 0 0; font-size: 12px; color: var(--color-text-muted); font-style: italic; }
+
+  .vf-how { background: var(--color-bg-alt); }
+  .vf-how-h { text-align: center; font-size: clamp(22px, 3vw, 30px); margin-bottom: 28px; }
+  .vf-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .vf-step { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 24px; text-align: center; box-shadow: var(--shadow-soft); }
+  .vf-step-ico { width: 52px; height: 52px; display: grid; place-items: center; margin: 0 auto 14px; border-radius: 14px; background: var(--color-primary-soft); color: var(--color-primary); }
+  .vf-step strong { display: block; color: var(--color-dark-900); font-size: 16px; margin-bottom: 8px; }
+  .vf-step p { margin: 0; font-size: 14px; color: var(--color-text-muted); }
+  .vf-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+
+  @media (max-width: 760px) {
+    .vf-grid { grid-template-columns: 1fr 1fr; }
+    .vf-steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .vf-form { flex-direction: column; }
+    .vf-grid { grid-template-columns: 1fr; }
+    .vf-chain li { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .vf-chain code, .vf-chain li strong { text-align: left; }
+  }
+</style>

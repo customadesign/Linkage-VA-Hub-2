@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormValidator from '../components/FormValidator.astro';
+import MarketplaceCta from '../components/MarketplaceCta.astro';
+import Icon from '../components/Icon.astro';
+import {
+  experienceLevelOptions,
+  roleTrackOptions,
+  trainingGoalOptions,
+} from '../data/forms';
+---
+
+<BaseLayout
+  title="Start Training — Linkage VA Hub"
+  description="Tell us your goals and we'll recommend the right Filipino VA training track to launch your remote career."
+>
+  <section class="form-page">
+    <div class="container">
+      <div class="form-head">
+        <h1>Start Your Training Path</h1>
+        <p>Tell us about your goals and we'll recommend the right training track.</p>
+      </div>
+
+      <div class="form-shell">
+        <form data-validate data-success="#training-success" data-supabase-table="training_signups">
+          <div class="field">
+            <label class="field-label" for="tr-name">Full name <span class="req">*</span></label>
+            <input class="input" id="tr-name" name="fullName" type="text" required />
+            <span class="field-error">Please enter your full name.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="tr-email">Email <span class="req">*</span></label>
+            <input class="input" id="tr-email" name="email" type="email" required />
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="tr-city">City/Province <span class="req">*</span></label>
+            <input class="input" id="tr-city" name="city" type="text" required />
+            <span class="field-error">Please enter your city or province.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="tr-level">Current Experience Level <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="tr-level" name="experienceLevel" required>
+                <option value="" disabled selected>No remote work experience</option>
+                {experienceLevelOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select your experience level.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="tr-track">Desired Role Track <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="tr-track" name="roleTrack" required>
+                <option value="" disabled selected>Executive Assistant</option>
+                {roleTrackOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select a role track.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="tr-avail">Weekly Availability for Training</label>
+            <input class="input" id="tr-avail" name="weeklyAvailability" type="text" placeholder="e.g. 8–10 hrs/week" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="tr-goal">Primary Goal <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="tr-goal" name="primaryGoal" required>
+                <option value="" disabled selected>Get my first VA role</option>
+                {trainingGoalOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select your primary goal.</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Start My Training Path</button>
+          </div>
+        </form>
+
+        <div class="form-success" id="training-success">
+          <span class="ok-mark"><Icon name="check" size={28} /></span>
+          <h2>You're on your way!</h2>
+          <p>We've matched you to a training track. A great next step is a certification assessment — pass it and earn a blockchain-verified <strong>NFT certificate</strong> employers can trust. Try <a href="/course-catalog/general-va-fundamentals">General VA Fundamentals</a> or <a href="/course-catalog/english-business-communication">Business English</a> to start.</p>
+          <div class="tr-success-actions">
+            <a class="btn btn-primary" href="/course-catalog">Browse the Course Catalog</a>
+            <a class="btn btn-outline" href="/">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MarketplaceCta />
+  <FormValidator />
+
+  <style>
+    .form-success .tr-success-actions {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .form-success p a { color: var(--color-primary); font-weight: 600; }
+    .form-success p a:hover { text-decoration: underline; }
+  </style>
+</BaseLayout>

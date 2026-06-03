@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TalentIntakeForm from '../components/TalentIntakeForm.astro';
+import FormValidator from '../components/FormValidator.astro';
+import MarketplaceCta from '../components/MarketplaceCta.astro';
+---
+
+<BaseLayout
+  title="Post a Job — Linkage VA Hub"
+  description="Tell us your hiring needs and we'll match you with the right Filipino virtual assistant talent."
+>
+  <section class="form-page">
+    <div class="container">
+      <div class="form-head">
+        <h1>Tell Us What You Need</h1>
+        <p>Share your hiring needs and we'll help you find the right Filipino VA talent.</p>
+      </div>
+      <TalentIntakeForm supabaseTable="job_post_submissions" />
+    </div>
+  </section>
+
+  <MarketplaceCta />
+  <FormValidator />
+</BaseLayout>

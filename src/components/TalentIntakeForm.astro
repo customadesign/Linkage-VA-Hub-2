@@ -1,0 +1,86 @@
+---
+import { roleOptions, vaCountOptions, hoursPerWeekOptions } from '../data/forms';
+import Icon from './Icon.astro';
+
+const {
+  supabaseTable = 'business_intake_submissions',
+} = Astro.props;
+---
+
+<div class="form-shell">
+  <form data-validate data-success="#intake-success" data-supabase-table={supabaseTable}>
+    <div class="field">
+      <label class="field-label" for="intake-name">Full name <span class="req">*</span></label>
+      <input class="input" id="intake-name" name="fullName" type="text" required />
+      <span class="field-error">Please enter your full name.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="intake-email">Work Email <span class="req">*</span></label>
+      <input class="input" id="intake-email" name="workEmail" type="email" required />
+      <span class="field-error">Please enter a valid work email.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="intake-company">Company</label>
+      <input class="input" id="intake-company" name="company" type="text" />
+    </div>
+
+    <div class="field">
+      <span class="field-label">Roles Needed (select all that apply)</span>
+      <div class="checkbox-grid">
+        {
+          roleOptions.map((role) => (
+            <label class="check">
+              <input type="checkbox" name="roles" value={role} />
+              {role}
+            </label>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="intake-count">Number of Virtual Assistant <span class="req">*</span></label>
+      <div class="select-wrap">
+        <select class="select-field" id="intake-count" name="vaCount" required>
+          <option value="" disabled selected>1</option>
+          {vaCountOptions.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      </div>
+      <span class="field-error">Please select how many VAs you need.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="intake-hours">Hour per Week <span class="req">*</span></label>
+      <div class="select-wrap">
+        <select class="select-field" id="intake-hours" name="hoursPerWeek" required>
+          <option value="" disabled selected>e.g. 20–40</option>
+          {hoursPerWeekOptions.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      </div>
+      <span class="field-error">Please select expected hours per week.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="intake-budget">Budget Rate</label>
+      <input class="input" id="intake-budget" name="budgetRate" type="text" placeholder="e.g. $5–10/hr" />
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="intake-desc">Brief Description</label>
+      <textarea class="textarea" id="intake-desc" name="description" placeholder="Tell us about the role and what you're looking for..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-block">Request Talent Recommendations</button>
+    </div>
+  </form>
+
+  <div class="form-success" id="intake-success">
+    <span class="ok-mark"><Icon name="check" size={28} /></span>
+    <h2>Request received!</h2>
+    <p>Thanks — our team will review your needs and send tailored Filipino VA recommendations to your inbox shortly.</p>
+    <a class="btn btn-primary" href="/find-a-virtual-assistant">Browse VAs Now</a>
+  </div>
+</div>

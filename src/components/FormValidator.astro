@@ -1,0 +1,209 @@
+---
+// Drop-in client-side validation + optional Supabase submission for any `form[data-validate]`.
+// Required fields: native `required` on input/select/textarea.
+// Required radio/checkbox groups: add `data-required-group` to the wrapping element.
+// Success target: set `data-success="#selector"` on the form.
+---
+<script>
+  const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+
+  const tableColumns: Record<string, string[]> = {
+    job_post_submissions: [
+      'full_name',
+      'work_email',
+      'company',
+      'roles',
+      'va_count',
+      'hours_per_week',
+      'budget_rate',
+      'description',
+    ],
+    business_intake_submissions: [
+      'full_name',
+      'work_email',
+      'company',
+      'roles',
+      'va_count',
+      'hours_per_week',
+      'budget_rate',
+      'description',
+    ],
+    va_applications: [
+      'full_name',
+      'email',
+      'location',
+      'primary_role',
+      'years_experience',
+      'key_skills',
+      'availability_type',
+      'hourly_rate',
+      'certification',
+    ],
+    training_signups: [
+      'full_name',
+      'email',
+      'city',
+      'experience_level',
+      'role_track',
+      'weekly_availability',
+      'primary_goal',
+    ],
+  };
+
+  function clearInvalid(el: Element | null) {
+    el?.closest('.field, [data-required-group]')?.classList.remove('invalid');
+  }
+
+  const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  function toSnakeCase(value: string) {
+    return value.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+  }
+
+  function formDataToObject(form: HTMLFormElement) {
+    const data = new FormData(form);
+    const payload: Record<string, FormDataEntryValue | FormDataEntryValue[]> = {};
+
+    data.forEach((value, key) => {
+      if (payload[key]) {
+        payload[key] = Array.isArray(payload[key])
+          ? [...payload[key], value]
+          : [payload[key] as FormDataEntryValue, value];
+        return;
+      }
+
+      payload[key] = value;
+    });
+
+    return payload;
+  }
+
+  function setSubmitError(form: HTMLFormElement, message = '') {
+    let error = form.querySelector<HTMLElement>('[data-submit-error]');
+
+    if (!error) {
+      error = document.createElement('p');
+      error.className = 'submit-error';
+      error.dataset.submitError = '';
+      error.setAttribute('role', 'alert');
+      form.querySelector('.form-actions')?.prepend(error);
+    }
+
+    error.textContent = message;
+    error.hidden = message === '';
+  }
+
+  function setSubmitting(form: HTMLFormElement, submitting: boolean) {
+    form.querySelectorAll<HTMLButtonElement>('button[type="submit"]').forEach((button) => {
+      button.disabled = submitting;
+      button.setAttribute('aria-busy', submitting ? 'true' : 'false');
+    });
+  }
+
+  async function submitToSupabase(form: HTMLFormElement, payload: Record<string, unknown>) {
+    const table = form.dataset.supabaseTable;
+    if (!table) return;
+
+    const columns = tableColumns[table];
+    if (!columns) throw new Error(`Unsupported submission table: ${table}`);
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      console.warn('Supabase env vars are not configured; skipping remote form submission.');
+      return;
+    }
+
+    const record: Record<string, unknown> = {
+      source_path: window.location.pathname,
+      payload,
+    };
+
+    Object.entries(payload).forEach(([key, value]) => {
+      const column = toSnakeCase(key);
+      if (columns.includes(column)) record[column] = value;
+    });
+
+    const response = await fetch(`${supabaseUrl}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: {
+        apikey: supabaseAnonKey,
+        Authorization: `Bearer ${supabaseAnonKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify(record),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Supabase submission failed with ${response.status}`);
+    }
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-validate]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let ok = true;
+      let firstInvalid: Element | null = null;
+
+      setSubmitError(form);
+      form.querySelectorAll('.field, [data-required-group]').forEach((f) =>
+        f.classList.remove('invalid')
+      );
+
+      form
+        .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]')
+        .forEach((el) => {
+          const field = el.closest('.field');
+          let valid = el.value.trim() !== '';
+          if (valid && el.getAttribute('type') === 'email') valid = emailRe.test(el.value);
+          if (!valid) {
+            ok = false;
+            field?.classList.add('invalid');
+            firstInvalid = firstInvalid || field;
+          }
+        });
+
+      form.querySelectorAll('[data-required-group]').forEach((group) => {
+        if (group.querySelectorAll('input:checked').length === 0) {
+          ok = false;
+          group.classList.add('invalid');
+          firstInvalid = firstInvalid || group;
+        }
+      });
+
+      if (!ok) {
+        (firstInvalid as Element | null)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const payload = formDataToObject(form);
+
+      try {
+        setSubmitting(form, true);
+        await submitToSupabase(form, payload);
+      } catch (error) {
+        console.error(error);
+        setSubmitError(form, 'Something went wrong. Please try again in a moment.');
+        setSubmitting(form, false);
+        return;
+      }
+
+      const target = form.dataset.success;
+      const success = target ? document.querySelector(target) : null;
+      form.classList.add('submitted');
+      if (success) {
+        success.classList.add('show');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    form.addEventListener('input', (e) => {
+      clearInvalid(e.target as Element);
+      setSubmitError(form);
+    });
+    form.addEventListener('change', (e) => {
+      clearInvalid(e.target as Element);
+      setSubmitError(form);
+    });
+  });
+</script>

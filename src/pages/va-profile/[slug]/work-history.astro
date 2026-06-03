@@ -1,0 +1,30 @@
+---
+import ProfileLayout from '../../../layouts/ProfileLayout.astro';
+import { vas, type VA } from '../../../data/vas';
+
+export function getStaticPaths() {
+  return vas.map((va) => ({ params: { slug: va.slug }, props: { va } }));
+}
+
+const { va } = Astro.props as { va: VA };
+---
+
+<ProfileLayout va={va} active="work-history" title={`${va.name} — Work History | Linkage VA Hub`}>
+  <h2 class="pf-h">Work Experience</h2>
+
+  {va.workHistory.map((job) => (
+    <div class="pf-entry">
+      <div class="pf-entry-head">
+        <div>
+          <p class="pf-entry-title">{job.title}</p>
+          <p class="pf-entry-company">{job.company}</p>
+        </div>
+        <span class="pf-entry-period">{job.period}</span>
+      </div>
+      <p>{job.description}</p>
+      <div class="pf-chips">
+        {job.skills.map((s) => <span class="pf-chip">{s}</span>)}
+      </div>
+    </div>
+  ))}
+</ProfileLayout>

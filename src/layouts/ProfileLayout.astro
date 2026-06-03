@@ -1,0 +1,417 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { profileTabs, type VA, type ProfileTabKey } from '../data/vas';
+
+interface Props {
+  va: VA;
+  active: ProfileTabKey; // which tab is current
+  title?: string;
+}
+const { va: profile, active, title } = Astro.props;
+const tabs = profileTabs(profile.slug);
+
+const ico: Record<string, string> = {
+  star: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.8 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor" stroke="none"/>',
+  pin: '<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
+  rate: '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.6.9-2.6 2.1 0 2.7 5.3 1.4 5.3 4.1 0 1.2-1.1 2.1-2.7 2.1-1.2 0-2.2-.6-2.7-1.5M12 6.4v1.4M12 16.1v1.4"/>',
+  completed: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  truck: '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
+  user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.3 3.6 8.5S14.4 18.2 12 20.5C9.6 18.2 8.4 15.2 8.4 12S9.6 5.8 12 3.5z"/>',
+  chat: '<path d="M4 5h16v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+  share: '<circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 10.9l7.8-3.8M8.1 13.1l7.8 3.8"/>',
+  heart: '<path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.6 12 20 12 20z"/>',
+  check: '<path d="M5 12.5l4 4 10-10"/>',
+  shield: '<path d="M12 3l7 2.6v5.4c0 4.4-3 7-7 8-4-1-7-3.6-7-8V5.6z"/><path d="M9 12l2 2 4-4"/>',
+  cert: '<rect x="5" y="3.5" width="14" height="11" rx="2"/><circle cx="12" cy="9" r="2.4"/><path d="M9.5 13l-1 7.5 3.5-2 3.5 2-1-7.5"/>',
+};
+
+function svg(name: string, size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[name] ?? ''}</svg>`;
+}
+---
+
+<BaseLayout title={title ?? `${profile.name} — Linkage VA Hub`}>
+  <section class="pf-page">
+    <div class="container-wide">
+      <!-- Header card -->
+      <div class="pf-header">
+        <div class="pf-id">
+          <img class="pf-avatar" src={profile.profileAvatar} alt={`Portrait of ${profile.name}`} width="96" height="96" loading="eager" />
+          <div class="pf-id-text">
+            <h1>{profile.name}</h1>
+            <p class="pf-role">{profile.title}</p>
+            <div class="pf-meta">
+              <span class="pf-meta-item pf-star"><Fragment set:html={svg('star', 16)} /> {profile.rating} ({profile.reviews} reviews)</span>
+              <span class="pf-meta-item"><Fragment set:html={svg('pin', 16)} /> {profile.location}</span>
+              <span class="pf-meta-item"><Fragment set:html={svg('calendar', 16)} /> Member since {profile.memberSince}</span>
+            </div>
+          </div>
+        </div>
+        <div class="pf-badges">
+          {profile.badges.map((b) => (
+            <span class="pf-badge"><Fragment set:html={svg('check', 14)} /> {b}</span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="pf-body">
+        <div class="pf-main">
+          <div class="pf-stats">
+            {profile.stats.map((s) => (
+              <div class="pf-stat">
+                <span class="pf-stat-ico"><Fragment set:html={svg(s.icon, 22)} /></span>
+                <span class="pf-stat-text">
+                  <strong>{s.value}</strong>
+                  <small>{s.label}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <nav class="pf-tabs" aria-label="Profile sections">
+            {tabs.map((t) => (
+              <a
+                href={t.href}
+                class:list={['pf-tab', { 'is-active': t.key === active }]}
+                aria-current={t.key === active ? 'page' : undefined}
+              >{t.label}</a>
+            ))}
+          </nav>
+
+          <div class="pf-content">
+            <slot />
+          </div>
+        </div>
+
+        <aside class="pf-aside">
+          <div class="pf-toolbar">
+            <a class="btn btn-primary btn-sm" href="#contact">Contact {profile.name.split(' ')[0]}</a>
+            <a class="btn btn-outline btn-sm" href="#contact">Schedule Interview</a>
+            <button type="button" class="pf-icon-btn" aria-label="Share profile"><Fragment set:html={svg('share', 18)} /></button>
+            <button type="button" class="pf-icon-btn" aria-label="Save profile"><Fragment set:html={svg('heart', 18)} /></button>
+          </div>
+
+          <div class="pf-card" id="contact">
+            <div class="pf-price">
+              <strong>{profile.rateRange}</strong> <span>/ per hour</span>
+            </div>
+            <ul class="pf-details">
+              {profile.sidebar.map((d) => (
+                <li>
+                  <span class="pf-detail-label"><Fragment set:html={svg(d.icon, 17)} /> {d.label}</span>
+                  <span class="pf-detail-value">{d.value}</span>
+                </li>
+              ))}
+            </ul>
+            <a class="btn btn-primary btn-block" href="#contact">Contact Me</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="pf-cta">
+    <div class="container">
+      <h2>READY TO WORK WITH {profile.name.split(' ')[0].toUpperCase()}?</h2>
+      <p>Contact {profile.name.split(' ')[0]} to discuss your needs and schedule an interview.</p>
+      <div class="pf-cta-actions">
+        <a class="btn pf-cta-light" href="#contact">Send Message</a>
+        <a class="btn pf-cta-outline" href="#contact">Schedule Interview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pf-page { padding: 36px 0 56px; background: var(--color-bg-alt); }
+
+  /* Header card */
+  .pf-header {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: linear-gradient(120deg, #1f8ed1 0%, var(--color-primary) 55%, var(--color-primary-600) 100%);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    box-shadow: var(--shadow-card);
+  }
+  .pf-id { display: flex; align-items: center; gap: 20px; }
+  .pf-avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.55);
+    flex: none;
+  }
+  .pf-id-text h1 { color: #fff; font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 4px; }
+  .pf-role { color: rgba(255, 255, 255, 0.9); font-weight: 600; margin: 0 0 12px; font-size: 15px; }
+  .pf-meta { display: flex; flex-wrap: wrap; gap: 18px; }
+  .pf-meta-item { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.92); }
+  .pf-meta-item :global(svg) { opacity: 0.95; }
+  .pf-star { color: #ffd166; font-weight: 700; }
+  .pf-star :global(svg) { color: #ffd166; }
+
+  .pf-badges { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .pf-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-size: 12.5px; font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Body layout */
+  .pf-body {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    margin-top: 26px;
+    align-items: start;
+  }
+  .pf-main, .pf-aside { min-width: 0; }
+
+  /* Stats */
+  .pf-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-soft);
+  }
+  .pf-stat { display: flex; align-items: center; gap: 12px; }
+  .pf-stat + .pf-stat { border-left: 1px solid var(--color-border); padding-left: 18px; }
+  .pf-stat-ico {
+    width: 42px; height: 42px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+  .pf-stat-text { display: flex; flex-direction: column; line-height: 1.3; }
+  .pf-stat-text strong { color: var(--color-dark-900); font-size: 17px; }
+  .pf-stat-text small { color: var(--color-text-muted); font-size: 13px; }
+
+  /* Tabs */
+  .pf-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+  }
+  .pf-tab {
+    font-size: 14px; font-weight: 600;
+    color: var(--color-text-muted);
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: #fff;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .pf-tab:hover { color: var(--color-primary); border-color: var(--color-primary); }
+  .pf-tab.is-active {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+
+  /* Content card */
+  .pf-content {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Aside */
+  .pf-aside { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 16px; }
+  .pf-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pf-icon-btn {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+  .pf-icon-btn:hover { color: var(--color-primary); border-color: var(--color-primary); }
+
+  .pf-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+  }
+  .pf-price { margin-bottom: 16px; }
+  .pf-price strong { font-size: 26px; color: var(--color-dark-900); }
+  .pf-price span { color: var(--color-text-muted); font-size: 14px; }
+  .pf-details { list-style: none; margin: 0 0 18px; padding: 0; }
+  .pf-details li {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 14px;
+  }
+  .pf-details li:last-child { border-bottom: 0; }
+  .pf-detail-label { display: inline-flex; align-items: center; gap: 9px; color: var(--color-text-muted); }
+  .pf-detail-value { color: var(--color-dark-900); font-weight: 600; }
+
+  /* CTA band */
+  .pf-cta {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-700));
+    color: #fff;
+    text-align: center;
+    padding: 56px 0;
+  }
+  .pf-cta h2 { color: #fff; font-size: clamp(24px, 3vw, 34px); letter-spacing: 0.5px; margin-bottom: 10px; }
+  .pf-cta p { color: rgba(255, 255, 255, 0.88); max-width: 560px; margin: 0 auto 24px; }
+  .pf-cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pf-cta-light { background: #fff; color: var(--color-primary); }
+  .pf-cta-light:hover { background: #eef4fb; }
+  .pf-cta-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+  .pf-cta-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+  @media (max-width: 960px) {
+    .pf-body { grid-template-columns: 1fr; }
+    .pf-aside { position: static; order: -1; }
+    .pf-toolbar { justify-content: flex-start; }
+  }
+  @media (max-width: 620px) {
+    .pf-header { padding: 22px; }
+    .pf-id { gap: 14px; }
+    .pf-avatar { width: 72px; height: 72px; }
+    .pf-badges { flex-direction: row; align-items: flex-start; }
+    .pf-stats { grid-template-columns: 1fr; }
+    .pf-stat + .pf-stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--color-border); padding-top: 14px; }
+    .pf-content { padding: 22px 18px; }
+  }
+</style>
+
+<!-- Shared content styling used by all four tab pages -->
+<style is:global>
+  .pf-content .pf-h { font-size: 20px; color: var(--color-dark-900); margin: 0 0 16px; }
+  .pf-content .pf-sub { font-size: 16px; color: var(--color-dark-900); margin: 24px 0 12px; }
+  .pf-content p { color: var(--color-text); font-size: 15px; }
+
+  .pf-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+  .pf-chip {
+    font-size: 13px; font-weight: 600;
+    color: var(--color-dark-900);
+    background: var(--color-primary-soft);
+    border: 1px solid #d3e4f1;
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+  }
+  .pf-chip-grey { color: var(--color-text); background: #f2f5fa; border-color: var(--color-border); }
+
+  .pf-group-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 700; color: var(--color-dark-900);
+    margin: 18px 0 12px;
+  }
+
+  /* Availability list */
+  .pf-avail { list-style: none; margin: 0; padding: 0; }
+  .pf-avail li { padding: 6px 0 14px; }
+  .pf-avail .lbl { display: block; font-weight: 700; color: var(--color-dark-900); font-size: 14px; margin-bottom: 3px; }
+  .pf-avail .val { color: var(--color-text-muted); font-size: 14px; }
+
+  /* Work history / cert entries */
+  .pf-entry {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    background: var(--color-bg-alt);
+  }
+  .pf-entry:last-child { margin-bottom: 0; }
+  .pf-entry-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .pf-entry-title { font-size: 16px; color: var(--color-dark-900); font-weight: 700; margin: 0 0 2px; }
+  .pf-entry-company { color: var(--color-primary); font-size: 14px; font-weight: 600; margin: 0; }
+  .pf-entry-period { color: var(--color-text-muted); font-size: 13px; white-space: nowrap; }
+  .pf-entry p { font-size: 14px; margin: 12px 0 14px; color: var(--color-text); }
+
+  /* Reviews */
+  .pf-rating-summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .pf-rating-score { text-align: center; }
+  .pf-rating-score .num { font-size: 44px; font-weight: 800; color: var(--color-dark-900); line-height: 1; }
+  .pf-rating-score .stars { color: var(--color-star); font-size: 16px; display: block; margin: 6px 0 4px; }
+  .pf-rating-score .count { color: var(--color-text-muted); font-size: 13px; }
+  .pf-bars { display: flex; flex-direction: column; gap: 7px; }
+  .pf-bar-row { display: grid; grid-template-columns: 48px 1fr 28px; align-items: center; gap: 10px; font-size: 13px; color: var(--color-text-muted); }
+  .pf-bar-track { height: 8px; background: #eef2f8; border-radius: 999px; overflow: hidden; }
+  .pf-bar-fill { height: 100%; background: var(--color-primary); border-radius: 999px; }
+
+  .pf-review { padding: 18px 0; border-bottom: 1px solid var(--color-border); }
+  .pf-review:last-child { border-bottom: 0; padding-bottom: 0; }
+  .pf-review-head { display: flex; align-items: flex-start; gap: 12px; }
+  .pf-review-avatar {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 15px;
+  }
+  .pf-review-id { flex: 1; }
+  .pf-review-id .name { font-weight: 700; color: var(--color-dark-900); font-size: 15px; }
+  .pf-review-id .role { color: var(--color-text-muted); font-size: 13px; }
+  .pf-review-when { color: var(--color-text-muted); font-size: 13px; white-space: nowrap; }
+  .pf-review .stars { color: var(--color-star); font-size: 14px; margin: 8px 0 6px; }
+  .pf-review p { font-size: 14px; margin: 0; color: var(--color-text); }
+
+  /* Certifications */
+  .pf-cert-head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .pf-cert-ico {
+    width: 42px; height: 42px; flex: none;
+    border-radius: 10px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    display: grid; place-items: center;
+  }
+  .pf-cert-body { flex: 1; min-width: 0; }
+  .pf-cert-meta { color: var(--color-text-muted); font-size: 13px; margin: 2px 0 0; }
+  .pf-cert-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; white-space: nowrap; }
+  .pf-cert-link { color: var(--color-primary); font-weight: 600; font-size: 13px; }
+  .pf-cert-link:hover { text-decoration: underline; }
+  .pf-cert-verified {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: var(--color-success); font-size: 12.5px; font-weight: 600;
+  }
+
+  @media (max-width: 620px) {
+    .pf-rating-summary { grid-template-columns: 1fr; gap: 16px; }
+    .pf-cert-actions { flex-direction: row; align-items: center; }
+  }
+</style>

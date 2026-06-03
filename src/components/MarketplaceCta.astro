@@ -1,0 +1,157 @@
+---
+interface Props {
+  heading?: string;
+  subtext?: string;
+  variant?: 'search' | 'buttons';
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  heading = 'See How A VA Can Serve Your Business.',
+  subtext = 'Join thousands of businesses growing faster with skilled Filipino virtual assistants.',
+  variant = 'search',
+  primaryLabel = 'Get Started',
+  primaryHref = '/post-a-job',
+  secondaryLabel = 'Find a Job',
+  secondaryHref = '/find-a-job',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container-wide">
+    <div class="cta-inner">
+      <div class="cta-copy">
+        <h2>{heading}</h2>
+        <p>{subtext}</p>
+        {
+          variant === 'search' ? (
+            <form class="cta-search" onsubmit="event.preventDefault();">
+              <label class="sr-only" for="cta-q">What do you need help with?</label>
+              <input id="cta-q" type="text" placeholder="What do you need help with?" />
+              <button type="submit" class="btn">{primaryLabel}</button>
+            </form>
+          ) : (
+            <div class="cta-actions">
+              <a class="btn cta-btn-light" href={primaryHref}>{primaryLabel}</a>
+              <a class="btn cta-btn-outline" href={secondaryHref}>{secondaryLabel}</a>
+            </div>
+          )
+        }
+      </div>
+      <div class="cta-art" aria-hidden="true">
+        <div class="cta-card cta-card-a">
+          <span class="cta-avatar"></span>
+          <span class="cta-lines"><i></i><i></i></span>
+        </div>
+        <div class="cta-card cta-card-b">
+          <span class="cta-avatar alt"></span>
+          <span class="cta-lines"><i></i><i></i></span>
+        </div>
+        <div class="cta-badge">★ Trusted by 5,000+ teams</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background: linear-gradient(135deg, var(--color-primary-700), var(--color-primary));
+    color: #fff;
+  }
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 0;
+  }
+  .cta-copy h2 { color: #fff; font-size: clamp(24px, 3vw, 34px); margin-bottom: 10px; }
+  .cta-copy p { color: rgba(255, 255, 255, 0.86); max-width: 460px; font-size: 16px; }
+
+  .cta-search {
+    display: flex;
+    gap: 10px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    padding: 7px 7px 7px 8px;
+    max-width: 520px;
+    margin-top: 22px;
+  }
+  .cta-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--color-text);
+  }
+  .cta-search input:focus { outline: none; }
+  .cta-search .btn { background: var(--color-dark-900); color: #fff; }
+  .cta-search .btn:hover { background: #11183d; }
+
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .cta-btn-light { background: #fff; color: var(--color-primary); }
+  .cta-btn-light:hover { background: #eef4fb; }
+  .cta-btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+  .cta-btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+  .cta-art {
+    position: relative;
+    min-height: 200px;
+    display: grid;
+    place-items: center;
+  }
+  .cta-card {
+    position: absolute;
+    width: 230px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .cta-card-a { transform: translate(-40px, -46px) rotate(-4deg); }
+  .cta-card-b { transform: translate(48px, 40px) rotate(4deg); }
+  .cta-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #ffd166; flex: none;
+  }
+  .cta-avatar.alt { background: #8ad1ff; }
+  .cta-lines { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .cta-lines i { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.5); display: block; }
+  .cta-lines i:last-child { width: 60%; }
+  .cta-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #fff;
+    color: var(--color-dark-900);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-width: 900px) {
+    .cta-inner { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
+    .cta-art { display: none; }
+  }
+  @media (max-width: 480px) {
+    .cta-search {
+      flex-wrap: wrap;
+      border-radius: 16px;
+      gap: 8px;
+      padding: 10px;
+    }
+    .cta-search input { width: 100%; padding: 8px 12px; }
+    .cta-search .btn { width: 100%; }
+  }
+</style>

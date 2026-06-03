@@ -1,0 +1,293 @@
+---
+import { navItems } from '../data/nav';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header">
+  <div class="container-wide header-inner">
+    <a class="brand" href="/" aria-label="Linkage.ph home">
+      <img
+        class="brand-logo"
+        src="/brand/linkage-logo.png"
+        alt="Linkage.ph"
+        width="440"
+        height="140"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          navItems.map((group) => (
+            <li class="nav-item">
+              <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+                {group.label}
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="dropdown">
+                <ul>
+                  {group.children?.map((it) => (
+                    <li>
+                      <a href={it.href}>
+                        <span class="d-icon"><Icon name={it.icon} size={20} /></span>
+                        {it.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="signin-link" href="/sign-in">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        Sign In
+      </a>
+      <a class="btn btn-primary btn-sm" href="/post-a-job">Post A Job</a>
+      <a class="btn btn-outline btn-sm" href="/find-a-job">Find A Job</a>
+    </div>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      {
+        navItems.map((group) => (
+          <li class="m-group">
+            <details>
+              <summary>{group.label}</summary>
+              <ul>
+                {group.children?.map((it) => (
+                  <li>
+                    <a href={it.href}>
+                      <span class="d-icon"><Icon name={it.icon} size={18} /></span>
+                      {it.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))
+      }
+      <li class="m-actions">
+        <a class="btn btn-ghost btn-block" href="/sign-in">Sign In</a>
+        <a class="btn btn-primary btn-block" href="/post-a-job">Post A Job</a>
+        <a class="btn btn-outline btn-block" href="/find-a-job">Find A Job</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: var(--header-h);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+  .brand-logo {
+    height: 34px;
+    width: auto;
+    display: block;
+  }
+  @media (max-width: 1100px) {
+    .brand-logo { height: 30px; }
+  }
+
+  .primary-nav { margin-inline: auto; }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-item { position: relative; }
+  .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-dark-900);
+    padding: 10px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .nav-trigger svg { transition: transform 0.2s ease; }
+  .nav-item:hover .nav-trigger,
+  .nav-trigger[aria-expanded='true'] { color: var(--color-primary); }
+  .nav-item:hover .nav-trigger svg { transform: rotate(180deg); }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    min-width: 256px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .dropdown::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-left: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-border);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .nav-item:hover .dropdown,
+  .nav-item:focus-within .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown ul { list-style: none; margin: 0; padding: 0; }
+  .dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-dark-900);
+  }
+  .d-icon { color: var(--color-primary); display: inline-flex; flex: none; }
+  .dropdown a:hover { background: var(--color-primary-soft); color: var(--color-primary); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .signin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--color-dark-900);
+  }
+  .signin-link:hover { color: var(--color-primary); }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    margin-left: auto;
+  }
+  .menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--color-dark-900);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    border-top: 1px solid var(--color-border);
+    background: #fff;
+    padding: 12px 18px 24px;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+  }
+  .mobile-menu > ul { list-style: none; margin: 0; padding: 0; }
+  .m-group { border-bottom: 1px solid var(--color-border); }
+  .m-group summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 4px;
+    font-weight: 700;
+    color: var(--color-dark-900);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .m-group summary::-webkit-details-marker { display: none; }
+  .m-group summary::after { content: '+'; font-size: 20px; color: var(--color-primary); }
+  .m-group details[open] summary::after { content: '\2013'; }
+  .m-group details ul { list-style: none; margin: 0; padding: 0 0 10px; }
+  .m-group details a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 15px;
+    color: var(--color-text);
+  }
+  .m-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 18px;
+  }
+
+  @media (max-width: 1100px) {
+    .primary-nav, .header-actions { display: none; }
+    .menu-toggle { display: flex; }
+    .header-inner { gap: 12px; }
+  }
+  @media (min-width: 1101px) {
+    .mobile-menu { display: none !important; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+  });
+</script>

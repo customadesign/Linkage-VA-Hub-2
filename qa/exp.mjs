@@ -1,0 +1,15 @@
+import { chromium } from 'playwright-core';
+const route = process.argv[2] || '/sign-in';
+const css = process.argv[3] || '';
+const w = Number(process.argv[4] || 375);
+const b = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
+const p = await ctx.newPage();
+await p.goto('http://localhost:4321' + route, { waitUntil: 'load' });
+await p.waitForTimeout(300);
+const before = await p.evaluate(() => document.documentElement.scrollWidth);
+if (css) await p.addStyleTag({ content: css });
+await p.waitForTimeout(200);
+const after = await p.evaluate(() => document.documentElement.scrollWidth);
+console.log('route', route, 'vw', w, 'before', before, 'after', after);
+await b.close();

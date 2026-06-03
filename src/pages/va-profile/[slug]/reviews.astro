@@ -1,0 +1,51 @@
+---
+import ProfileLayout from '../../../layouts/ProfileLayout.astro';
+import { vas, type VA } from '../../../data/vas';
+
+export function getStaticPaths() {
+  return vas.map((va) => ({ params: { slug: va.slug }, props: { va } }));
+}
+
+const { va } = Astro.props as { va: VA };
+
+const total = va.ratingBreakdown.reduce((n, r) => n + r.count, 0);
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+---
+
+<ProfileLayout va={va} active="reviews" title={`${va.name} — Reviews | Linkage VA Hub`}>
+  <h2 class="pf-h">Reviews</h2>
+
+  <div class="pf-rating-summary">
+    <div class="pf-rating-score">
+      <span class="num">{va.rating}</span>
+      <span class="stars">{stars(Math.round(va.rating))}</span>
+      <span class="count">{total} reviews</span>
+    </div>
+    <div class="pf-bars">
+      {va.ratingBreakdown.map((r) => (
+        <div class="pf-bar-row">
+          <span>{r.stars} star</span>
+          <span class="pf-bar-track">
+            <span class="pf-bar-fill" style={`width:${total ? (r.count / total) * 100 : 0}%`}></span>
+          </span>
+          <span>{r.count}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {va.profileReviews.map((rv) => (
+    <div class="pf-review">
+      <div class="pf-review-head">
+        <span class="pf-review-avatar">{rv.name.charAt(0)}</span>
+        <div class="pf-review-id">
+          <span class="name">{rv.name}</span><br />
+          <span class="role">{rv.role}</span>
+        </div>
+        <span class="pf-review-when">{rv.when}</span>
+      </div>
+      <div class="stars">{stars(rv.rating)}</div>
+      <p>{rv.text}</p>
+    </div>
+  ))}
+</ProfileLayout>

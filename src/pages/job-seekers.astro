@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AccountSignup from '../components/AccountSignup.astro';
+import MarketplaceCta from '../components/MarketplaceCta.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Job Seekers — Create a Free Jobseeker Account | Linkage"
+  description="Create a free Linkage jobseeker account and find remote virtual assistant work with vetted global employers."
+>
+  <AccountSignup
+    eyebrow="Find Jobs"
+    eyebrowHref="/find-a-job"
+    title="Job Seekers"
+    subtitle="Create A Free Jobseeker Account, Find A Job Today!"
+    idPrefix="seeker"
+  />
+
+  <section class="section js-cert">
+    <div class="container">
+      <div class="js-cert-card">
+        <div class="js-cert-copy">
+          <span class="js-cert-eyebrow"><Icon name="shield" size={15} /> Stand out to employers</span>
+          <h2>Get certified. Earn an NFT certificate.</h2>
+          <p>
+            Pass a Linkage certification assessment and we issue a blockchain-verified certificate that
+            immutably proves your skills — the trust signal global employers screen for first.
+          </p>
+        </div>
+        <div class="js-cert-actions">
+          <a class="btn btn-primary" href="/course-catalog">Browse Certifications</a>
+          <a class="btn btn-outline" href="/verify">How verification works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MarketplaceCta />
+
+  <style>
+    .js-cert { padding-top: 0; }
+    .js-cert-card {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; flex-wrap: wrap;
+      background: var(--color-primary-soft);
+      border: 1px solid #d3e4f1;
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+    }
+    .js-cert-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 700; color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .js-cert-card h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 8px; }
+    .js-cert-card p { margin: 0; color: var(--color-text); max-width: 560px; }
+    .js-cert-actions { display: flex; gap: 12px; flex-wrap: wrap; flex: none; }
+    @media (max-width: 720px) { .js-cert-card { padding: 26px 22px; } }
+  </style>
+</BaseLayout>

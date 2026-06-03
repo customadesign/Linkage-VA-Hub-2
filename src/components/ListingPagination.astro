@@ -1,0 +1,61 @@
+---
+interface Props {
+  current?: number;
+  total?: number;
+}
+const { current = 1, total = 4 } = Astro.props;
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+---
+
+<nav class="pagination" aria-label="Pagination">
+  <a class="page-arrow" href="#" aria-label="Previous page" aria-disabled={current === 1}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+  </a>
+  {
+    pages.map((p) => (
+      <a
+        class:list={['page-num', { active: p === current }]}
+        href="#"
+        aria-current={p === current ? 'page' : undefined}
+      >
+        {p}
+      </a>
+    ))
+  }
+  <span class="page-ellipsis">…</span>
+  <a class="page-arrow" href="#" aria-label="Next page">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+</nav>
+
+<style>
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 44px;
+  }
+  .page-num, .page-arrow {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-dark-900);
+  }
+  .page-num:hover, .page-arrow:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .page-num.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+  .page-arrow[aria-disabled='true'] { opacity: 0.4; pointer-events: none; }
+  .page-ellipsis { color: var(--color-text-muted); padding: 0 4px; }
+</style>

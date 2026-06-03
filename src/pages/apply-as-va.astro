@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormValidator from '../components/FormValidator.astro';
+import MarketplaceCta from '../components/MarketplaceCta.astro';
+import Icon from '../components/Icon.astro';
+import {
+  primaryRoleOptions,
+  experienceOptions,
+  availabilityTypeOptions,
+  certificationOptions,
+} from '../data/forms';
+---
+
+<BaseLayout
+  title="Apply as a VA — Linkage VA Hub"
+  description="Apply to join Linkage as a Filipino virtual assistant. Complete your profile for marketplace readiness."
+>
+  <section class="form-page">
+    <div class="container">
+      <div class="form-head">
+        <h1>Apply To Join Linkage</h1>
+        <p>Complete your application and our team will review your profile for marketplace readiness.</p>
+      </div>
+
+      <div class="form-shell">
+        <form data-validate data-success="#apply-success" data-supabase-table="va_applications">
+          <p class="form-group-title">Basic Information</p>
+
+          <div class="field">
+            <label class="field-label" for="va-name">Full name <span class="req">*</span></label>
+            <input class="input" id="va-name" name="fullName" type="text" required />
+            <span class="field-error">Please enter your full name.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="va-email">Email <span class="req">*</span></label>
+            <input class="input" id="va-email" name="email" type="email" required />
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="va-location">Location (City, Philippines) <span class="req">*</span></label>
+            <input class="input" id="va-location" name="location" type="text" required />
+            <span class="field-error">Please enter your location.</span>
+          </div>
+
+          <p class="form-group-title">Skills &amp; Experience</p>
+
+          <div class="field">
+            <label class="field-label" for="va-role">Primary Role <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="va-role" name="primaryRole" required>
+                <option value="" disabled selected>Executive Assistant</option>
+                {primaryRoleOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select your primary role.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="va-years">Years of Experience <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="va-years" name="yearsExperience" required>
+                <option value="" disabled selected>Less than 1 year</option>
+                {experienceOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select your experience.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="va-skills">Key Skills (comma separated)</label>
+            <textarea class="textarea" id="va-skills" name="keySkills" placeholder="e.g. Calendar Management, Email Support, CRM..."></textarea>
+          </div>
+
+          <p class="form-group-title">Availability</p>
+
+          <div class="field">
+            <label class="field-label" for="va-availability">Availability Type <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="va-availability" name="availabilityType" required>
+                <option value="" disabled selected>Full-time (40 hrs/week)</option>
+                {availabilityTypeOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select your availability.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="va-rate">Hourly Rate Range</label>
+            <input class="input" id="va-rate" name="hourlyRate" type="text" placeholder="e.g. $5–10/hr" />
+          </div>
+
+          <p class="form-group-title">Linkage Certification Status</p>
+
+          <div class="field">
+            <label class="field-label" for="va-cert">Have you completed Linkage training? <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="select-field" id="va-cert" name="certification" required>
+                <option value="" disabled selected>Yes, I have Linkage Certification</option>
+                {certificationOptions.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <span class="field-error">Please select your certification status.</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+          </div>
+        </form>
+
+        <div class="form-success" id="apply-success">
+          <span class="ok-mark"><Icon name="check" size={28} /></span>
+          <h2>Application submitted!</h2>
+          <p>Thank you for applying. Our team will review your profile and reach out about next steps within 3–5 business days.</p>
+          <a class="btn btn-primary" href="/start-training">Explore Training</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MarketplaceCta />
+  <FormValidator />
+</BaseLayout>

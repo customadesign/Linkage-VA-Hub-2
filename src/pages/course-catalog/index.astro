@@ -1,0 +1,347 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { assessments, tracks, difficulties } from '../../data/assessments';
+
+const steps = [
+  { icon: 'book', title: 'Take the assessment', text: 'Work through real-world modules, then sit a timed exam and a practical task.' },
+  { icon: 'check', title: 'Pass the standard', text: 'Score above the passing bar and earn a Pass, Merit, or Distinction band.' },
+  { icon: 'shield', title: 'Receive your NFT certificate', text: 'Linkage mints a blockchain certificate that immutably proves your result.' },
+];
+
+const faqs = [
+  {
+    q: 'What is an NFT certificate?',
+    a: 'It’s a digital certificate recorded on a blockchain (a public, tamper-proof ledger). Once Linkage issues it, no one — not even us — can secretly alter the holder, score, or date. Think of it as a credential that carries its own built-in proof of authenticity.',
+  },
+  {
+    q: 'Why does it matter to employers?',
+    a: 'A traditional certificate is just a PDF that can be faked. An NFT certificate can be verified independently: an employer enters the certificate ID on our /verify page and instantly confirms it’s real, who earned it, and how they scored. No phone calls, no forged screenshots.',
+  },
+  {
+    q: 'Do I need crypto or a wallet to take an assessment?',
+    a: 'No. You take the assessment exactly like any online course. The blockchain part happens behind the scenes — you simply receive a verifiable certificate and a shareable verification link.',
+  },
+  {
+    q: 'Do certificates expire?',
+    a: 'Most certifications are valid for 18–24 months. Tools and platforms change, so we offer short renewal assessments to keep your credential current and your profile ranking high with employers.',
+  },
+];
+---
+
+<BaseLayout
+  title="Course Catalog — VA Certification Assessments | Linkage VA Hub"
+  description="Browse Linkage certification assessments for virtual assistants. Pass an assessment and earn an NFT certificate that immutably proves your skills to employers."
+>
+  <!-- Hero -->
+  <section class="cc-hero">
+    <div class="container">
+      <div class="cc-hero-grid">
+        <div class="cc-hero-copy">
+          <span class="cc-eyebrow"><Icon name="shield" size={16} /> Blockchain-Verified Certifications</span>
+          <h1>Course Catalog</h1>
+          <p>
+            Prove your skills with a Linkage certification assessment. Pass, and we issue an
+            <strong>NFT certificate</strong> — a tamper-proof credential employers can verify in seconds.
+          </p>
+          <div class="cc-hero-actions">
+            <a class="btn btn-primary" href="#catalog">Browse Assessments</a>
+            <a class="btn btn-outline" href="/verify">Verify a Certificate</a>
+          </div>
+        </div>
+        <ol class="cc-steps">
+          {steps.map((s, i) => (
+            <li>
+              <span class="cc-step-ico"><Icon name={s.icon} size={22} /></span>
+              <div>
+                <strong>{i + 1}. {s.title}</strong>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="cc-controls" data-filters>
+        <div class="cc-filter-group">
+          <span class="cc-filter-label">Track</span>
+          <div class="cc-chips">
+            {tracks.map((t, i) => (
+              <button
+                type="button"
+                class:list={['cc-chip', { 'is-active': i === 0 }]}
+                data-filter="track"
+                data-value={i === 0 ? 'all' : t}
+              >{t}</button>
+            ))}
+          </div>
+        </div>
+        <div class="cc-filter-group">
+          <span class="cc-filter-label">Difficulty</span>
+          <div class="cc-chips">
+            <button type="button" class="cc-chip is-active" data-filter="difficulty" data-value="all">All Levels</button>
+            {difficulties.map((d) => (
+              <button type="button" class="cc-chip" data-filter="difficulty" data-value={d}>{d}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p class="cc-count"><span data-count>{assessments.length}</span> assessments</p>
+
+      <div class="cc-grid" data-grid>
+        {assessments.map((a) => (
+          <article class="cc-card" data-track={a.track} data-difficulty={a.difficulty}>
+            <div class="cc-card-top">
+              <span class:list={['cc-diff', `cc-diff-${a.difficulty.toLowerCase()}`]}>{a.difficulty}</span>
+              {a.popular && <span class="cc-popular">Popular</span>}
+            </div>
+            <h3 class="cc-card-title"><a href={`/course-catalog/${a.slug}`}>{a.title}</a></h3>
+            <p class="cc-track">{a.track}</p>
+            <p class="cc-summary">{a.summary}</p>
+
+            <ul class="cc-meta">
+              <li><Icon name="clock" size={15} /> {a.duration}</li>
+              <li><Icon name="book" size={15} /> {a.moduleCount} modules + final exam</li>
+              <li><Icon name="check" size={15} /> {a.passingScore}% to pass</li>
+            </ul>
+
+            <div class="cc-skills">
+              {a.skills.slice(0, 4).map((s) => <span class="tag-grey">{s}</span>)}
+              {a.skills.length > 4 && <span class="tag-grey">+{a.skills.length - 4}</span>}
+            </div>
+
+            <div class="cc-nft">
+              <Icon name="shield" size={15} /> NFT Certificate on completion
+            </div>
+
+            <div class="cc-card-foot">
+              <span class:list={['cc-price', { 'cc-free': a.free }]}>{a.free ? 'Free' : a.price}</span>
+              <a class="btn btn-primary btn-sm" href={`/course-catalog/${a.slug}`}>View Assessment</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="cc-empty" data-empty hidden>No assessments match those filters. <button type="button" data-reset>Reset filters</button></p>
+    </div>
+  </section>
+
+  <!-- Employer trust band -->
+  <section class="cc-band">
+    <div class="container cc-band-inner">
+      <div>
+        <h2>Hiring? Filter for proof, not promises.</h2>
+        <p>Every certificate is blockchain-verified. Build your team from VAs whose skills are independently provable.</p>
+      </div>
+      <a class="btn cc-band-btn" href="/find-a-virtual-assistant">Hire NFT-Certified VAs</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section cc-faq-section">
+    <div class="container">
+      <div class="cc-faq-head">
+        <h2>NFT certificates, in plain English</h2>
+        <p>No crypto knowledge required — here’s what they are and why they matter.</p>
+      </div>
+      <div class="cc-faq">
+        {faqs.map((f, i) => (
+          <details class="cc-faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .cc-hero {
+    background: linear-gradient(135deg, #1f8ed1 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+    color: #fff;
+    padding: 64px 0;
+  }
+  .cc-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .cc-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-pill);
+    padding: 7px 14px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
+  }
+  .cc-hero-copy h1 { color: #fff; font-size: clamp(32px, 4.4vw, 48px); margin: 0 0 14px; }
+  .cc-hero-copy > p { color: rgba(255, 255, 255, 0.92); font-size: 18px; max-width: 520px; margin: 0 0 26px; }
+  .cc-hero-copy strong { color: #fff; }
+  .cc-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cc-hero-actions .btn-primary { background: #fff; color: var(--color-primary); }
+  .cc-hero-actions .btn-primary:hover { background: #eef4fb; }
+  .cc-hero-actions .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+  .cc-hero-actions .btn-outline:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+  .cc-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .cc-steps li {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .cc-step-ico {
+    width: 42px; height: 42px; flex: none;
+    display: grid; place-items: center; border-radius: 11px;
+    background: rgba(255, 255, 255, 0.2); color: #fff;
+  }
+  .cc-steps strong { display: block; color: #fff; font-size: 15px; margin-bottom: 3px; }
+  .cc-steps p { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: 14px; }
+
+  /* Controls */
+  .cc-controls { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
+  .cc-filter-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cc-filter-label { font-size: 13px; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; min-width: 72px; }
+  .cc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cc-chip {
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    color: var(--color-text-muted); background: #fff;
+    border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+    padding: 9px 16px; cursor: pointer; min-height: 40px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .cc-chip:hover { color: var(--color-primary); border-color: var(--color-primary); }
+  .cc-chip.is-active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+  .cc-count { color: var(--color-text-muted); font-size: 14px; margin: 0 0 22px; font-weight: 600; }
+
+  /* Grid + cards */
+  .cc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .cc-card {
+    display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 24px;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  }
+  .cc-card:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); border-color: #d6e2f2; }
+  .cc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .cc-diff { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: var(--radius-pill); }
+  .cc-diff-foundation { color: #0a7a5e; background: #e2f6ef; }
+  .cc-diff-professional { color: var(--color-primary); background: var(--color-primary-soft); }
+  .cc-diff-expert { color: #8a4b00; background: #fbeedd; }
+  .cc-popular { font-size: 12px; font-weight: 700; color: #b07400; background: #fff4d6; padding: 5px 11px; border-radius: var(--radius-pill); }
+
+  .cc-card-title { font-size: 18px; margin: 0 0 4px; line-height: 1.3; }
+  .cc-card-title a { color: var(--color-dark-900); }
+  .cc-card-title a:hover { color: var(--color-primary); }
+  .cc-track { color: var(--color-primary); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+  .cc-summary { color: var(--color-text); font-size: 14px; margin: 0 0 16px; line-height: 1.6; }
+
+  .cc-meta { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .cc-meta li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--color-text-muted); }
+  .cc-meta li :global(svg) { color: var(--color-primary); flex: none; }
+
+  .cc-skills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .cc-skills .tag-grey { font-size: 12px; font-weight: 500; color: var(--color-text); background: #f2f5fa; border-radius: 7px; padding: 5px 10px; }
+
+  .cc-nft {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 700; color: var(--color-primary);
+    background: var(--color-primary-soft); border: 1px solid #d3e4f1;
+    border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 18px;
+  }
+  .cc-nft :global(svg) { flex: none; }
+
+  .cc-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 6px; }
+  .cc-price { font-size: 18px; font-weight: 800; color: var(--color-dark-900); }
+  .cc-price.cc-free { color: var(--color-success); }
+
+  .cc-empty { text-align: center; color: var(--color-text-muted); padding: 40px 0; font-size: 15px; }
+  .cc-empty button { background: none; border: 0; color: var(--color-primary); font-weight: 700; font-family: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; }
+
+  /* Employer band */
+  .cc-band { background: var(--color-dark-900); color: #fff; padding: 44px 0; }
+  .cc-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cc-band h2 { color: #fff; font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 6px; }
+  .cc-band p { color: rgba(255, 255, 255, 0.8); margin: 0; max-width: 560px; }
+  .cc-band-btn { background: #fff; color: var(--color-dark-900); flex: none; }
+  .cc-band-btn:hover { background: #eef4fb; }
+
+  /* FAQ */
+  .cc-faq-section { background: var(--color-bg-alt); }
+  .cc-faq-head { text-align: center; max-width: 600px; margin: 0 auto 32px; }
+  .cc-faq-head h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 8px; }
+  .cc-faq-head p { color: var(--color-text-muted); margin: 0; }
+  .cc-faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .cc-faq-item { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 4px 22px; }
+  .cc-faq-item summary {
+    list-style: none; cursor: pointer; padding: 16px 0;
+    font-weight: 700; color: var(--color-dark-900); font-size: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .cc-faq-item summary::-webkit-details-marker { display: none; }
+  .cc-faq-item summary::after { content: '+'; font-size: 22px; color: var(--color-primary); flex: none; }
+  .cc-faq-item[open] summary::after { content: '\2013'; }
+  .cc-faq-item p { margin: 0 0 18px; color: var(--color-text); font-size: 15px; line-height: 1.7; }
+
+  @media (max-width: 960px) {
+    .cc-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .cc-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .cc-grid { grid-template-columns: 1fr; }
+    .cc-filter-group { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .cc-band-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-filters]');
+  const grid = document.querySelector('[data-grid]');
+  const countEl = document.querySelector('[data-count]');
+  const emptyEl = document.querySelector('[data-empty]') as HTMLElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.cc-card'));
+  const state = { track: 'all', difficulty: 'all' };
+
+  function apply() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const okTrack = state.track === 'all' || card.dataset.track === state.track;
+      const okDiff = state.difficulty === 'all' || card.dataset.difficulty === state.difficulty;
+      const show = okTrack && okDiff;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (countEl) countEl.textContent = String(visible);
+    if (emptyEl) emptyEl.hidden = visible !== 0;
+  }
+
+  root?.querySelectorAll<HTMLButtonElement>('.cc-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const dim = chip.dataset.filter as 'track' | 'difficulty';
+      const val = chip.dataset.value ?? 'all';
+      state[dim] = val;
+      root.querySelectorAll<HTMLButtonElement>(`.cc-chip[data-filter="${dim}"]`).forEach((c) =>
+        c.classList.toggle('is-active', c === chip),
+      );
+      apply();
+    });
+  });
+
+  document.querySelector('[data-reset]')?.addEventListener('click', () => {
+    state.track = 'all';
+    state.difficulty = 'all';
+    root?.querySelectorAll<HTMLButtonElement>('.cc-chip').forEach((c) =>
+      c.classList.toggle('is-active', c.dataset.value === 'all'),
+    );
+    apply();
+  });
+</script>

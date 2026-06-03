@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { assessments, getAssessment } from '../../data/assessments';
+
+export function getStaticPaths() {
+  return assessments.map((a) => ({ params: { slug: a.slug } }));
+}
+
+const { slug } = Astro.params;
+const a = getAssessment(slug!)!;
+---
+
+<BaseLayout
+  title={`${a.title} — Certification Assessment | Linkage VA Hub`}
+  description={`${a.summary} Pass to earn a blockchain-verified NFT certificate.`}
+>
+  <!-- Header -->
+  <section class="ad-hero">
+    <div class="container">
+      <nav class="ad-crumbs" aria-label="Breadcrumb">
+        <a href="/course-catalog">Course Catalog</a>
+        <span aria-hidden="true">/</span>
+        <span>{a.track}</span>
+      </nav>
+      <div class="ad-hero-row">
+        <div class="ad-hero-main">
+          <div class="ad-hero-tags">
+            <span class:list={['ad-diff', `ad-diff-${a.difficulty.toLowerCase()}`]}>{a.difficulty}</span>
+            <span class="ad-track">{a.track}</span>
+          </div>
+          <h1>{a.title}</h1>
+          <p>{a.summary}</p>
+          <ul class="ad-quickfacts">
+            <li><Icon name="clock" size={16} /> {a.duration}</li>
+            <li><Icon name="book" size={16} /> {a.moduleCount} modules + final exam</li>
+            <li><Icon name="check" size={16} /> {a.passingScore}% passing score</li>
+            <li><Icon name="shield" size={16} /> NFT certificate</li>
+          </ul>
+        </div>
+        <aside class="ad-cta-card">
+          <span class:list={['ad-price', { 'ad-free': a.free }]}>{a.free ? 'Free' : a.price}</span>
+          <a class="btn btn-primary btn-block" href="/start-training">Start Assessment</a>
+          <a class="btn btn-outline btn-block" href="/verify">Verify a Certificate</a>
+          <ul class="ad-cta-meta">
+            <li><span>Format</span><strong>{a.formats.join(' · ')}</strong></li>
+            <li><span>Final exam</span><strong>{a.finalExam}</strong></li>
+            <li><span>Validity</span><strong>{a.validity}</strong></li>
+            <li><span>Retakes</span><strong>{a.retakePolicy}</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ad-body">
+      <div class="ad-content">
+        <!-- Syllabus -->
+        <h2 class="ad-h2">Syllabus &amp; modules</h2>
+        <ol class="ad-modules">
+          {a.modules.map((m, i) => (
+            <li>
+              <span class="ad-mod-num">{i + 1}</span>
+              <div>
+                <strong>{m.title}</strong>
+                <p>{m.description}</p>
+              </div>
+            </li>
+          ))}
+          <li class="ad-mod-exam">
+            <span class="ad-mod-num"><Icon name="check" size={18} /></span>
+            <div>
+              <strong>Final Exam</strong>
+              <p>{a.finalExam}</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- What's tested -->
+        <h2 class="ad-h2">What’s tested</h2>
+        <ul class="ad-tested">
+          {a.whatsTested.map((t) => (
+            <li><span class="ad-tick"><Icon name="check" size={16} /></span> {t}</li>
+          ))}
+        </ul>
+        <div class="ad-skills">
+          {a.skills.map((s) => <span class="tag">{s}</span>)}
+        </div>
+
+        <!-- Format & criteria -->
+        <h2 class="ad-h2">Format &amp; passing criteria</h2>
+        <div class="ad-criteria">
+          <div class="ad-crit-item">
+            <span class="ad-crit-ico"><Icon name="presentation" size={20} /></span>
+            <div><strong>Assessment format</strong><p>{a.formats.join(', ')}. Estimated {a.duration} of work across {a.moduleCount} modules.</p></div>
+          </div>
+          <div class="ad-crit-item">
+            <span class="ad-crit-ico"><Icon name="check" size={20} /></span>
+            <div><strong>Passing score</strong><p>You must score at least {a.passingScore}% to pass and trigger certificate issuance.</p></div>
+          </div>
+          <div class="ad-crit-item">
+            <span class="ad-crit-ico"><Icon name="play" size={20} /></span>
+            <div><strong>Retake policy</strong><p>{a.retakePolicy}</p></div>
+          </div>
+          <div class="ad-crit-item">
+            <span class="ad-crit-ico"><Icon name="badge" size={20} /></span>
+            <div><strong>Validity &amp; renewal</strong><p>{a.validity}. Renewal assessments keep your certificate current so employers always see an up-to-date credential.</p></div>
+          </div>
+        </div>
+
+        <!-- Score bands -->
+        <h2 class="ad-h2">Score bands</h2>
+        <p class="ad-lede">Your certificate records not just a pass, but how well you passed. Higher bands rank you ahead of other certified VAs.</p>
+        <div class="ad-bands">
+          {a.scoreBands.map((b) => (
+            <div class:list={['ad-band', `ad-band-${b.label.toLowerCase()}`]}>
+              <span class="ad-band-label">{b.label}</span>
+              <span class="ad-band-range">{b.range}</span>
+              <p>{b.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- What you earn: NFT preview -->
+      <aside class="ad-earn">
+        <h2 class="ad-h2">What you earn</h2>
+        <div class="ad-cert" role="img" aria-label={`Mock NFT certificate for ${a.title}`}>
+          <div class="ad-cert-sheen"></div>
+          <div class="ad-cert-head">
+            <span class="ad-cert-brand">LINKAGE</span>
+            <span class="ad-cert-chip"><Icon name="shield" size={13} /> NFT Verified</span>
+          </div>
+          <p class="ad-cert-kicker">Certificate of Completion</p>
+          <p class="ad-cert-name">{a.earn.certName}</p>
+          <p class="ad-cert-holder">Issued to <strong>Your Name</strong></p>
+          <div class="ad-cert-chain">
+            <div><span>Chain</span><strong>{a.earn.chain}</strong></div>
+            <div><span>Token</span><strong>{a.earn.tokenSample}</strong></div>
+            <div><span>Contract</span><strong>{a.earn.addressSample}</strong></div>
+          </div>
+        </div>
+        <ul class="ad-earn-points">
+          <li><span class="ad-tick"><Icon name="check" size={16} /></span> Minted on {a.earn.chain} — immutable and tamper-proof</li>
+          <li><span class="ad-tick"><Icon name="check" size={16} /></span> Appears on your VA profile’s Certificate tab</li>
+          <li><span class="ad-tick"><Icon name="check" size={16} /></span> Shareable verification link for any employer</li>
+        </ul>
+        <p class="ad-earn-note">Blockchain details shown are illustrative placeholders. Minting is wired in a later release.</p>
+        <a class="btn btn-primary btn-block" href="/start-training">Start This Assessment</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="section ad-related-section">
+    <div class="container">
+      <h2 class="ad-h2 ad-related-h">More certification assessments</h2>
+      <div class="ad-related">
+        {assessments.filter((x) => x.slug !== a.slug).slice(0, 3).map((x) => (
+          <a class="ad-related-card" href={`/course-catalog/${x.slug}`}>
+            <span class:list={['ad-diff', `ad-diff-${x.difficulty.toLowerCase()}`]}>{x.difficulty}</span>
+            <strong>{x.title}</strong>
+            <span class="ad-related-track">{x.track}</span>
+          </a>
+        ))}
+      </div>
+      <p class="ad-related-back"><a href="/course-catalog">← Back to full catalog</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ad-hero { background: var(--color-bg-alt); padding: 32px 0 40px; border-bottom: 1px solid var(--color-border); }
+  .ad-crumbs { display: flex; gap: 10px; font-size: 13px; color: var(--color-text-muted); margin-bottom: 18px; }
+  .ad-crumbs a { color: var(--color-primary); font-weight: 600; }
+  .ad-crumbs a:hover { text-decoration: underline; }
+
+  .ad-hero-row { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+  .ad-hero-tags { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .ad-diff { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: var(--radius-pill); }
+  .ad-diff-foundation { color: #0a7a5e; background: #e2f6ef; }
+  .ad-diff-professional { color: var(--color-primary); background: var(--color-primary-soft); }
+  .ad-diff-expert { color: #8a4b00; background: #fbeedd; }
+  .ad-track { font-size: 13px; font-weight: 600; color: var(--color-primary); }
+  .ad-hero-main h1 { font-size: clamp(26px, 3.4vw, 38px); margin: 0 0 12px; color: var(--color-heading); }
+  .ad-hero-main > p { color: var(--color-text); font-size: 16px; max-width: 640px; margin: 0 0 20px; }
+  .ad-quickfacts { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; }
+  .ad-quickfacts li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-text-muted); font-weight: 600; }
+  .ad-quickfacts li :global(svg) { color: var(--color-primary); }
+
+  .ad-cta-card {
+    background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 24px;
+    box-shadow: var(--shadow-card); position: sticky; top: 100px;
+  }
+  .ad-price { display: block; font-size: 30px; font-weight: 800; color: var(--color-dark-900); margin-bottom: 16px; }
+  .ad-price.ad-free { color: var(--color-success); }
+  .ad-cta-card .btn { margin-bottom: 10px; }
+  .ad-cta-meta { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 12px; }
+  .ad-cta-meta li { display: flex; flex-direction: column; gap: 2px; }
+  .ad-cta-meta span { font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+  .ad-cta-meta strong { font-size: 14px; color: var(--color-dark-900); font-weight: 600; }
+
+  .ad-body { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
+  .ad-h2 { font-size: 22px; color: var(--color-dark-900); margin: 0 0 16px; }
+  .ad-content .ad-h2:not(:first-child) { margin-top: 40px; }
+  .ad-lede { color: var(--color-text-muted); margin: -6px 0 18px; font-size: 15px; }
+
+  /* Modules */
+  .ad-modules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .ad-modules li { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 18px 20px; }
+  .ad-mod-num {
+    width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+    border-radius: 9px; background: var(--color-primary-soft); color: var(--color-primary);
+    font-weight: 800; font-size: 15px;
+  }
+  .ad-modules strong { display: block; color: var(--color-dark-900); font-size: 15.5px; margin-bottom: 3px; }
+  .ad-modules p { margin: 0; font-size: 14px; color: var(--color-text-muted); }
+  .ad-mod-exam { background: var(--color-primary-soft) !important; border-color: #d3e4f1 !important; }
+
+  /* Tested */
+  .ad-tested { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .ad-tested li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--color-text); }
+  .ad-tick { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e2f6ef; color: var(--color-success); }
+  .ad-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Criteria */
+  .ad-criteria { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ad-crit-item { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 18px 20px; }
+  .ad-crit-ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--color-primary-soft); color: var(--color-primary); }
+  .ad-crit-item strong { display: block; color: var(--color-dark-900); font-size: 15px; margin-bottom: 4px; }
+  .ad-crit-item p { margin: 0; font-size: 13.5px; color: var(--color-text-muted); }
+
+  /* Bands */
+  .ad-bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ad-band { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 18px; background: #fff; border-top-width: 4px; }
+  .ad-band-pass { border-top-color: var(--color-primary); }
+  .ad-band-merit { border-top-color: #8a5cf6; }
+  .ad-band-distinction { border-top-color: #f5a623; }
+  .ad-band-label { font-size: 15px; font-weight: 800; color: var(--color-dark-900); }
+  .ad-band-range { display: block; font-size: 20px; font-weight: 800; color: var(--color-primary); margin: 4px 0 8px; }
+  .ad-band-distinction .ad-band-range { color: #c07d00; }
+  .ad-band-merit .ad-band-range { color: #6b3fd1; }
+  .ad-band p { margin: 0; font-size: 13px; color: var(--color-text-muted); }
+
+  /* Earn / NFT cert */
+  .ad-earn { position: sticky; top: 100px; }
+  .ad-cert {
+    position: relative; overflow: hidden;
+    background: linear-gradient(150deg, #1a2a6c 0%, #243b8f 45%, var(--color-primary) 100%);
+    color: #fff; border-radius: var(--radius-lg); padding: 24px;
+    box-shadow: var(--shadow-card); border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .ad-cert-sheen { position: absolute; inset: 0; background: radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,0.18), transparent 60%); pointer-events: none; }
+  .ad-cert-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; position: relative; }
+  .ad-cert-brand { font-weight: 800; letter-spacing: 2px; font-size: 14px; }
+  .ad-cert-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); border-radius: var(--radius-pill); padding: 4px 9px; }
+  .ad-cert-kicker { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin: 0 0 4px; }
+  .ad-cert-name { font-size: 19px; font-weight: 800; color: #fff; margin: 0 0 14px; line-height: 1.25; }
+  .ad-cert-holder { font-size: 13px; color: rgba(255,255,255,0.85); margin: 0 0 18px; }
+  .ad-cert-holder strong { color: #fff; }
+  .ad-cert-chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px; position: relative; }
+  .ad-cert-chain span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.6); margin-bottom: 2px; }
+  .ad-cert-chain strong { font-size: 12.5px; color: #fff; font-weight: 700; }
+
+  .ad-earn-points { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .ad-earn-points li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; color: var(--color-text); }
+  .ad-earn-note { font-size: 12.5px; color: var(--color-text-muted); margin: 16px 0 16px; font-style: italic; }
+
+  /* Related */
+  .ad-related-section { background: var(--color-bg-alt); }
+  .ad-related-h { text-align: center; margin-bottom: 24px; }
+  .ad-related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ad-related-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-soft); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .ad-related-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .ad-related-card strong { color: var(--color-dark-900); font-size: 16px; }
+  .ad-related-track { color: var(--color-primary); font-size: 13px; font-weight: 600; }
+  .ad-related-back { text-align: center; margin: 28px 0 0; }
+  .ad-related-back a { color: var(--color-primary); font-weight: 600; }
+  .ad-related-back a:hover { text-decoration: underline; }
+
+  @media (max-width: 960px) {
+    .ad-hero-row { grid-template-columns: 1fr; }
+    .ad-cta-card { position: static; }
+    .ad-body { grid-template-columns: 1fr; gap: 32px; }
+    .ad-earn { position: static; }
+    .ad-related { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .ad-criteria { grid-template-columns: 1fr; }
+    .ad-bands { grid-template-columns: 1fr; }
+  }
+</style>

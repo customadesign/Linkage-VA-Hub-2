@@ -1,0 +1,37 @@
+---
+import ProfileLayout from '../../../layouts/ProfileLayout.astro';
+import { vas, type VA } from '../../../data/vas';
+
+export function getStaticPaths() {
+  return vas.map((va) => ({ params: { slug: va.slug }, props: { va } }));
+}
+
+const { va } = Astro.props as { va: VA };
+---
+
+<ProfileLayout va={va} active="overview" title={`${va.name} — Profile | Linkage VA Hub`}>
+  <h2 class="pf-h">Description</h2>
+  {va.description.map((para) => <p>{para}</p>)}
+
+  <h3 class="pf-sub">Skills &amp; Expertise</h3>
+
+  <div class="pf-group-label">Core Skills</div>
+  <div class="pf-chips">
+    {va.coreSkills.map((s) => <span class="pf-chip">{s}</span>)}
+  </div>
+
+  <div class="pf-group-label">Tools &amp; Software</div>
+  <div class="pf-chips">
+    {va.tools.map((t) => <span class="pf-chip pf-chip-grey">{t}</span>)}
+  </div>
+
+  <h3 class="pf-sub">Availability &amp; Working Hours</h3>
+  <ul class="pf-avail">
+    {va.availability.map((a) => (
+      <li>
+        <span class="lbl">{a.label}</span>
+        <span class="val">{a.value}</span>
+      </li>
+    ))}
+  </ul>
+</ProfileLayout>
