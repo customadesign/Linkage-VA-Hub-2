@@ -55,6 +55,56 @@
     el?.closest('.field, [data-required-group]')?.classList.remove('invalid');
   }
 
+  // Conditional "Other" reveal: a select with `data-other-controls="<field id>"`
+  // shows that field when its value matches `data-other-value` (default "Other"),
+  // making the field's control required while visible and clearing it otherwise.
+  function otherInput(select: HTMLSelectElement) {
+    const target = document.getElementById(select.dataset.otherControls || '');
+    const control = target?.querySelector<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >('input, textarea, select');
+    return { target, control };
+  }
+
+  function setupOtherFields(form: HTMLFormElement) {
+    form
+      .querySelectorAll<HTMLSelectElement>('select[data-other-controls]')
+      .forEach((select) => {
+        const { target, control } = otherInput(select);
+        if (!target || !control) return;
+        const otherValue = select.dataset.otherValue || 'Other';
+
+        const sync = (focusOnShow: boolean) => {
+          const show = select.value === otherValue;
+          target.hidden = !show;
+          if (show) {
+            control.setAttribute('required', '');
+            if (focusOnShow) control.focus();
+          } else {
+            control.removeAttribute('required');
+            control.value = '';
+            target.classList.remove('invalid');
+          }
+        };
+
+        select.addEventListener('change', () => sync(true));
+        sync(false);
+      });
+  }
+
+  function mergeOtherValues(form: HTMLFormElement, payload: Record<string, unknown>) {
+    form
+      .querySelectorAll<HTMLSelectElement>('select[data-other-controls][data-other-merge]')
+      .forEach((select) => {
+        const otherValue = select.dataset.otherValue || 'Other';
+        if (select.value !== otherValue) return;
+        const { control } = otherInput(select);
+        const text = control?.value.trim();
+        const name = select.getAttribute('name');
+        if (text && name) payload[name] = `${otherValue}: ${text}`;
+      });
+  }
+
   const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
   function toSnakeCase(value: string) {
@@ -140,6 +190,8 @@
   }
 
   document.querySelectorAll<HTMLFormElement>('form[data-validate]').forEach((form) => {
+    setupOtherFields(form);
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let ok = true;
@@ -177,6 +229,7 @@
       }
 
       const payload = formDataToObject(form);
+      mergeOtherValues(form, payload);
 
       try {
         setSubmitting(form, true);

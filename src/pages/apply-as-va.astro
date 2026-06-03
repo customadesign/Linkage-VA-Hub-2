@@ -49,12 +49,26 @@ import {
           <div class="field">
             <label class="field-label" for="va-role">Primary Role <span class="req">*</span></label>
             <div class="select-wrap">
-              <select class="select-field" id="va-role" name="primaryRole" required>
+              <select
+                class="select-field"
+                id="va-role"
+                name="primaryRole"
+                required
+                data-other-controls="va-role-other-field"
+                data-other-value="Other"
+                data-other-merge="true"
+              >
                 <option value="" disabled selected>Executive Assistant</option>
                 {primaryRoleOptions.map((o) => <option value={o}>{o}</option>)}
               </select>
             </div>
             <span class="field-error">Please select your primary role.</span>
+          </div>
+
+          <div class="field" id="va-role-other-field" data-other-field hidden>
+            <label class="field-label" for="va-role-other">What role? <span class="req">*</span></label>
+            <input class="input" id="va-role-other" name="primaryRoleOther" type="text" placeholder="Describe your primary role" />
+            <span class="field-error">Please describe your primary role.</span>
           </div>
 
           <div class="field">
