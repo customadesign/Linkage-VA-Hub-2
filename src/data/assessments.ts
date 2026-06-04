@@ -257,6 +257,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage Virtual Receptionist', chain: 'Polygon', tokenSample: 'Token #4103', addressSample: '0x8b…6d2' },
+    promoVideo: { src: '/videos/virtual-receptionist-promo.mp4', poster: '/videos/virtual-receptionist-poster.jpg' },
   },
   {
     slug: 'project-coordination',
