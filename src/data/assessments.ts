@@ -225,6 +225,7 @@ export const assessments: Assessment[] = [
       { label: 'Distinction', range: '97–100%', note: 'Audit-grade precision — surfaced first to employers.' },
     ],
     earn: { certName: 'Linkage Bookkeeping & Accounting', chain: 'Polygon', tokenSample: 'Token #3820', addressSample: '0x5e…2a9' },
+    promoVideo: { src: '/videos/bookkeeping-accounting-promo.mp4', poster: '/videos/bookkeeping-accounting-poster.jpg' },
   },
   {
     slug: 'virtual-receptionist',

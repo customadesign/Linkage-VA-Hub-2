@@ -1,0 +1,165 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; background:#0e1430; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden;
+    font-family:'Inter','Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  .bg { position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover;
+    opacity:0; will-change:transform,opacity; transform-origin:center center; }
+  /* legibility scrims */
+  .scrim-l { position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(8,11,26,.82) 0%, rgba(8,11,26,.55) 32%, rgba(8,11,26,0) 60%); }
+  .scrim-b { position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(8,11,26,.72) 0%, rgba(8,11,26,0) 26%); }
+
+  .card { position:absolute; left:120px; top:52%; transform:translateY(-50%); max-width:1180px; }
+  .kicker { color:#9b86ff; font-weight:800; font-size:30px; letter-spacing:9px;
+    text-transform:uppercase; margin-bottom:18px; text-shadow:0 2px 14px rgba(0,0,0,.5); }
+  .title { color:#fff; font-weight:800; font-size:118px; line-height:1.02; letter-spacing:-2px;
+    text-shadow:0 4px 30px rgba(0,0,0,.55); }
+  .rule { width:96px; height:7px; background:#7c5cff; border-radius:4px; margin-top:26px; }
+  .sub { color:#dfe3f2; font-weight:600; font-size:38px; margin-top:24px; letter-spacing:.3px;
+    text-shadow:0 2px 16px rgba(0,0,0,.55); }
+
+  /* caption bar */
+  #cap { position:absolute; left:50%; bottom:70px; transform:translateX(-50%);
+    color:#fff; font-weight:800; font-size:44px; letter-spacing:.2px; white-space:nowrap;
+    padding:10px 28px; background:rgba(8,11,26,.42); border-radius:14px;
+    text-shadow:0 3px 12px rgba(0,0,0,.7); opacity:0; }
+
+  /* end card */
+  #end { position:absolute; inset:0; background:#0e1430; opacity:0;
+    display:flex; align-items:center; justify-content:center; }
+  #end .plate { width:760px; padding:74px 0 64px; background:#fff; border-radius:28px;
+    box-shadow:0 40px 120px rgba(0,0,0,.55); text-align:center; }
+  #end .logo { height:104px; }
+  #end .endrule { width:120px; height:4px; background:#e6e9f5; margin:28px auto 26px; border-radius:3px; }
+  #end .vah { color:#1f5fd0; font-weight:800; font-size:48px; letter-spacing:.4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img class="bg" id="bg0" src="../gen/prepped/work1.jpg">
+  <img class="bg" id="bg1" src="../gen/prepped/work2.jpg">
+  <img class="bg" id="bg2" src="../gen/prepped/blockchain.jpg">
+  <div class="scrim-l" id="scrimL"></div>
+  <div class="scrim-b" id="scrimB"></div>
+
+  <div class="card" id="card">
+    <div class="kicker" id="kicker"></div>
+    <div class="title" id="title"></div>
+    <div class="rule" id="rule"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div id="cap"></div>
+
+  <div id="end">
+    <div class="plate">
+      <img class="logo" src="../../../public/brand/linkage-logo.png">
+      <div class="endrule"></div>
+      <div class="vah">Virtual Assistant Hub</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- timeline (seconds) ----
+const SEGMENTS = [
+  { bg:0, t0:0.0,  t1:4.0,  kicker:'EMPLOYER-GRADE FINANCE SKILLS', title:'Bookkeeping &amp; Accounting', sub:'' },
+  { bg:1, t0:4.0,  t1:10.0, kicker:'WHAT YOU&rsquo;LL PROVE',          title:'QuickBooks &amp; Xero',         sub:'Reconcile, report, get hired.' },
+  { bg:2, t0:10.0, t1:14.8, kicker:'MINTED ON POLYGON',              title:'NFT Certificate',              sub:'Tamper-proof &middot; Valid 2 years', align:'right' },
+];
+const END0 = 14.8, END1 = 15.9, XF = 0.45;
+
+const CAPTIONS = [
+  [0.00,1.30,'Bookkeeping &amp; Accounting'],
+  [1.70,3.70,'prove employer-grade accuracy'],
+  [3.90,5.70,'in QuickBooks and Xero'],
+  [5.90,6.98,'Six modules,'],
+  [7.02,8.55,'then a reconciliation practical'],
+  [8.57,9.80,'and principles exam.'],
+  [10.00,11.60,'Pass to mint your certificate'],
+  [11.61,12.85,'on the Polygon blockchain'],
+  [13.00,14.25,'tamper-proof,'],
+  [14.30,14.80,'valid two years.'],
+];
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; // easeInOutQuad
+
+function setT(t){
+  // backgrounds: ken burns + crossfade
+  const bgs=[document.getElementById('bg0'),document.getElementById('bg1'),document.getElementById('bg2')];
+  bgs.forEach(b=>b.style.opacity=0);
+  const onEnd = t>=END0;
+  for(let i=0;i<SEGMENTS.length;i++){
+    const s=SEGMENTS[i];
+    const local=(t-s.t0)/(s.t1-s.t0);
+    if(t>=s.t0-XF && t<=s.t1+XF){
+      const img=bgs[s.bg];
+      // ken burns: zoom 1.06 -> 1.18, gentle drift
+      const p=clamp(local,0,1);
+      const scale=1.06+0.12*p;
+      const tx=(i%2===0? -1:1)*14*p, ty=-8*p;
+      img.style.transform=`scale(${scale}) translate(${tx}px,${ty}px)`;
+      // opacity via crossfade at edges
+      let op=1;
+      if(t<s.t0) op=clamp((t-(s.t0-XF))/XF,0,1);
+      else if(t>s.t1) op=clamp(1-(t-s.t1)/XF,0,1);
+      img.style.opacity=Math.max(Number(img.style.opacity)||0, op);
+    }
+  }
+
+  // text card
+  const card=document.getElementById('card');
+  let active=null;
+  for(const s of SEGMENTS){ if(t>=s.t0 && t<s.t1){ active=s; break; } }
+  if(active && !onEnd){
+    document.getElementById('kicker').innerHTML=active.kicker;
+    document.getElementById('title').innerHTML=active.title;
+    const sub=document.getElementById('sub'); sub.innerHTML=active.sub; sub.style.display=active.sub?'block':'none';
+    const rt=active.align==='right';
+    card.style.left=rt?'auto':'120px'; card.style.right=rt?'120px':'auto';
+    card.style.textAlign=rt?'right':'left';
+    card.style.maxWidth=rt?'900px':'1180px';
+    card.style.top=rt?'67%':'52%';
+    document.getElementById('rule').style.marginLeft=rt?'auto':'0';
+    document.getElementById('rule').style.marginRight=rt?'0':'auto';
+    const tin=clamp((t-active.t0)/0.55,0,1);
+    const tout=clamp(1-(t-(active.t1-0.4))/0.4,0,1);
+    const a=Math.min(ease(tin),tout);
+    const y=(1-ease(tin))*26;
+    card.style.opacity=a;
+    card.style.transform=`translateY(calc(-50% + ${y}px))`;
+  } else { card.style.opacity=0; }
+
+  // captions
+  const cap=document.getElementById('cap');
+  let ctext=null, cfade=0;
+  for(const c of CAPTIONS){ if(t>=c[0]-0.12 && t<=c[1]+0.18){ ctext=c[2];
+    cfade=Math.min(clamp((t-(c[0]-0.12))/0.16,0,1), clamp(1-(t-c[1])/0.18,0,1)); break; } }
+  if(ctext && !onEnd){ cap.innerHTML=ctext; cap.style.opacity=clamp(cfade,0,1); }
+  else cap.style.opacity=0;
+
+  // end card
+  const end=document.getElementById('end');
+  if(onEnd){
+    const ein=clamp((t-END0)/0.5,0,1);
+    end.style.opacity=ease(ein);
+    document.getElementById('scrimL').style.opacity=1-ease(ein);
+    document.getElementById('scrimB').style.opacity=1-ease(ein);
+  } else { end.style.opacity=0;
+    document.getElementById('scrimL').style.opacity=1;
+    document.getElementById('scrimB').style.opacity=1;
+  }
+}
+window.setT=setT;
+window.__ready=true;
+setT(0);
+</script>
+</body>
+</html>
