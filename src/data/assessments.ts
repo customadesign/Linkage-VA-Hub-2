@@ -318,6 +318,7 @@ export const assessments: Assessment[] = [
       'A short recorded spoken response to a workplace scenario',
     ],
     scoreBands: defaultBands,
+    promoVideo: { src: '/videos/english-business-communication-promo.mp4', poster: '/videos/english-business-communication-poster.jpg' },
     earn: { certName: 'Linkage Business English', chain: 'Polygon', tokenSample: 'Token #3995', addressSample: '0x1a…4c8' },
   },
   {
