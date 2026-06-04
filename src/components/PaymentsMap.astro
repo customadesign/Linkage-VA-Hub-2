@@ -1,5 +1,5 @@
 ---
-// Animated cross-border payments map: US/EU origins -> Manila (Philippines).
+// Animated cross-border payments map: international origins -> Manila (Philippines).
 // Astro-native: dots + arcs generated at build time, animated with CSS keyframes.
 
 const VIEW_W = 1000;
@@ -75,9 +75,12 @@ const origins = [
   { name: 'San Francisco', lon: -122.4, lat: 37.8 },
   { name: 'Toronto', lon: -79.4, lat: 43.7 },
   { name: 'New York', lon: -74, lat: 40.7 },
+  { name: 'Sao Paulo', lon: -46.6, lat: -23.6 },
+  { name: 'Buenos Aires', lon: -58.4, lat: -34.6 },
   { name: 'London', lon: -0.1, lat: 51.5 },
   { name: 'Amsterdam', lon: 4.9, lat: 52.4 },
   { name: 'Frankfurt', lon: 8.7, lat: 50.1 },
+  { name: 'Dubai', lon: 55.3, lat: 25.2 },
 ].map((o) => ({ ...o, x: toX(o.lon), y: toY(o.lat) }));
 
 function arcPath(ox: number, oy: number): string {
@@ -110,7 +113,7 @@ const chips = [
 
 <div class="pay-map" data-pay-map aria-hidden="true">
   <div class="pay-map__frame">
-    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of stablecoin payments flowing from the US and Europe into the Philippines">
+    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of stablecoin payments flowing from North America, South America, Europe, and Dubai into the Philippines">
       <defs>
         <radialGradient id="payManilaGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#7fe3ff" stop-opacity="0.55" />
