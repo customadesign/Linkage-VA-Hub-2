@@ -88,7 +88,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage General VA Fundamentals', chain: 'Polygon', tokenSample: 'Token #4821', addressSample: '0x3f…9e2' },
-    promoVideo: { src: '/videos/general-va-fundamentals-promo.mp4' },
+    promoVideo: { src: '/videos/general-va-fundamentals-promo.mp4', poster: '/videos/general-va-fundamentals-poster.jpg' },
   },
   {
     slug: 'executive-assistant-certification',
@@ -451,6 +451,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage AI Tools for VAs', chain: 'Polygon', tokenSample: 'Token #5310', addressSample: '0xa7…0e2' },
+    promoVideo: { src: '/videos/ai-tools-for-vas-promo.mp4', poster: '/videos/ai-tools-for-vas-poster.jpg' },
   },
 ];
 
