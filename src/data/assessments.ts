@@ -43,6 +43,10 @@ export interface Assessment {
     tokenSample: string;   // e.g. 'Token #4821'
     addressSample: string; // e.g. '0x3f…9e2'
   };
+  promoVideo?: {
+    src: string;           // path under /public, e.g. '/videos/foo.mp4'
+    poster?: string;       // optional poster image path
+  };
 }
 
 const defaultBands: ScoreBand[] = [
@@ -84,6 +88,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage General VA Fundamentals', chain: 'Polygon', tokenSample: 'Token #4821', addressSample: '0x3f…9e2' },
+    promoVideo: { src: '/videos/general-va-fundamentals-promo.mp4' },
   },
   {
     slug: 'executive-assistant-certification',
