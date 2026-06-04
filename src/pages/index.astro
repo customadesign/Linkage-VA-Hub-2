@@ -216,11 +216,11 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
       </div>
       <div class="cta-media" aria-hidden="true">
         <div class="cta-chart">
-          <span class="chart-val">$324.5</span>
-          <svg viewBox="0 0 220 80" preserveAspectRatio="none"><path d="M0 60 C 30 55, 45 30, 70 38 S 120 20, 150 30 200 10, 220 24" fill="none" stroke="#0D72B9" stroke-width="2.5"/></svg>
+          <span class="chart-val" data-earnings>$324.50</span>
+          <svg viewBox="0 0 220 80" preserveAspectRatio="none"><path class="chart-line" d="M0 60 C 30 55, 45 30, 70 38 S 120 20, 150 30 200 10, 220 24" fill="none" stroke="#0D72B9" stroke-width="2.5"/></svg>
         </div>
         <div class="cta-clients">
-          <span>58M+ Happy Clients</span>
+          <span><span class="clients-num" data-clients>1,000</span> Happy Clients</span>
           <div class="avatars">
             {homeVas.slice(0, 4).map((va) => (
               <img src={va.avatar} alt="" width="30" height="30" loading="lazy" />
@@ -230,6 +230,100 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
       </div>
     </div>
   </section>
+
+  <script>
+    // Animated footer-band stats (MUR-820): live-growing $ earnings counter +
+    // persistent "Happy Clients" count. Gated to on-screen visibility, with a
+    // static fallback for prefers-reduced-motion.
+    (() => {
+      const media = document.querySelector<HTMLElement>('.cta-media');
+      const earningsEl = document.querySelector<HTMLElement>('[data-earnings]');
+      const clientsEl = document.querySelector<HTMLElement>('[data-clients]');
+      if (!media || !earningsEl || !clientsEl) return;
+
+      const fmtMoney = (n: number) =>
+        '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtInt = (n: number) => n.toLocaleString('en-US');
+
+      // --- Happy Clients counter (persists across navigations via sessionStorage) ---
+      const CLIENTS_KEY = 'linkage_happy_clients';
+      const stored = parseInt(sessionStorage.getItem(CLIENTS_KEY) || '', 10);
+      let clients = Number.isFinite(stored) && stored >= 1000 ? stored : 1000;
+      clientsEl.textContent = fmtInt(clients);
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // --- Earnings counter ---
+      const START = 324.5;
+      let earnings = START;
+      earningsEl.textContent = fmtMoney(earnings);
+
+      if (reduce.matches) {
+        // Static values, no ticking.
+        return;
+      }
+
+      let visible = false;
+      let rafId = 0;
+      let lastTs = 0;
+      let clientsTimer = 0;
+
+      const tick = (ts: number) => {
+        if (!visible) return;
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.1); // clamp after tab-away
+        lastTs = ts;
+        // Organic-feeling accrual: base rate + gentle sine wiggle.
+        const rate = 0.9 + 0.6 * Math.sin(ts / 900); // ~$0.3–1.5 / sec
+        earnings += rate * dt;
+        earningsEl.textContent = fmtMoney(earnings);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const scheduleClient = () => {
+        const delay = 1000 + Math.random() * 2000; // 1–3s
+        clientsTimer = window.setTimeout(() => {
+          clients += 1;
+          clientsEl.textContent = fmtInt(clients);
+          sessionStorage.setItem(CLIENTS_KEY, String(clients));
+          scheduleClient();
+        }, delay);
+      };
+
+      const start = () => {
+        if (rafId) return;
+        media.classList.add('is-live');
+        lastTs = 0;
+        rafId = requestAnimationFrame(tick);
+        scheduleClient();
+      };
+      const stop = () => {
+        media.classList.remove('is-live');
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        if (clientsTimer) clearTimeout(clientsTimer);
+        clientsTimer = 0;
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            visible = e.isIntersecting;
+            if (visible) start();
+            else stop();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      io.observe(media);
+
+      // Pause when the tab is hidden; resume when visible again.
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else if (visible) start();
+      });
+    })();
+  </script>
 </BaseLayout>
 
 <style>
@@ -454,6 +548,15 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
     font-size: 13px; color: var(--color-dark-900); font-weight: 600;
   }
   .cta-clients .avatars img { width: 30px; height: 30px; }
+  .chart-line { transform-box: fill-box; transform-origin: center bottom; }
+  .cta-media.is-live .chart-line { animation: chart-wiggle 2.8s ease-in-out infinite; }
+  @keyframes chart-wiggle {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-1.5px) scaleY(1.05); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-media.is-live .chart-line { animation: none; }
+  }
 
   /* RESPONSIVE */
   @media (max-width: 1024px) {
