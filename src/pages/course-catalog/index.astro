@@ -121,7 +121,7 @@ const faqs = [
             </div>
 
             <div class="cc-card-foot">
-              <span class:list={['cc-price', { 'cc-free': a.free }]}>{a.free ? 'Free' : a.price}</span>
+              <span class:list={['cc-price', { 'cc-free': a.free }]} data-price data-usd={a.free ? undefined : a.price.replace(/[^\d.]/g, '')}>{a.free ? 'Free' : a.price}</span>
               <a class="btn btn-primary btn-sm" href={`/course-catalog/${a.slug}`}>View Assessment</a>
             </div>
           </article>

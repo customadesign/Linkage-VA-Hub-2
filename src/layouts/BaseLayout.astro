@@ -20,6 +20,22 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <!-- Resolve currency before paint to limit flash-of-wrong-currency (MUR-817). -->
+    <script is:inline>
+      (function () {
+        try {
+          var c = localStorage.getItem('linkage-currency');
+          if (c !== 'USD' && c !== 'PHP') {
+            var tz = '';
+            try {
+              tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            } catch (e) {}
+            c = tz === 'Asia/Manila' ? 'PHP' : 'USD';
+          }
+          document.documentElement.setAttribute('data-currency', c);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <title>{title}</title>
@@ -36,5 +52,62 @@ const {
       <slot />
     </main>
     <Footer />
+
+    <script>
+      import {
+        CURRENCIES,
+        STORAGE_KEY,
+        formatPrice,
+        isCurrencyCode,
+        type CurrencyCode,
+      } from '../data/currency';
+
+      function resolveCurrency(): CurrencyCode {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (isCurrencyCode(stored)) return stored;
+        } catch (e) {}
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (tz === 'Asia/Manila') return 'PHP';
+        } catch (e) {}
+        return 'USD';
+      }
+
+      function apply(code: CurrencyCode) {
+        document.documentElement.setAttribute('data-currency', code);
+
+        document.querySelectorAll<HTMLElement>('[data-usd]').forEach((el) => {
+          const raw = el.getAttribute('data-usd');
+          if (!raw) return;
+          const usd = Number(raw);
+          if (!Number.isFinite(usd)) return;
+          el.textContent = formatPrice(usd, code);
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-currency-label]').forEach((el) => {
+          el.textContent = CURRENCIES[code].label;
+        });
+
+        document
+          .querySelectorAll<HTMLButtonElement>('[data-currency-code]')
+          .forEach((b) => {
+            b.setAttribute(
+              'aria-selected',
+              String(b.getAttribute('data-currency-code') === code)
+            );
+          });
+      }
+
+      apply(resolveCurrency());
+
+      (window as any).setLinkageCurrency = (code: string) => {
+        if (!isCurrencyCode(code)) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, code);
+        } catch (e) {}
+        apply(code);
+      };
+    </script>
   </body>
 </html>

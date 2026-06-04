@@ -39,7 +39,7 @@ const a = getAssessment(slug!)!;
           </ul>
         </div>
         <aside class="ad-cta-card">
-          <span class:list={['ad-price', { 'ad-free': a.free }]}>{a.free ? 'Free' : a.price}</span>
+          <span class:list={['ad-price', { 'ad-free': a.free }]} data-price data-usd={a.free ? undefined : a.price.replace(/[^\d.]/g, '')}>{a.free ? 'Free' : a.price}</span>
           <a class="btn btn-primary btn-block" href="/start-training">Start Assessment</a>
           <a class="btn btn-outline btn-block" href="/verify">Verify a Certificate</a>
           <ul class="ad-cta-meta">

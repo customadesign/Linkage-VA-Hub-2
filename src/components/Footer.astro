@@ -1,5 +1,6 @@
 ---
 import { footerColumns } from '../data/nav';
+import { CURRENCIES, CURRENCY_ORDER } from '../data/currency';
 
 const year = 2026;
 ---
@@ -75,7 +76,34 @@ const year = 2026;
         <p>© {year} Linkage. All rights reserved.</p>
       </div>
       <div class="selectors">
-        <button type="button" class="selector">US$ USD <span aria-hidden="true">▾</span></button>
+        <div class="selector-dd" data-currency-dd>
+          <button
+            type="button"
+            class="selector"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            data-currency-toggle
+          >
+            <span data-currency-label>{CURRENCIES.USD.label}</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <ul class="selector-menu" role="listbox" aria-label="Select currency" hidden>
+            {
+              CURRENCY_ORDER.map((code) => (
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={code === 'USD' ? 'true' : 'false'}
+                    data-currency-code={code}
+                  >
+                    {CURRENCIES[code].label}
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
         <button type="button" class="selector">English <span aria-hidden="true">▾</span></button>
       </div>
     </div>
@@ -194,6 +222,44 @@ const year = 2026;
   }
   .selector:hover { border-color: var(--color-primary); }
 
+  .selector-dd { position: relative; }
+  .selector-dd .selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .selector-menu {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(20, 30, 60, 0.14);
+    z-index: 20;
+  }
+  .selector-menu[hidden] { display: none; }
+  .selector-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+    border: 0;
+    background: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--color-dark-900);
+    cursor: pointer;
+  }
+  .selector-menu button:hover { background: var(--color-bg, #f4f6fb); color: var(--color-primary); }
+  .selector-menu button[aria-selected='true'] { font-weight: 700; color: var(--color-primary); }
+
   @media (max-width: 1024px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr; row-gap: 32px; }
   }
@@ -204,3 +270,40 @@ const year = 2026;
     .footer-bottom { flex-direction: column; align-items: flex-start; }
   }
 </style>
+
+<script>
+  const dd = document.querySelector<HTMLElement>('[data-currency-dd]');
+  if (dd) {
+    const toggle = dd.querySelector<HTMLButtonElement>('[data-currency-toggle]');
+    const menu = dd.querySelector<HTMLElement>('.selector-menu');
+
+    const close = () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+    };
+    const open = () => {
+      toggle?.setAttribute('aria-expanded', 'true');
+      if (menu) menu.hidden = false;
+    };
+
+    toggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggle.getAttribute('aria-expanded') === 'true' ? close() : open();
+    });
+
+    dd.querySelectorAll<HTMLButtonElement>('[data-currency-code]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-currency-code');
+        (window as any).setLinkageCurrency?.(code);
+        close();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target as Node)) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+</script>
