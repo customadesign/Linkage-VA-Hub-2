@@ -21,7 +21,7 @@ export interface JobListing {
   jobType: string;
   payType: 'Hourly' | 'Monthly' | 'Fixed';
   category: string;
-  postedAgo: string;
+  publishedDate: string;
   location: string;
   summary: string;
   categories: string[];
@@ -51,7 +51,7 @@ export const jobListings: JobListing[] = [
     jobType: 'Full-Time',
     payType: 'Monthly',
     category: 'Executive Assistant',
-    postedAgo: '2 days ago',
+    publishedDate: 'June 2026',
     location: 'Remote · Riyadh hours',
     summary:
       'We are looking for a detail-oriented Executive Assistant to support a fast-growing Saudi-based startup founder. You will manage calendars, coordinate cross-timezone meetings, and own day-to-day operations.',
@@ -116,7 +116,7 @@ export const jobListings: JobListing[] = [
     jobType: 'Full-Time',
     payType: 'Monthly',
     category: 'Customer Support',
-    postedAgo: '3 days ago',
+    publishedDate: 'June 2026',
     location: 'Remote · US hours',
     summary:
       'Join a friendly support team helping US customers over chat and email. Strong written English and a calm, empathetic tone are a must for this night-shift role.',
@@ -165,7 +165,7 @@ export const jobListings: JobListing[] = [
     jobType: 'Full-Time',
     payType: 'Monthly',
     category: 'Social Media',
-    postedAgo: '5 days ago',
+    publishedDate: 'June 2026',
     location: 'Remote · Flexible hours',
     summary:
       'Own the content calendar, schedule posts, and grow engagement across Instagram, TikTok and Pinterest for a boutique fashion label.',
@@ -214,7 +214,7 @@ export const jobListings: JobListing[] = [
     jobType: 'Part-Time',
     payType: 'Hourly',
     category: 'Bookkeeping',
-    postedAgo: '1 week ago',
+    publishedDate: 'June 2026',
     location: 'Remote · US hours',
     summary:
       'Handle accounts payable/receivable, monthly reconciliation, and QuickBooks reporting for a busy US property management team.',
@@ -263,7 +263,7 @@ export const jobListings: JobListing[] = [
     jobType: 'Full-Time',
     payType: 'Hourly',
     category: 'Data Entry',
-    postedAgo: '1 week ago',
+    publishedDate: 'June 2026',
     location: 'Remote · Flexible hours',
     summary:
       'Perfect first remote role: accurate data entry, CRM updates, and inbox triage. We provide full onboarding and a supportive mentor.',
@@ -312,7 +312,7 @@ export const jobListings: JobListing[] = [
     jobType: 'Full-Time',
     payType: 'Monthly',
     category: 'Lead Generation',
-    postedAgo: '2 weeks ago',
+    publishedDate: 'June 2026',
     location: 'Remote · US hours',
     summary:
       'Make outbound calls, qualify leads, and book appointments for a US insurance team. Clear phone English and resilience required.',
