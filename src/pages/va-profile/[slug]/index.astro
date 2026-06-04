@@ -1,5 +1,6 @@
 ---
 import ProfileLayout from '../../../layouts/ProfileLayout.astro';
+import IntroVideo from '../../../components/IntroVideo.astro';
 import { vas, type VA } from '../../../data/vas';
 
 export function getStaticPaths() {
@@ -10,6 +11,8 @@ const { va } = Astro.props as { va: VA };
 ---
 
 <ProfileLayout va={va} active="overview" title={`${va.name} — Profile | Linkage VA Hub`}>
+  {va.introVideo && <IntroVideo video={va.introVideo} />}
+
   <h2 class="pf-h">Description</h2>
   {va.description.map((para) => <p>{para}</p>)}
 

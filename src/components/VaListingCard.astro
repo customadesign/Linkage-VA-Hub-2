@@ -32,7 +32,14 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   </button>
 
   <div class="va-top">
-    <img class="va-avatar" src={va.avatar} alt={`${va.name}, ${va.role}`} width="72" height="72" loading="lazy" />
+    <span class="va-avatar-wrap">
+      <img class="va-avatar" src={va.avatar} alt={`${va.name}, ${va.role}`} width="72" height="72" loading="lazy" />
+      {va.introVideo && (
+        <span class="va-play" title="Intro video available" aria-label="Intro video available">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+      )}
+    </span>
     <h3 class="va-name">
       {va.name}
       {va.verified && (
@@ -110,12 +117,29 @@ const specialtyText = [va.role, ...va.skills, ...va.highlights]
   }
   .va-save:hover { color: var(--color-primary); border-color: var(--color-primary); }
 
+  .va-avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto 14px;
+  }
   .va-avatar {
     width: 72px; height: 72px;
     border-radius: 50%;
     object-fit: cover;
-    margin: 0 auto 14px;
+    display: block;
     border: 3px solid #eaf1f8;
+  }
+  .va-play {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    border: 2px solid #fff;
+    padding-left: 2px;
   }
   .va-name {
     font-size: 18px;
