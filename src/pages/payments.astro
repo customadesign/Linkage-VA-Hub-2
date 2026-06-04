@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PaymentsMap from '../components/PaymentsMap.astro';
 
 const steps = [
   { icon: 'search', title: 'Discover', body: 'Browse vetted, admin-approved VAs and shortlist the right fit for your role.' },
@@ -93,6 +94,7 @@ const faqs = [
         ))}
         <li class="pay-coin pay-coin-card"><Icon name="card" size={16} /> <strong>Card</strong><span>fallback</span></li>
       </ul>
+      <PaymentsMap />
     </div>
   </section>
 

@@ -1,0 +1,333 @@
+---
+// Animated cross-border payments map: US/EU origins -> Manila (Philippines).
+// Astro-native: dots + arcs generated at build time, animated with CSS keyframes.
+
+const VIEW_W = 1000;
+const VIEW_H = 400;
+const LON_MIN = -160; // Pacific-framed window so Manila sits well inside, not at the edge
+const LON_SPAN = 360;
+const LAT_MAX = 83;
+const LAT_SPAN = 139;
+
+const toX = (lon: number) => ((lon - LON_MIN) / LON_SPAN) * VIEW_W;
+const toY = (lat: number) => ((LAT_MAX - lat) / LAT_SPAN) * VIEW_H;
+
+// Coarse continent ellipses [centerLon, centerLat, radiusLon, radiusLat].
+// A grid dot is "land" if it falls inside any ellipse -> blobby but recognisable world.
+const LAND: [number, number, number, number][] = [
+  // North America
+  [-100, 48, 34, 20],
+  [-92, 30, 20, 12],
+  [-112, 60, 26, 14],
+  [-150, 63, 13, 8],   // Alaska
+  [-76, 47, 15, 12],   // eastern Canada / US
+  // Greenland
+  [-42, 72, 13, 9],
+  // South America
+  [-62, -18, 16, 24],
+  [-67, 3, 12, 9],
+  [-58, -34, 8, 11],
+  // Europe
+  [13, 50, 19, 11],
+  [22, 62, 12, 9],     // Scandinavia
+  [-3, 45, 8, 7],      // Iberia / France
+  // Africa
+  [18, 8, 22, 22],
+  [20, 28, 24, 9],     // Sahara / North Africa
+  [26, -18, 13, 16],   // southern Africa
+  // Middle East + Asia
+  [52, 31, 17, 12],    // Middle East
+  [90, 55, 42, 18],    // Siberia / central Asia
+  [78, 24, 13, 12],    // India
+  [108, 33, 15, 12],   // China
+  [104, 14, 10, 10],   // SE Asia mainland
+  [140, 39, 6, 10],    // Japan
+  // Maritime SE Asia
+  [114, -1, 18, 7],    // Indonesia
+  [122, 12, 4, 6],     // Philippines (visual hero region)
+  // Australia + NZ
+  [134, -25, 19, 11],
+  [172, -42, 4, 7],
+];
+
+function isLand(lon: number, lat: number): boolean {
+  for (const [clon, clat, rlon, rlat] of LAND) {
+    const dx = (lon - clon) / rlon;
+    const dy = (lat - clat) / rlat;
+    if (dx * dx + dy * dy <= 1) return true;
+  }
+  return false;
+}
+
+const STEP = 4.2;
+const dots: { x: number; y: number }[] = [];
+for (let lon = LON_MIN; lon <= LON_MIN + LON_SPAN; lon += STEP) {
+  for (let lat = LAT_MAX; lat >= LAT_MAX - LAT_SPAN; lat -= STEP) {
+    if (isLand(lon, lat)) {
+      dots.push({ x: +toX(lon).toFixed(1), y: +toY(lat).toFixed(1) });
+    }
+  }
+}
+
+const manila = { x: toX(121), y: toY(14.6) };
+
+const origins = [
+  { name: 'San Francisco', lon: -122.4, lat: 37.8 },
+  { name: 'Toronto', lon: -79.4, lat: 43.7 },
+  { name: 'New York', lon: -74, lat: 40.7 },
+  { name: 'London', lon: -0.1, lat: 51.5 },
+  { name: 'Amsterdam', lon: 4.9, lat: 52.4 },
+  { name: 'Frankfurt', lon: 8.7, lat: 50.1 },
+].map((o) => ({ ...o, x: toX(o.lon), y: toY(o.lat) }));
+
+function arcPath(ox: number, oy: number): string {
+  const dx = manila.x - ox;
+  const dy = manila.y - oy;
+  const dist = Math.hypot(dx, dy);
+  const lift = Math.min(dist * 0.32, 150);
+  const cx = (ox + manila.x) / 2;
+  const cy = Math.min(oy, manila.y) - lift;
+  return `M ${ox.toFixed(1)} ${oy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${manila.x.toFixed(1)} ${manila.y.toFixed(1)}`;
+}
+
+const arcs = origins.map((o, i) => ({
+  name: o.name,
+  d: arcPath(o.x, o.y),
+  dur: (3.4 + i * 0.4).toFixed(2),
+  delay: (-i * 0.85).toFixed(2),
+}));
+
+const chips = [
+  { amount: '$1,250', coin: 'USDC', dest: 'Manila', status: 'escrow funded', tone: 'funded' },
+  { amount: '€840', coin: 'USDT', dest: 'Cebu', status: 'released', tone: 'released' },
+  { amount: '$2,100', coin: 'USD1', dest: 'Davao', status: 'approved', tone: 'approved' },
+  { amount: '£560', coin: 'USDC', dest: 'Quezon City', status: 'escrow funded', tone: 'funded' },
+  { amount: '$980', coin: 'USDT', dest: 'Manila', status: 'released', tone: 'released' },
+  { amount: '€1,420', coin: 'USD1', dest: 'Cebu', status: 'escrow funded', tone: 'funded' },
+  { amount: '$750', coin: 'USDC', dest: 'Makati', status: 'released', tone: 'released' },
+];
+---
+
+<div class="pay-map" data-pay-map aria-hidden="true">
+  <div class="pay-map__frame">
+    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of stablecoin payments flowing from the US and Europe into the Philippines">
+      <defs>
+        <radialGradient id="payManilaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#7fe3ff" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#7fe3ff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- dotted-matrix world map -->
+      <g class="pay-map__dots">
+        {dots.map((d) => <circle cx={d.x} cy={d.y} r="1.7" />)}
+      </g>
+
+      <!-- arc rails (always visible) -->
+      <g class="pay-map__rails">
+        {arcs.map((a) => <path d={a.d} pathLength="100" />)}
+      </g>
+
+      <!-- comet pulses travelling origin -> Manila -->
+      <g class="pay-map__comets">
+        {arcs.map((a) => (
+          <path class="pay-map__comet" d={a.d} pathLength="100" style={`--dur:${a.dur}s;--delay:${a.delay}s`} />
+        ))}
+      </g>
+
+      <!-- origin nodes -->
+      <g class="pay-map__origins">
+        {origins.map((o) => (
+          <g>
+            <circle class="pay-node__ring" cx={o.x} cy={o.y} r="5.5" />
+            <circle class="pay-node__core" cx={o.x} cy={o.y} r="2.6" />
+          </g>
+        ))}
+      </g>
+
+      <!-- Manila destination with pulsing ripple -->
+      <g class="pay-map__dest">
+        <circle cx={manila.x} cy={manila.y} r="34" fill="url(#payManilaGlow)" />
+        <circle class="pay-ripple" cx={manila.x} cy={manila.y} r="6" style="--delay:0s" />
+        <circle class="pay-ripple" cx={manila.x} cy={manila.y} r="6" style="--delay:1.1s" />
+        <circle class="pay-ripple" cx={manila.x} cy={manila.y} r="6" style="--delay:2.2s" />
+        <circle class="pay-dest__core" cx={manila.x} cy={manila.y} r="4.5" />
+        <text class="pay-dest__label" x={manila.x} y={manila.y - 14} text-anchor="middle">Manila</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- rotating transaction ticker -->
+  <div class="pay-ticker" data-pay-ticker>
+    {chips.map((c, i) => (
+      <div class={`pay-ticker__chip${i === 0 ? ' is-active' : ''} tone-${c.tone}`}>
+        <span class="pay-ticker__dot"></span>
+        <span class="pay-ticker__amt">{c.amount} {c.coin}</span>
+        <span class="pay-ticker__arrow">&rarr;</span>
+        <span class="pay-ticker__dest">{c.dest}</span>
+        <span class="pay-ticker__status">{c.status}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .pay-map {
+    max-width: 880px;
+    margin: 40px auto 0;
+  }
+  .pay-map__frame {
+    aspect-ratio: 1000 / 400; /* reserve space, no CLS */
+    width: 100%;
+  }
+  .pay-map__frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .pay-map__dots circle { fill: rgba(255, 255, 255, 0.18); }
+
+  .pay-map__rails path {
+    fill: none;
+    stroke: rgba(127, 227, 255, 0.28);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .pay-map__comet {
+    fill: none;
+    stroke: #b8f1ff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 7 93;
+    stroke-dashoffset: 0;
+    opacity: 0; /* static by default; enabled only when motion is allowed */
+    filter: drop-shadow(0 0 4px rgba(127, 227, 255, 0.9));
+  }
+
+  .pay-node__ring { fill: rgba(127, 227, 255, 0.22); }
+  .pay-node__core { fill: #eafaff; }
+
+  .pay-ripple {
+    fill: none;
+    stroke: rgba(127, 227, 255, 0.65);
+    stroke-width: 2;
+    opacity: 0; /* static by default */
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pay-dest__core { fill: #ffffff; }
+  .pay-dest__label {
+    fill: #eafaff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    paint-order: stroke;
+    stroke: rgba(8, 77, 126, 0.55);
+    stroke-width: 3;
+  }
+
+  /* TICKER */
+  .pay-ticker {
+    position: relative;
+    min-height: 44px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .pay-ticker__chip {
+    position: absolute;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: var(--radius-pill);
+    padding: 9px 18px;
+    font-size: 13.5px;
+    color: #fff;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(7px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .pay-ticker__chip.is-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .pay-ticker__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: #7fe3ff;
+  }
+  .tone-released .pay-ticker__dot { background: var(--color-success); }
+  .tone-approved .pay-ticker__dot { background: #7fb4ff; }
+  .pay-ticker__amt { font-weight: 800; }
+  .pay-ticker__arrow { color: rgba(255, 255, 255, 0.7); }
+  .pay-ticker__dest { font-weight: 600; }
+  .pay-ticker__status {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #7fe3ff;
+  }
+  .tone-released .pay-ticker__status { color: var(--color-success); }
+  .tone-approved .pay-ticker__status { color: #aeccff; }
+
+  /* Animations only when the user has not requested reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .pay-map__comet {
+      opacity: 1;
+      animation: pay-comet var(--dur, 3.6s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .pay-ripple {
+      animation: pay-ripple 3.3s ease-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes pay-comet {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -100; }
+    }
+    @keyframes pay-ripple {
+      0% { transform: scale(1); opacity: 0.7; }
+      80% { opacity: 0; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pay-ticker__chip { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    .pay-dest__label { font-size: 19px; }
+  }
+  @media (max-width: 480px) {
+    .pay-map { margin-top: 30px; }
+    .pay-ticker { display: none; } /* avoid cramped chips on small screens */
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll('[data-pay-ticker]').forEach((ticker) => {
+      const chips = Array.from(ticker.querySelectorAll('.pay-ticker__chip'));
+      if (chips.length < 2) return;
+      let i = 0;
+      setInterval(() => {
+        chips[i].classList.remove('is-active');
+        i = (i + 1) % chips.length;
+        chips[i].classList.add('is-active');
+      }, 2600);
+    });
+  }
+</script>
