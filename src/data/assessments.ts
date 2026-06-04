@@ -420,6 +420,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage E-commerce Store Manager', chain: 'Polygon', tokenSample: 'Token #4288', addressSample: '0x3b…1f9' },
+    promoVideo: { src: '/videos/ecommerce-store-management-promo.mp4', poster: '/videos/ecommerce-store-management-poster.jpg' },
   },
   {
     slug: 'ai-tools-for-vas',

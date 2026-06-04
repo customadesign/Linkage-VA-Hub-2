@@ -1,0 +1,230 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+
+  /* ---- VA footage layer (Ken Burns photo montage) ---- */
+  .shot { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0; }
+  .shot img {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1920px; /* square source, full-width cover */
+    object-fit: cover; transform-origin: center center;
+    will-change: transform;
+  }
+  /* darken bottom for caption legibility */
+  .vignette {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%),
+                linear-gradient(to right, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 42%);
+    opacity: 0;
+  }
+
+  /* ---- Title cards ---- */
+  #titlewrap { position: absolute; left: 110px; bottom: 170px; max-width: 1100px; opacity: 0; }
+  .kicker {
+    display: inline-block; background: #0D72B9; color: #fff;
+    font-size: 30px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 8px; margin-bottom: 22px;
+  }
+  .title { font-size: 92px; font-weight: 900; color: #fff; line-height: 1.02;
+           text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+  .subtitle { margin-top: 18px; font-size: 40px; font-weight: 600; color: #eaf2f9;
+              text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+
+  /* ---- Captions ---- */
+  #caption { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center;
+             font-size: 44px; font-weight: 800; color: #fff;
+             text-shadow: 0 3px 12px rgba(0,0,0,0.9); padding: 0 120px; opacity: 0; }
+
+  /* ---- NFT certificate scene ---- */
+  #certscene { position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 30%, #14182b 0%, #0b0e1a 72%);
+    display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .cert {
+    position: relative; width: 1180px; background: #fff; border-radius: 28px;
+    padding: 56px 64px 48px; box-shadow: 0 50px 130px rgba(0,0,0,0.6);
+    transform-origin: center center;
+  }
+  .cert-top { display: flex; align-items: center; justify-content: space-between; }
+  .cert-top img { width: 300px; height: auto; }
+  .chip { display: flex; align-items: center; gap: 12px; background: #f3e9ff; color: #6f3bd6;
+          font-weight: 800; font-size: 26px; padding: 12px 22px; border-radius: 999px; }
+  .chip .dot { width: 18px; height: 18px; border-radius: 50%; background: #8247E5; }
+  .cert h2 { margin-top: 34px; font-size: 60px; font-weight: 900; color: #0b1220; line-height: 1.05; max-width: 760px; }
+  .cert .sub { margin-top: 12px; font-size: 34px; color: #4a5680; font-weight: 600; }
+  .cert .seal { position: absolute; right: 64px; top: 150px; width: 150px; height: 150px;
+    border-radius: 50%; background: conic-gradient(#0D72B9, #8247E5, #0D72B9);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    font-weight: 900; font-size: 22px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .cert .seal span { background: #0b1220; width: 120px; height: 120px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; }
+  .cert .meta { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; }
+  .cert .meta div { border-top: 2px solid #eef1f6; padding-top: 14px; }
+  .cert .meta .k { font-size: 24px; color: #8a93a6; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .cert .meta .v { font-size: 34px; color: #0b1220; font-weight: 800; margin-top: 4px; }
+  .cert .verify { margin-top: 36px; display: flex; align-items: center; gap: 16px;
+    background: #e6f0f7; color: #0a5e99; font-weight: 800; font-size: 30px;
+    padding: 18px 26px; border-radius: 14px; }
+  .badges { position: absolute; left: 50%; transform: translateX(-50%); bottom: 90px;
+    display: flex; gap: 22px; opacity: 0; }
+  .badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    color: #dfe7f5; font-weight: 800; font-size: 30px; padding: 16px 28px; border-radius: 999px;
+    backdrop-filter: blur(4px); }
+
+  /* ---- End card ---- */
+  #endcard { position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 35%, #14182b 0%, #0b0e1a 70%);
+    display: flex; align-items: center; justify-content: center; opacity: 0; }
+  #endcard .card { background: #fff; border-radius: 36px; padding: 86px 120px 78px;
+    display: flex; flex-direction: column; align-items: center;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.55); }
+  #endcard .card img { width: 660px; height: auto; display: block; }
+  #endcard .rule { width: 120px; height: 4px; border-radius: 2px; background: #e6f0f7; margin: 38px 0 0; }
+  #endcard .tagline { margin-top: 40px; font-size: 58px; font-weight: 800; color: #0D72B9; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="shot" id="shot0"><img src="gen/hero-01.png" /></div>
+  <div class="shot" id="shot1"><img src="gen/hero-02.png" /></div>
+  <div class="shot" id="shot2"><img src="gen/hero-03.png" /></div>
+  <div class="vignette" id="vignette"></div>
+
+  <div id="titlewrap">
+    <span class="kicker" id="kicker">E-commerce · Professional</span>
+    <div class="title" id="title">E-commerce<br>Store Management</div>
+    <div class="subtitle" id="subtitle"></div>
+  </div>
+
+  <div id="caption"></div>
+
+  <div id="certscene">
+    <div class="cert" id="certcard">
+      <div class="cert-top">
+        <img src="../../public/brand/linkage-logo.png" />
+        <div class="chip"><span class="dot"></span>Polygon blockchain</div>
+      </div>
+      <div class="seal"><span>NFT<br>CERT</span></div>
+      <h2>E-commerce<br>Store Manager</h2>
+      <div class="sub">Blockchain-verified certificate of completion</div>
+      <div class="meta">
+        <div><div class="k">Token</div><div class="v">#4288</div></div>
+        <div><div class="k">Status</div><div class="v">Immutable · tamper-proof</div></div>
+        <div><div class="k">Validity</div><div class="v">Valid 18 months</div></div>
+        <div><div class="k">Visible on</div><div class="v">Your VA profile</div></div>
+      </div>
+      <div class="verify">🔗 Shareable verification link · linkage.ph/verify</div>
+    </div>
+    <div class="badges" id="badges">
+      <div class="badge">Tamper-proof</div>
+      <div class="badge">Valid 18 months</div>
+      <div class="badge">Shareable link</div>
+    </div>
+  </div>
+
+  <div id="endcard">
+    <div class="card">
+      <img src="../../public/brand/linkage-logo.png" />
+      <div class="rule"></div>
+      <div class="tagline">Virtual Assistant Hub</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DUR = 17.9;
+// caption cues [start, end, text] — synced to Ate Jane VO alignment
+const CUES = [
+  [0.00, 1.95, "E-commerce Store Management"],
+  [2.05, 3.70, "Run a Shopify store, end to end"],
+  [4.55, 6.85, "Product listings, order processing"],
+  [6.95, 8.75, "inventory, and returns"],
+  [9.45, 12.05, "Pass the exam to mint your certificate"],
+  [12.40, 13.65, "on the Polygon blockchain"],
+  [14.20, 17.00, "Tamper-proof · valid 18 months"],
+];
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function fade(t,inS,inE,outS,outE){
+  if(t<inS||t>outE) return 0;
+  if(t<inE) return clamp((t-inS)/(inE-inS),0,1);
+  if(t>outS) return clamp(1-(t-outS)/(outE-outS),0,1);
+  return 1;
+}
+function ease(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+
+// Ken Burns helper: scale/translate over a window
+function kb(el, t, t0, t1, fromScale, toScale, panX, panY){
+  const p = ease(clamp((t-t0)/(t1-t0),0,1));
+  const s = lerp(fromScale, toScale, p);
+  const x = lerp(0, panX, p), y = lerp(0, panY, p);
+  el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
+}
+
+const shots=[document.getElementById('shot0'),document.getElementById('shot1'),document.getElementById('shot2')];
+const imgs=shots.map(s=>s.querySelector('img'));
+
+window.setTime = function(t){
+  // ---- VA montage 0 -> 9.4 with cross dissolves: shot0 0-3.6, shot1 3.2-6.8, shot2 6.2-9.4
+  const vaOn = fade(t,0,0.5,8.9,9.5);
+  shots[0].style.opacity = (vaOn*fade(t,0,0.4,3.2,3.8)).toFixed(3);
+  shots[1].style.opacity = (vaOn*fade(t,3.2,3.8,6.2,6.8)).toFixed(3);
+  shots[2].style.opacity = (vaOn*fade(t,6.2,6.8,8.9,9.5)).toFixed(3);
+  kb(imgs[0], t, 0, 3.8, 1.06, 1.16, -40, -20);
+  kb(imgs[1], t, 3.2, 6.8, 1.10, 1.20, 40, 18);
+  kb(imgs[2], t, 6.2, 9.5, 1.06, 1.16, -30, 24);
+  document.getElementById('vignette').style.opacity = vaOn.toFixed(3);
+
+  // ---- title cards ----
+  const tw=document.getElementById('titlewrap');
+  const kicker=document.getElementById('kicker'), title=document.getElementById('title'), sub=document.getElementById('subtitle');
+  let twO=0;
+  if(t<5.0){ // card 1
+    twO=fade(t,0.3,0.9,4.3,4.9);
+    kicker.textContent='E-commerce · Professional'; kicker.style.display='inline-block';
+    title.innerHTML='E-commerce<br>Store Management'; sub.textContent='Run a Shopify store end to end';
+  } else { // card 2
+    twO=fade(t,5.2,5.8,9.0,9.5);
+    kicker.textContent='5 modules · 6–7 hours'; kicker.style.display='inline-block';
+    title.innerHTML='Listings · Orders<br>Inventory · Returns'; sub.textContent='Final exam + practical task';
+  }
+  tw.style.opacity=twO.toFixed(3);
+  tw.style.transform=`translateY(${lerp(28,0,twO)}px)`;
+
+  // ---- captions ----
+  const cap=document.getElementById('caption');
+  let ctext='', cop=0;
+  for(const [s,e,txt] of CUES){ if(t>=s-0.05 && t<=e+0.1){ ctext=txt; cop=fade(t,s-0.05,s+0.18,e-0.05,e+0.12);} }
+  cap.textContent=ctext; cap.style.opacity=cop.toFixed(3);
+  // hide captions during pure endcard
+  if(t>17.0) cap.style.opacity=0;
+
+  // ---- NFT cert scene 9.4 -> 16.8 ----
+  const certO=fade(t,9.4,10.0,16.4,16.9);
+  document.getElementById('certscene').style.opacity=certO.toFixed(3);
+  const cc=document.getElementById('certcard');
+  const cp=ease(clamp((t-9.4)/1.1,0,1));
+  cc.style.transform=`scale(${lerp(0.9,1.0,cp)}) translateY(${lerp(40,0,cp)}px)`;
+  // slow drift on cert
+  const drift=ease(clamp((t-10.4)/5,0,1));
+  cc.style.transform += ` scale(${lerp(1,1.03,drift)})`;
+  const badges=document.getElementById('badges');
+  const bO=fade(t,11.6,12.2,16.4,16.9);
+  badges.style.opacity=bO.toFixed(3);
+  badges.style.transform=`translateX(-50%) translateY(${lerp(24,0,ease(clamp((t-11.6)/0.8,0,1)))}px)`;
+
+  // ---- end card 16.8 -> end ----
+  const ecO=fade(t,16.8,17.3,99,99);
+  document.getElementById('endcard').style.opacity=ecO.toFixed(3);
+};
+window.setTime(0);
+window.__ready=true;
+</script>
+</body>
+</html>
