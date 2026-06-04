@@ -188,6 +188,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage Social Media Manager', chain: 'Polygon', tokenSample: 'Token #4912', addressSample: '0x9c…3f7' },
+    promoVideo: { src: '/videos/social-media-management-promo.mp4', poster: '/videos/social-media-management-poster.jpg' },
   },
   {
     slug: 'bookkeeping-accounting',
