@@ -155,6 +155,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage Customer Support Specialist', chain: 'Polygon', tokenSample: 'Token #4477', addressSample: '0x2d…8b1' },
+    promoVideo: { src: '/videos/customer-support-specialist-promo.mp4', poster: '/videos/customer-support-specialist-poster.jpg' },
   },
   {
     slug: 'social-media-management',

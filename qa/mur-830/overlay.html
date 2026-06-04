@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1920px;height:1080px;background:transparent;overflow:hidden;
+    font-family:'Inter','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;}
+  #title{position:absolute;left:84px;top:392px;max-width:1100px;}
+  #eyebrow{font-size:30px;font-weight:600;letter-spacing:7px;text-transform:uppercase;
+    color:rgba(255,255,255,0.82);text-shadow:0 2px 10px rgba(0,0,0,0.6);margin:0 0 18px 4px;}
+  #ttl{font-size:92px;font-weight:800;line-height:1.02;color:#fff;margin:0;
+    text-shadow:0 4px 26px rgba(0,0,0,0.65);}
+  #accent{width:88px;height:7px;border-radius:4px;margin:26px 0 0 6px;
+    background:linear-gradient(90deg,#5b8cff,#9b6cff);box-shadow:0 0 18px rgba(123,108,255,0.6);}
+  #subtitle{font-size:34px;font-weight:500;color:rgba(255,255,255,0.92);margin:26px 0 0 6px;
+    text-shadow:0 2px 12px rgba(0,0,0,0.6);}
+  #caption{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);
+    max-width:1500px;text-align:center;font-size:38px;font-weight:700;color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,0.85),0 0 30px rgba(0,0,0,0.6);white-space:nowrap;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+  <div id="title" class="hidden">
+    <p id="eyebrow"></p>
+    <h1 id="ttl"></h1>
+    <div id="accent"></div>
+    <p id="subtitle" class="hidden"></p>
+  </div>
+  <div id="caption" class="hidden"></div>
+<script>
+  const p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  if (p.layout === 'title') {
+    document.getElementById('title').classList.remove('hidden');
+    document.getElementById('eyebrow').textContent = p.eyebrow || '';
+    document.getElementById('ttl').innerHTML = (p.title||'').split('|').map(s=>s.replace(/&/g,'&amp;')).join('<br>');
+    if (p.subtitle){ const s=document.getElementById('subtitle'); s.classList.remove('hidden'); s.textContent=p.subtitle; }
+  } else {
+    const c = document.getElementById('caption');
+    c.classList.remove('hidden');
+    c.textContent = p.caption || '';
+  }
+</script>
+</body>
+</html>
