@@ -396,7 +396,12 @@ function svg(name: string, size = 18) {
   .pf-review p { font-size: 14px; margin: 0; color: var(--color-text); }
 
   /* Certifications */
-  .pf-cert-head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .pf-cert-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: flex-start;
+  }
   .pf-cert-ico {
     width: 42px; height: 42px; flex: none;
     border-radius: 10px;
@@ -404,7 +409,8 @@ function svg(name: string, size = 18) {
     color: var(--color-primary);
     display: grid; place-items: center;
   }
-  .pf-cert-body { flex: 1; min-width: 0; }
+  .pf-cert-body { min-width: 0; }
+  .pf-cert-body p { overflow-wrap: normal; word-break: normal; }
   .pf-cert-meta { color: var(--color-text-muted); font-size: 13px; margin: 2px 0 0; }
   .pf-cert-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; white-space: nowrap; }
   .pf-cert-link { color: var(--color-primary); font-weight: 600; font-size: 13px; }
@@ -416,6 +422,16 @@ function svg(name: string, size = 18) {
 
   @media (max-width: 620px) {
     .pf-rating-summary { grid-template-columns: 1fr; gap: 16px; }
-    .pf-cert-actions { flex-direction: row; align-items: center; }
+    .pf-page { padding-bottom: 72px; }
+    .pf-entry { padding: 18px 16px; }
+    .pf-cert-head { grid-template-columns: auto minmax(0, 1fr); }
+    .pf-cert-actions {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      white-space: normal;
+    }
   }
 </style>
