@@ -36,7 +36,10 @@ const bandClass = `cd-band cd-band-${cert.scoreBand.toLowerCase()}`;
           <div class="cd-watermark" aria-hidden="true"><Icon name="shield" size={420} /></div>
 
           <header class="cd-head">
-            <img class="cd-logo" src="/brand/linkage-logo.png" alt="Linkage" height="38" />
+            <span class="cd-brand">
+              <img class="cd-logo" src="/favicon.png" alt="" width="512" height="512" />
+              <span>Linkage VA Hub</span>
+            </span>
             <span class="cd-eyebrow">Certificate of Achievement</span>
           </header>
 
@@ -148,7 +151,15 @@ const bandClass = `cd-band cd-band-${cert.scoreBand.toLowerCase()}`;
     display: flex; flex-direction: column; align-items: center; gap: 14px;
     position: relative; z-index: 1;
   }
-  .cd-logo { height: 38px; width: auto; }
+  .cd-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-dark-900);
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .cd-logo { height: 38px; width: 38px; }
   .cd-eyebrow {
     text-transform: uppercase; letter-spacing: 3px;
     font-size: 13px; font-weight: 700; color: var(--color-primary);

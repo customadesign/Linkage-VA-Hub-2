@@ -55,6 +55,9 @@ const shortAddr = (c: string) => `${c.slice(0, 6)}…${c.slice(-4)}`;
     border-radius: var(--radius-sm); padding: 7px 11px;
     margin: 4px 0 0 !important;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .pf-cert-chain svg { color: var(--color-primary); flex: none; }
 
