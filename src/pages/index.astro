@@ -491,12 +491,17 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
   /* STATS */
   .stats-band { background: var(--color-dark-900); padding: 56px 0; }
   .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0;
     text-align: center;
   }
-  .stats > div { padding: 0 12px; }
-  .stats dt { font-size: 42px; font-weight: 800; color: #fff; }
-  .stats dd { margin: 6px 0 0; font-size: 14px; color: var(--color-grey-600); }
+  .stats > div { min-width: 0; padding: 0 12px; }
+  .stats dt { font-size: clamp(32px, 5vw, 42px); font-weight: 800; color: #fff; }
+  .stats dd {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--color-grey-600);
+    overflow-wrap: anywhere;
+  }
 
   /* TESTIMONIAL */
   .testimonial { text-align: center; }
@@ -563,7 +568,8 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
     .hero-grid, .value-grid, .cta-grid, .pay-strip-grid { grid-template-columns: 1fr; }
     .hero-copy h1 { font-size: 46px; }
     .grid-3, .steps { grid-template-columns: 1fr 1fr; }
-    .stats { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+    .stats > div { padding: 0; }
     .step-arrow { display: none; }
     .hero-media { margin-top: 24px; }
     .cta-media { display: none; }

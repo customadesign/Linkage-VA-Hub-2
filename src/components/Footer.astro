@@ -62,17 +62,16 @@ const year = 2026;
 
     <div class="footer-bottom">
       <div class="footer-brand">
-        <a class="footer-brand-link" href="/" aria-label="Linkage VA Hub home">
+        <a href="/" aria-label="Linkage.ph home">
           <img
             class="footer-logo"
-            src="/favicon.png"
-            alt=""
-            width="512"
-            height="512"
+            src="/brand/linkage-logo.png"
+            alt="Linkage.ph"
+            width="440"
+            height="140"
             loading="lazy"
             decoding="async"
           />
-          <span>Linkage VA Hub</span>
         </a>
         <p>© {year} Linkage. All rights reserved.</p>
       </div>
@@ -209,16 +208,7 @@ const year = 2026;
   }
   .footer-bottom p { margin: 0; }
   .footer-brand { display: flex; align-items: center; gap: 14px; }
-  .footer-brand-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--color-dark-900);
-    font-weight: 800;
-    font-size: 15px;
-    white-space: nowrap;
-  }
-  .footer-logo { height: 28px; width: 28px; display: block; }
+  .footer-logo { height: 28px; width: auto; display: block; }
   .selectors { display: flex; gap: 12px; }
   .selector {
     border: 1px solid var(--color-border);

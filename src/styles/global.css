@@ -177,14 +177,16 @@ p { margin: 0 0 1em; }
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 44px;
+  max-width: 100%;
 }
 .pagination[hidden] { display: none; }
 .pagination .page-num,
 .pagination .page-arrow {
-  min-width: 42px;
-  height: 42px;
+  min-width: 44px;
+  height: 44px;
   padding: 0 8px;
   display: inline-flex;
   align-items: center;
