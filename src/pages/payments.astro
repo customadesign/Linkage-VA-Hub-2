@@ -9,7 +9,7 @@ const steps = [
   { icon: 'wallet', title: 'Fund', body: 'Move stablecoin into escrow. The contract only goes live once funding is confirmed.' },
   { icon: 'monitor', title: 'Work', body: 'Your VA logs time or submits deliverables against the agreed scope.' },
   { icon: 'check', title: 'Approve', body: 'You review the work. Nothing releases until you approve it — money never auto-pays.' },
-  { icon: 'bolt', title: 'Release', body: 'On approval, escrow releases instantly: VA payout and platform fee split in one step.' },
+  { icon: 'bolt', title: 'Release', body: 'On approval, escrow releases instantly: VA receives 100% of the project cost, Linkage receives the 10% facilitation fee — all in one step.' },
 ];
 
 const stablecoins = [
@@ -20,7 +20,7 @@ const stablecoins = [
 
 const compareRows = [
   { feature: 'Settlement speed', traditional: '3–5 business days', linkage: 'Near-instant on approval' },
-  { feature: 'Fees', traditional: 'Wire + intermediary fees', linkage: 'Low, transparent fee split' },
+  { feature: 'Fees', traditional: 'Wire + intermediary fees', linkage: 'Flat 10% on top — VA receives 100%' },
   { feature: 'FX', traditional: 'Hidden spread on every transfer', linkage: 'Dollar-denominated stablecoin' },
   { feature: 'Funds protection', traditional: 'Paid up front, little recourse', linkage: 'Held in escrow until you approve' },
   { feature: 'Disputes', traditional: 'Chargebacks or none at all', linkage: 'Built-in, item-level resolution' },
@@ -59,8 +59,12 @@ const faqs = [
     a: 'Any time entry, deliverable, or contract can be disputed. Release pauses on just that item while your VA responds with evidence. Outcomes can be full approval, partial release, refund, or a split — all on a clear audit trail.',
   },
   {
-    q: 'Can I pay by card instead?',
-    a: 'Yes. Card payment is available as a fallback if you would rather not fund with stablecoin. The same escrow protection applies.',
+    q: 'What does Linkage charge?',
+    a: 'A flat 10% facilitation fee, added on top of the project cost. If the project is $1,000, you pay $1,100 — the VA receives $1,000 in full, and Linkage keeps the $100 fee. No hidden spreads, no surprise charges.',
+  },
+  {
+    q: 'What about subscriptions and packages?',
+    a: 'Monthly subscription plans (Free, Pro, Premium) are billed separately via Payoneer in fiat. Stablecoin escrow is for project payments only — the two are independent.',
   },
   {
     q: 'Is my personal information on the blockchain?',
@@ -71,7 +75,7 @@ const faqs = [
 
 <BaseLayout
   title="Cross-Border Payments — Stablecoin Escrow for Philippine Talent | Linkage"
-  description="The first native cross-border payment rail between international companies and Philippine talent. Blockchain-native escrow releases funds only on your approval. USDC, USD1, USDT, or card."
+  description="The first native cross-border payment rail between international companies and Philippine talent. Blockchain-native stablecoin escrow releases funds only on your approval. USDC, USD1, USDT."
 >
   <!-- HERO -->
   <section class="pay-hero">
@@ -79,20 +83,19 @@ const faqs = [
       <span class="pay-eyebrow"><Icon name="globe" size={16} /> Cross-Border Payments</span>
       <h1>The first native cross-border payment rail between international companies and Philippine talent</h1>
       <p class="pay-hero-sub">
-        Pay your Filipino virtual assistant like they're next door. Funds sit in blockchain-native
+        Pay your Filipino virtual assistant like they're next door. Funds sit in stablecoin
         escrow and release the instant you approve the work — near-instant, low-cost, and
-        dollar-denominated, with built-in escrow discipline for both sides.
+        dollar-denominated, with a flat 10% fee on top and built-in escrow discipline for both sides.
       </p>
       <div class="pay-hero-cta">
         <a class="btn btn-primary" href="/post-a-job">Post a Job</a>
         <a class="btn btn-outline pay-outline-light" href="/find-a-virtual-assistant">Find a Virtual Assistant</a>
       </div>
       <ul class="pay-coin-row">
-        <li class="pay-coin-label"><Icon name="coins" size={18} /> Funded with</li>
+        <li class="pay-coin-label"><Icon name="coins" size={18} /> Funded with stablecoin</li>
         {stablecoins.map((c) => (
           <li class="pay-coin"><strong>{c.label}</strong><span>{c.note}</span></li>
         ))}
-        <li class="pay-coin pay-coin-card"><Icon name="card" size={16} /> <strong>Card</strong><span>fallback</span></li>
       </ul>
       <PaymentsMap />
     </div>
@@ -280,8 +283,7 @@ const faqs = [
   }
   .pay-coin strong { font-size: 15px; font-weight: 800; color: #fff; }
   .pay-coin span { font-size: 11px; color: rgba(255, 255, 255, 0.78); }
-  .pay-coin-card { flex-direction: row; align-items: center; gap: 7px; }
-  .pay-coin-card span { font-size: 12px; }
+
 
   /* SECTION HEAD */
   .pay-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
