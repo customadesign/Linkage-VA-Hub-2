@@ -59,9 +59,9 @@ const navGroups = navItems.map((group) =>
     </nav>
 
     <div class="header-actions">
-      <a class="signin-link" href="/sign-in">
+      <a class="btn btn-outline btn-sm signin-btn" href="https://linkage-app-ten.vercel.app/">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        Sign In
+        Sign In / Sign Up
       </a>
       <a class="btn btn-primary btn-sm" href="/post-a-job">Post A Job</a>
       <a class="btn btn-outline btn-sm" href="/find-a-job">Find A Job</a>
@@ -100,7 +100,7 @@ const navGroups = navItems.map((group) =>
         ))
       }
       <li class="m-actions">
-        <a class="btn btn-ghost btn-block" href="/sign-in">Sign In</a>
+        <a class="btn btn-outline btn-block" href="https://linkage-app-ten.vercel.app/">Sign In / Sign Up</a>
         <a class="btn btn-primary btn-block" href="/post-a-job">Post A Job</a>
         <a class="btn btn-outline btn-block" href="/find-a-job">Find A Job</a>
       </li>
@@ -225,15 +225,16 @@ const navGroups = navItems.map((group) =>
     align-items: center;
     gap: 12px;
   }
-  .signin-link {
+  .signin-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--color-dark-900);
+    gap: 7px;
   }
-  .signin-link:hover { color: var(--color-primary); }
+  .signin-btn svg { flex: none; }
+  @media (max-width: 1200px) and (min-width: 1101px) {
+    /* Keep all three actions on one line at tighter desktop widths. */
+    .header-actions { gap: 8px; }
+  }
 
   .menu-toggle {
     display: none;

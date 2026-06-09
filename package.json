@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "astro": "^4.16.18"
+  },
+  "devDependencies": {
+    "vercel": "^54.10.2"
   }
 }
