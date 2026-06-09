@@ -2,64 +2,166 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 
-const freeFeatures = [
-  { icon: 'search', label: 'Post jobs', desc: 'List any role for free — no posting fees ever.' },
-  { icon: 'users', label: 'Browse & contact VAs', desc: 'Search and message virtual assistants directly on the platform.' },
-  { icon: 'clipboard', label: 'Assign work', desc: 'Create tasks, set deadlines, and manage deliverables.' },
-  { icon: 'monitor', label: 'Time tracking', desc: 'Built-in time logs — both sides see every hour, no extra tools.' },
-  { icon: 'share', label: 'Messaging', desc: 'Communicate in-platform without switching to email or chat apps.' },
+const plans = [
+  {
+    name: 'Free',
+    price: '$0',
+    period: 'forever',
+    desc: 'Post jobs and browse VAs — no commitment.',
+    cta: 'Get started',
+    ctaLink: '/post-a-job',
+    popular: false,
+    features: [
+      'Post unlimited jobs',
+      'Browse VA directory',
+      'In-platform messaging',
+      'Time tracking',
+      'Basic escrow protection',
+    ],
+  },
+  {
+    name: 'Pro',
+    price: '$39',
+    period: '/mo',
+    annualPrice: '$390/yr',
+    desc: 'For employers hiring regularly — priority visibility and management tools.',
+    cta: 'Start Pro',
+    ctaLink: '/post-a-job',
+    popular: true,
+    features: [
+      'Everything in Free',
+      'Priority job listings',
+      'Advanced VA matching',
+      'Team dashboard',
+      'Dedicated account manager',
+      'Custom milestone templates',
+      'Priority escrow support',
+    ],
+  },
+  {
+    name: 'Premium',
+    price: '$129',
+    period: '/mo',
+    annualPrice: '$1,290/yr',
+    desc: 'For scaling teams — full control, premium VAs, and enterprise support.',
+    cta: 'Start Premium',
+    ctaLink: '/post-a-job',
+    popular: false,
+    features: [
+      'Everything in Pro',
+      'Premium VA pool access',
+      'Unlimited active contracts',
+      'Multi-team management',
+      'Custom reporting & API',
+      'Dedicated success manager',
+      'White-label invoicing',
+      'SLA-backed support',
+    ],
+  },
 ];
 
-const steps = [
-  { num: 1, icon: 'wallet', title: 'Fund 50% in escrow', body: 'The employer deposits half the contract amount into secure escrow before the VA starts work. Both sides can see the money is real and committed.' },
-  { num: 2, icon: 'monitor', title: 'VA works on-platform', body: 'The VA completes the job with time logs and deliverables tracked in one place. Everything is documented and transparent.' },
-  { num: 3, icon: 'check', title: 'Both sides approve, funds release', body: 'When both parties approve, the remaining balance and escrow deposit are released. A flat 5% fee comes out of the transaction — no hidden costs.' },
+const feePoints = [
+  { icon: 'shield', title: 'Escrow-protected', desc: 'Funds are held in stablecoin escrow by our payment partner — never in Linkage accounts. Money only moves when you approve the work.' },
+  { icon: 'coins', title: '5% convenience fee, client-on-top', desc: 'A flat 5% is added to each project cost. The VA receives 100% of their rate. No hidden charges, no markups, no deductions.' },
+  { icon: 'wallet', title: 'Stablecoin funding', desc: 'All project payments use USDC, USDT, or USD1 on ERC-20 or TRC-20. No credit-card processing for escrow — just fast, transparent crypto.' },
+  { icon: 'lock', title: 'Non-custodial', desc: 'Linkage never holds your funds. Escrow is managed by a licensed VASP or audited smart contract — your money, your control.' },
+];
+
+const feeCompare = [
+  { platform: 'Linkage', fee: '5%', model: 'On top of project cost. VA keeps 100%.' },
+  { platform: 'Upwork', fee: '~20%', model: 'Deducted from freelancer earnings.' },
+  { platform: 'Fiverr', fee: '~20%', model: 'Added to buyer cost AND deducted from seller.' },
+  { platform: 'Crypto peers', fee: '3–10%', model: 'Varies. Often less protection.' },
 ];
 ---
 
 <BaseLayout
   title="Pricing | Linkage VA Hub"
-  description="Linkage charges 5% of the transaction and nothing else. Post jobs, browse VAs, and use all platform tools for free. Escrow-protected payments protect both sides."
+  description="Three subscription plans for hiring Filipino VAs, plus a flat 5% convenience fee on escrow transactions. Post jobs for free, upgrade for priority matching and team tools."
 >
   <!-- HERO -->
   <section class="pr-hero">
     <div class="container">
       <span class="pr-eyebrow"><Icon name="tag" size={16} /> Pricing</span>
-      <h1>5%. That's our whole pricing page.</h1>
+      <h1>Plans for every hiring need.</h1>
       <p class="pr-hero-sub">
-        No subscriptions, no posting fees, no markups. One flat fee charged only when money moves — everything else is free.
+        Post jobs and browse VAs for free. Upgrade for priority matching, team tools, and dedicated support. Every plan comes with escrow-protected payments and a flat 5% convenience fee on projects.
       </p>
     </div>
   </section>
 
-  <!-- BIG NUMBER -->
-  <section class="section pr-number">
-    <div class="container pr-number-inner">
-      <span class="pr-big-pct">5%</span>
-      <h2>We charge 5% of the transaction. That's it.</h2>
-      <p>
-        The fee is charged on release — only when both sides approve the work and funds move.
-        No setup costs, no monthly charges, no per-posting fees. If a job doesn't happen, you pay nothing.
-      </p>
+  <!-- PLAN CARDS -->
+  <section class="section pr-plans">
+    <div class="container">
+      <div class="pr-plans-grid">
+        {plans.map((plan) => (
+          <div class:list={['pr-plan-card', { 'pr-plan-popular': plan.popular }]}>
+            {plan.popular && <span class="pr-plan-badge">Most popular</span>}
+            <h3 class="pr-plan-name">{plan.name}</h3>
+            <div class="pr-plan-price">
+              <span class="pr-plan-amount">{plan.price}</span>
+              <span class="pr-plan-period">{plan.period}</span>
+            </div>
+            {plan.annualPrice && <p class="pr-plan-annual">{plan.annualPrice} billed annually</p>}
+            <p class="pr-plan-desc">{plan.desc}</p>
+            <a class:list={['btn', plan.popular ? 'btn-primary' : 'btn-outline']} href={plan.ctaLink}>{plan.cta}</a>
+            <ul class="pr-plan-features">
+              {plan.features.map((f) => (
+                <li><Icon name="check" size={16} /> {f}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="pr-plans-note">All subscriptions billed monthly via <strong>Payoneer</strong>. Cancel anytime. No lock-in.</p>
     </div>
   </section>
 
-  <!-- WHAT'S FREE -->
-  <section class="section pr-free">
+  <!-- CONVENIENCE FEE -->
+  <section class="section pr-fee">
     <div class="container">
       <div class="pr-head">
-        <h2>Everything else is free</h2>
-        <p>These are all included at no cost — whether you're an employer or a VA.</p>
+        <span class="pr-big-pct">5%</span>
+        <h2>A flat 5% convenience fee on escrow transactions</h2>
+        <p>Added on top of the project cost, so the VA always receives 100% of their rate. No deductions, no surprises.</p>
       </div>
-      <ul class="pr-free-grid">
-        {freeFeatures.map((f) => (
-          <li class="pr-free-card">
-            <span class="pr-free-ico"><Icon name={f.icon} size={24} /></span>
-            <strong>{f.label}</strong>
-            <p>{f.desc}</p>
-          </li>
+      <div class="pr-fee-grid">
+        {feePoints.map((pt) => (
+          <div class="pr-fee-card">
+            <span class="pr-fee-ico"><Icon name={pt.icon} size={26} /></span>
+            <strong>{pt.title}</strong>
+            <p>{pt.desc}</p>
+          </div>
         ))}
-      </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEE COMPARISON -->
+  <section class="section pr-compare">
+    <div class="container">
+      <div class="pr-head">
+        <h2>How Linkage compares</h2>
+        <p>A small, transparent fee that lets the VA keep 100% of what they earn.</p>
+      </div>
+      <table class="pr-compare-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Fee</th>
+            <th>How it works</th>
+          </tr>
+        </thead>
+        <tbody>
+          {feeCompare.map((row) => (
+            <tr class:list={[{ 'pr-compare-highlight': row.platform === 'Linkage' }]}>
+              <td><strong>{row.platform}</strong></td>
+              <td>{row.fee}</td>
+              <td>{row.model}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -68,21 +170,31 @@ const steps = [
     <div class="container">
       <div class="pr-head">
         <h2>How payment works</h2>
-        <p>Three steps from deposit to payout. Every transaction is escrow-protected for both sides.</p>
+        <p>Stablecoin escrow protects both sides. You fund in crypto; the VA gets paid on your approval.</p>
       </div>
       <ol class="pr-steps">
-        {steps.map((step) => (
-          <li class="pr-step">
-            <span class="pr-step-num">{step.num}</span>
-            <span class="pr-step-ico"><Icon name={step.icon} size={26} /></span>
-            <strong>{step.title}</strong>
-            <p>{step.body}</p>
-          </li>
-        ))}
+        <li class="pr-step">
+          <span class="pr-step-num">1</span>
+          <span class="pr-step-ico"><Icon name="handshake" size={26} /></span>
+          <strong>Agree on scope & rate</strong>
+          <p>Define milestones or a retainer. The VA's rate is locked in.</p>
+        </li>
+        <li class="pr-step">
+          <span class="pr-step-num">2</span>
+          <span class="pr-step-ico"><Icon name="wallet" size={26} /></span>
+          <strong>Fund escrow in stablecoin</strong>
+          <p>Send USDC, USDT, or USD1 to a non-custodial escrow address. Project cost + 5% convenience fee. The VA sees the commitment — you see the protection.</p>
+        </li>
+        <li class="pr-step">
+          <span class="pr-step-num">3</span>
+          <span class="pr-step-ico"><Icon name="check" size={26} /></span>
+          <strong>Approve & release</strong>
+          <p>Review the work. When you approve, escrow releases: VA receives 100%, Linkage receives the 5% convenience fee. No auto-pays, no hidden deductions.</p>
+        </li>
       </ol>
       <p class="pr-flow-link">
         <Icon name="shield" size={16} />
-        <a href="/payments">How escrow works — full details on the Payments page</a>
+        <a href="/payments">Full escrow details on the Payments page</a>
       </p>
     </div>
   </section>
@@ -91,7 +203,7 @@ const steps = [
   <section class="pr-cta-band">
     <div class="container">
       <h2>Ready to get started?</h2>
-      <p>Post a job for free or start browsing talent — no fees until money moves.</p>
+      <p>Post a job for free or start browsing talent — you only pay the 5% convenience fee when money moves.</p>
       <div class="pr-cta-actions">
         <a class="btn btn-primary" href="/post-a-job">Post a Job</a>
         <a class="btn btn-outline" href="/find-a-virtual-assistant">Find Work</a>
@@ -112,39 +224,87 @@ const steps = [
     border-radius: var(--radius-pill); padding: 7px 14px; font-size: 13px; font-weight: 600; margin-bottom: 18px;
   }
   .pr-hero h1 { color: #fff; font-size: clamp(32px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.5px; max-width: 760px; margin: 0 auto 18px; }
-  .pr-hero-sub { color: rgba(255, 255, 255, 0.92); font-size: 18px; max-width: 600px; margin: 0 auto; }
-
-  /* BIG NUMBER */
-  .pr-number { background: var(--color-bg-alt); }
-  .pr-number-inner { text-align: center; max-width: 720px; }
-  .pr-big-pct {
-    display: block; font-size: clamp(72px, 14vw, 130px); font-weight: 800; line-height: 1;
-    color: var(--color-primary); margin-bottom: 12px; letter-spacing: -2px;
-  }
-  .pr-number h2 { font-size: clamp(22px, 2.8vw, 30px); margin-bottom: 14px; }
-  .pr-number p { color: var(--color-text-muted); font-size: 16px; max-width: 560px; margin: 0 auto; }
+  .pr-hero-sub { color: rgba(255, 255, 255, 0.92); font-size: 18px; max-width: 640px; margin: 0 auto; }
 
   /* SECTION HEAD */
   .pr-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
   .pr-head h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 12px; }
   .pr-head p { color: var(--color-text-muted); font-size: 16px; margin: 0; }
 
-  /* FREE FEATURES */
-  .pr-free { background: #fff; }
-  .pr-free-grid {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px;
+  /* PLAN CARDS */
+  .pr-plans { background: #fff; }
+  .pr-plans-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    max-width: 960px; margin: 0 auto;
   }
-  .pr-free-card {
+  .pr-plan-card {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    padding: 36px 28px 28px; box-shadow: var(--shadow-soft); text-align: center;
+    position: relative;
+  }
+  .pr-plan-popular {
+    border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft), var(--shadow-soft);
+  }
+  .pr-plan-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--color-primary); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 4px 14px; border-radius: var(--radius-pill);
+  }
+  .pr-plan-name { font-size: 22px; margin: 0 0 8px; color: var(--color-dark-900); }
+  .pr-plan-price { margin-bottom: 4px; }
+  .pr-plan-amount { font-size: 48px; font-weight: 800; line-height: 1; color: var(--color-dark-900); }
+  .pr-plan-period { font-size: 16px; color: var(--color-text-muted); }
+  .pr-plan-annual { font-size: 13px; color: var(--color-primary); font-weight: 600; margin: 4px 0 12px; }
+  .pr-plan-desc { font-size: 14px; color: var(--color-text-muted); margin: 0 0 20px; min-height: 42px; }
+  .pr-plan-features {
+    list-style: none; margin: 20px 0 0; padding: 0; text-align: left;
+    border-top: 1px solid var(--color-border); padding-top: 20px;
+  }
+  .pr-plan-features li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 14px; color: var(--color-dark-900); margin-bottom: 10px;
+  }
+  .pr-plan-features li :global(svg) { color: var(--color-primary); flex-shrink: 0; margin-top: 2px; }
+  .pr-plans-note { text-align: center; font-size: 13px; color: var(--color-text-muted); margin-top: 20px; }
+
+  /* CONVENIENCE FEE */
+  .pr-fee { background: var(--color-bg-alt); }
+  .pr-big-pct {
+    display: block; font-size: clamp(72px, 14vw, 130px); font-weight: 800; line-height: 1;
+    color: var(--color-primary); margin-bottom: 4px; letter-spacing: -2px;
+  }
+  .pr-fee-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px;
+    max-width: 960px; margin: 0 auto;
+  }
+  .pr-fee-card {
     background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
     padding: 28px 22px; box-shadow: var(--shadow-soft); text-align: center;
   }
-  .pr-free-ico {
-    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  .pr-fee-ico {
+    width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
     background: var(--color-primary-soft); color: var(--color-primary); margin: 0 auto 14px;
   }
-  .pr-free-card strong { display: block; font-size: 17px; color: var(--color-dark-900); margin-bottom: 6px; }
-  .pr-free-card p { margin: 0; font-size: 14px; color: var(--color-text-muted); }
+  .pr-fee-card strong { display: block; font-size: 17px; color: var(--color-dark-900); margin-bottom: 6px; }
+  .pr-fee-card p { margin: 0; font-size: 14px; color: var(--color-text-muted); }
+
+  /* COMPARISON */
+  .pr-compare { background: #fff; }
+  .pr-compare-table {
+    width: 100%; max-width: 720px; margin: 0 auto;
+    border-collapse: collapse; font-size: 15px;
+  }
+  .pr-compare-table th {
+    text-align: left; padding: 12px 16px; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted);
+    border-bottom: 2px solid var(--color-border);
+  }
+  .pr-compare-table td {
+    padding: 14px 16px; border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  .pr-compare-highlight { background: var(--color-primary-soft); }
+  .pr-compare-highlight td { font-weight: 600; }
 
   /* PAYMENT FLOW */
   .pr-flow { background: var(--color-bg-alt); }
@@ -187,14 +347,12 @@ const steps = [
 
   /* RESPONSIVE */
   @media (max-width: 900px) {
+    .pr-plans-grid { grid-template-columns: 1fr; max-width: 420px; }
     .pr-steps { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {
     .pr-steps { grid-template-columns: 1fr; }
-    .pr-free-grid { grid-template-columns: 1fr 1fr; }
     .pr-hero { padding: 56px 0 40px; }
-  }
-  @media (max-width: 420px) {
-    .pr-free-grid { grid-template-columns: 1fr; }
+    .pr-fee-grid { grid-template-columns: 1fr; }
   }
 </style>

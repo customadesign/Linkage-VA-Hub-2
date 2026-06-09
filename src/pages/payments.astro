@@ -9,7 +9,7 @@ const steps = [
   { icon: 'wallet', title: 'Fund', body: 'Move stablecoin into escrow. The contract only goes live once funding is confirmed.' },
   { icon: 'monitor', title: 'Work', body: 'Your VA logs time or submits deliverables against the agreed scope.' },
   { icon: 'check', title: 'Approve', body: 'You review the work. Nothing releases until you approve it — money never auto-pays.' },
-  { icon: 'bolt', title: 'Release', body: 'On approval, escrow releases instantly: VA receives 100% of the project cost, Linkage receives the 10% facilitation fee — all in one step.' },
+  { icon: 'bolt', title: 'Release', body: 'On approval, escrow releases instantly: VA receives 100% of the project cost, a 5% convenience fee is added on top — all in one step.' },
 ];
 
 const stablecoins = [
@@ -20,7 +20,7 @@ const stablecoins = [
 
 const compareRows = [
   { feature: 'Settlement speed', traditional: '3–5 business days', linkage: 'Near-instant on approval' },
-  { feature: 'Fees', traditional: 'Wire + intermediary fees', linkage: 'Flat 10% on top — VA receives 100%' },
+  { feature: 'Fees', traditional: 'Wire + intermediary fees', linkage: '5% convenience fee on top — VA receives 100%' },
   { feature: 'FX', traditional: 'Hidden spread on every transfer', linkage: 'Dollar-denominated stablecoin' },
   { feature: 'Funds protection', traditional: 'Paid up front, little recourse', linkage: 'Held in escrow until you approve' },
   { feature: 'Disputes', traditional: 'Chargebacks or none at all', linkage: 'Built-in, item-level resolution' },
@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: 'What does Linkage charge?',
-    a: 'A flat 10% facilitation fee, added on top of the project cost. If the project is $1,000, you pay $1,100 — the VA receives $1,000 in full, and Linkage keeps the $100 fee. No hidden spreads, no surprise charges.',
+    a: 'A flat 5% convenience fee, added on top of the project cost. If the project is $1,000, you pay $1,050 — the VA receives $1,000 in full, and Linkage keeps the $50 fee. No hidden spreads, no surprise charges.',
   },
   {
     q: 'What about subscriptions and packages?',
@@ -75,7 +75,7 @@ const faqs = [
 
 <BaseLayout
   title="Cross-Border Payments — Stablecoin Escrow for Philippine Talent | Linkage"
-  description="The first native cross-border payment rail between international companies and Philippine talent. Blockchain-native stablecoin escrow releases funds only on your approval. USDC, USD1, USDT."
+  description="The first native cross-border payment rail between international companies and Philippine talent. Blockchain-native stablecoin escrow releases funds only on your approval. USDC, USD1, USDT. 5% convenience fee."
 >
   <!-- HERO -->
   <section class="pay-hero">
@@ -85,7 +85,7 @@ const faqs = [
       <p class="pay-hero-sub">
         Pay your Filipino virtual assistant like they're next door. Funds sit in stablecoin
         escrow and release the instant you approve the work — near-instant, low-cost, and
-        dollar-denominated, with a flat 10% fee on top and built-in escrow discipline for both sides.
+        dollar-denominated, with a flat 5% convenience fee on top and built-in escrow discipline for both sides.
       </p>
       <div class="pay-hero-cta">
         <a class="btn btn-primary" href="/post-a-job">Post a Job</a>
