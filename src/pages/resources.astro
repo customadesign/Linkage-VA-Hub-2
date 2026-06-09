@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+// Business-registration resources for Filipino VAs.
+const dtiLinks = [
+  { href: 'https://bnrs.dti.gov.ph/', label: 'DTI Business Name Registration System (BNRS)', desc: 'Register your business name online.' },
+  { href: 'https://www.dti.gov.ph/', label: 'DTI Official Website', desc: 'Requirements, fees, and step-by-step guides.' },
+  { href: 'https://www.bir.gov.ph/', label: 'Bureau of Internal Revenue (BIR)', desc: 'TIN registration and tax filing.' },
+];
+
+// Contract and legal-reference resources.
+const contractLinks = [
+  { href: 'https://www.dole.gov.ph/', label: 'Department of Labor and Employment (DOLE)', desc: 'Philippine labor laws and contractor guidelines.' },
+  { href: 'https://www.lawphil.net/', label: 'LawPhil Project', desc: 'Full text of Philippine laws and statutes.' },
+];
+
+// Where to buy stablecoins — split by audience.
+const employerExchanges = [
+  { href: 'https://www.coinbase.com', label: 'Coinbase', desc: 'Buy USDC 1:1 with USD, no fees on USDC purchases.' },
+  { href: 'https://www.kraken.com', label: 'Kraken', desc: 'Buy USDC, USDT with bank transfer.' },
+  { href: 'https://www.binance.us', label: 'Binance.US', desc: 'USDC, USDT, USD1.' },
+  { href: 'https://crypto.com', label: 'Crypto.com', desc: 'USDC, USDT with card or bank.' },
+  { href: 'https://www.gemini.com', label: 'Gemini', desc: 'Regulated US exchange, USDC.' },
+];
+
+const vaExchanges = [
+  { href: 'https://coins.ph', label: 'Coins.ph', desc: 'Buy/sell USDC, USDT with PHP; cash-in via GCash, Maya, bank transfer.' },
+  { href: 'https://pdax.ph', label: 'PDAX', desc: 'BSP-regulated exchange; USDC, USDT with PHP.' },
+  { href: 'https://www.maya.ph', label: 'Maya Crypto', desc: 'Built into the Maya app; buy crypto with PHP balance.' },
+  { href: 'https://www.binance.com/en/p2p', label: 'Binance P2P', desc: 'Peer-to-peer USDT trading in PHP.' },
+  { href: 'https://www.bybit.com/en/p2p-trade/', label: 'Bybit P2P', desc: 'Peer-to-peer USDT with GCash, Maya, bank.' },
+  { href: 'https://www.gcash.com', label: 'GCrypto (via GCash)', desc: 'Buy crypto directly in the GCash app.' },
+];
+---
+
+<BaseLayout
+  title="Resources | Linkage VA Hub"
+  description="Resources for Filipino VAs and US employers: business registration guides, contract templates, and where to buy stablecoins for escrow payments."
+>
+  <!-- HERO -->
+  <section class="rs-hero">
+    <div class="container">
+      <span class="rs-eyebrow"><Icon name="folder" size={16} /> Resources</span>
+      <h1>Everything you need to get started</h1>
+      <p class="rs-hero-sub">
+        From registering your business in the Philippines to setting up stablecoin payments —
+        the guides and tools below help both VAs and employers get up and running.
+      </p>
+    </div>
+  </section>
+
+  <div class="rs-body">
+    <div class="container rs-inner">
+
+      <!-- FILIPINO DTI ROUTE -->
+      <section class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-ico"><Icon name="briefcase" size={22} /></span>
+          <div>
+            <h2>Filipino DTI Route</h2>
+            <p>
+              If you're a Filipino freelancer or sole proprietor, you can register your business with the
+              Department of Trade and Industry (DTI). This is the simplest route for individual VAs and small businesses.
+            </p>
+          </div>
+        </div>
+        <ul class="rs-links">
+          {dtiLinks.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+              <span>{l.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- CONTRACTS & TEMPLATES -->
+      <section class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-ico"><Icon name="scale" size={22} /></span>
+          <div>
+            <h2>Contracts &amp; Templates</h2>
+            <p>
+              Use these resources to draft professional agreements between employers and virtual assistants.
+              Always review with a qualified attorney for your specific jurisdiction.
+            </p>
+          </div>
+        </div>
+        <ul class="rs-links">
+          {contractLinks.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+              <span>{l.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- WHERE TO BUY STABLECOINS -->
+      <section class="rs-section">
+        <div class="rs-section-head">
+          <span class="rs-ico"><Icon name="coins" size={22} /></span>
+          <div>
+            <h2>Where to Buy Stablecoins</h2>
+            <p>
+              Stablecoins are digital dollars intended to track the US Dollar. Linkage VA Hub uses stablecoins
+              (USDC, USDT, and USD1) for escrow payments because they can support faster cross-border settlement
+              and reduce foreign-exchange friction compared with traditional remittance rails. Stablecoins are
+              <strong>not</strong> cryptocurrency speculation — they are dollar-pegged digital cash designed for payments.
+            </p>
+          </div>
+        </div>
+
+        <p class="rs-note">
+          Linkage supports <strong>USDC</strong>, <strong>USD1</strong>, and <strong>USDT</strong> (ERC-20 and TRC-20 networks).
+          For the full escrow payment explanation, see our <a href="/payments">Payments page</a>.
+        </p>
+
+        <div class="rs-cols">
+          <div class="rs-col">
+            <h3><Icon name="store" size={18} /> For U.S. Employers</h3>
+            <ul class="rs-links">
+              {employerExchanges.map((l) => (
+                <li>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                  <span>{l.desc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="rs-col">
+            <h3><Icon name="headset" size={18} /> For Filipino VAs</h3>
+            <ul class="rs-links">
+              {vaExchanges.map((l) => (
+                <li>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                  <span>{l.desc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISCLAIMER -->
+      <aside class="rs-disclaimer">
+        <Icon name="info" size={18} />
+        <p>
+          <strong>Disclaimer:</strong> Stablecoins and cryptocurrency carry regulatory considerations that vary by
+          jurisdiction. The platforms listed above are provided for informational purposes only and do not constitute
+          financial advice or an endorsement. Linkage VA Hub is not affiliated with any of these platforms. Always do
+          your own research and consult with a qualified financial advisor before purchasing or transacting in stablecoins.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .rs-hero {
+    background: linear-gradient(135deg, #1f8ed1 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+    color: #fff; padding: 72px 0 48px; text-align: center;
+  }
+  .rs-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-pill); padding: 7px 14px; font-size: 13px; font-weight: 600; margin-bottom: 18px;
+  }
+  .rs-hero h1 { color: #fff; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.5px; max-width: 720px; margin: 0 auto 18px; }
+  .rs-hero-sub { color: rgba(255, 255, 255, 0.92); font-size: 18px; max-width: 620px; margin: 0 auto; }
+
+  /* BODY */
+  .rs-body { background: var(--color-bg-alt); padding: 56px 0; }
+  .rs-inner { max-width: 820px; }
+
+  /* SECTION */
+  .rs-section {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft); padding: 32px; margin-bottom: 28px;
+  }
+  .rs-section-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+  .rs-ico {
+    flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--color-primary-soft); color: var(--color-primary);
+  }
+  .rs-section-head h2 { font-size: clamp(21px, 2.6vw, 27px); margin: 0 0 8px; }
+  .rs-section-head p { color: var(--color-text-muted); font-size: 15px; margin: 0; line-height: 1.6; }
+
+  /* LINK LISTS */
+  .rs-links { list-style: none; margin: 0; padding: 0; }
+  .rs-links li { padding: 12px 0; border-top: 1px solid var(--color-border); }
+  .rs-links li:first-child { border-top: none; }
+  .rs-links a { color: var(--color-primary); font-weight: 600; }
+  .rs-links a:hover { text-decoration: underline; }
+  .rs-links span { display: block; color: var(--color-text-muted); font-size: 14px; margin-top: 2px; }
+
+  /* STABLECOIN NOTE + COLUMNS */
+  .rs-note {
+    background: var(--color-primary-soft); border-radius: var(--radius-lg);
+    padding: 16px 18px; font-size: 15px; color: var(--color-dark-900); margin: 0 0 24px; line-height: 1.6;
+  }
+  .rs-note a { color: var(--color-primary); font-weight: 600; }
+  .rs-note a:hover { text-decoration: underline; }
+  .rs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .rs-col h3 {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 17px; margin: 0 0 6px; color: var(--color-dark-900);
+  }
+  .rs-col h3 :global(svg) { color: var(--color-primary); flex: none; }
+
+  /* DISCLAIMER */
+  .rs-disclaimer {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    padding: 20px 22px;
+  }
+  .rs-disclaimer :global(svg) { color: var(--color-text-muted); flex: none; margin-top: 2px; }
+  .rs-disclaimer p { margin: 0; font-size: 13px; color: var(--color-text-muted); line-height: 1.6; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .rs-cols { grid-template-columns: 1fr; gap: 8px; }
+    .rs-section { padding: 24px; }
+    .rs-hero { padding: 56px 0 40px; }
+  }
+</style>
