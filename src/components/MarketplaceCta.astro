@@ -49,14 +49,14 @@ const {
           <span class="cta-avatar alt"></span>
           <span class="cta-lines"><i></i><i></i></span>
         </div>
-        <div class="cta-badge">★ Trusted by <span class="cta-badge-count" data-count="300">300</span> teams plus</div>
+        <div class="cta-badge">★ Trusted by <span class="cta-badge-count" data-count="300">300</span> teams</div>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Animate every "Trusted by N teams plus" badge: tick the number up by 1 every ~3s.
+  // Animate every "Trusted by N teams" badge: tick the number up by 1 every ~3s.
   document.querySelectorAll('.cta-badge-count').forEach((el) => {
     let n = parseInt(el.getAttribute('data-count') || '300', 10);
     setInterval(() => {
