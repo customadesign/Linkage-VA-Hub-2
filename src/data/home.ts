@@ -34,10 +34,10 @@ export const valueProps = [
 ];
 
 export const stats = [
-  { value: '834M', label: 'Total Virtual Assistants' },
-  { value: '732M', label: 'Positive Reviews' },
-  { value: '80M', label: 'Positive Reviews' },
-  { value: '732M', label: 'Projects Completed' },
+  { value: '33,000+', target: 33000, suffix: '+', label: 'Total Virtual Assistants' },
+  { value: '100+', target: 100, suffix: '+', label: 'Positive Reviews' },
+  { value: '500+', target: 500, suffix: '+', label: 'Projects Completed' },
+  { value: '98%', target: 98, suffix: '%', label: 'Client Satisfaction' },
 ];
 
 export const testimonial = {

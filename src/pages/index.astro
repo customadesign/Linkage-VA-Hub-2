@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import VACard from '../components/VACard.astro';
 import JobCard from '../components/JobCard.astro';
 import { homeVas } from '../data/vas';
+import { happyClients } from '../data/clients';
 import { jobListings } from '../data/marketplace';
 import { howItWorks, valueProps, stats, testimonial, popularSearches } from '../data/home';
 
@@ -59,8 +60,8 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         </div>
         <div class="happy-clients">
           <div class="avatars">
-            {homeVas.slice(0, 5).map((va) => (
-              <img src={va.avatar} alt="" width="34" height="34" loading="lazy" />
+            {happyClients.slice(0, 5).map((client) => (
+              <img src={client.avatar} alt="" width="34" height="34" loading="lazy" />
             ))}
           </div>
           <strong>584+</strong>
@@ -169,7 +170,7 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
       <dl class="stats">
         {stats.map((s) => (
           <div>
-            <dt>{s.value}</dt>
+            <dt data-stat-value data-target={s.target} data-suffix={s.suffix}>{s.value}</dt>
             <dd>{s.label}</dd>
           </div>
         ))}
@@ -222,8 +223,8 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         <div class="cta-clients">
           <span><span class="clients-num" data-clients>1,000</span> Happy Clients</span>
           <div class="avatars">
-            {homeVas.slice(0, 4).map((va) => (
-              <img src={va.avatar} alt="" width="30" height="30" loading="lazy" />
+            {happyClients.slice(0, 4).map((client) => (
+              <img src={client.avatar} alt="" width="30" height="30" loading="lazy" />
             ))}
           </div>
         </div>
@@ -322,6 +323,62 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         if (document.hidden) stop();
         else if (visible) start();
       });
+    })();
+
+    (() => {
+      const values = Array.from(document.querySelectorAll<HTMLElement>('[data-stat-value]'));
+      const band = document.querySelector<HTMLElement>('.stats-band');
+      if (!band || values.length === 0) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const format = (value: number, suffix: string) =>
+        `${Math.round(value).toLocaleString('en-US')}${suffix}`;
+
+      const finish = () => {
+        values.forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          const suffix = el.dataset.suffix || '';
+          el.textContent = format(target, suffix);
+        });
+      };
+
+      if (reduce) {
+        finish();
+        return;
+      }
+
+      let played = false;
+      const animate = () => {
+        if (played) return;
+        played = true;
+        const started = performance.now();
+        const duration = 1600;
+
+        const frame = (now: number) => {
+          const progress = Math.min((now - started) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          values.forEach((el) => {
+            const target = Number(el.dataset.target || 0);
+            const suffix = el.dataset.suffix || '';
+            el.textContent = format(target * eased, suffix);
+          });
+          if (progress < 1) requestAnimationFrame(frame);
+          else finish();
+        };
+
+        requestAnimationFrame(frame);
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            animate();
+            io.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(band);
     })();
   </script>
 </BaseLayout>

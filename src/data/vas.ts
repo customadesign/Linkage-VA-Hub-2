@@ -52,7 +52,8 @@ export interface RatingBar {
 }
 
 export interface IntroVideo {
-  url: string;
+  src: string;
+  poster: string;
   duration?: string;
 }
 
@@ -170,7 +171,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available in 2 weeks",
     introVideo: {
-      url: "https://www.loom.com/share/595e361f7afa4fd2a513fa498ec93eed"
+      src: "https://videos.linkage.ph/intro/va-5179.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5179.jpg",
+      duration: "0:58"
     },
     description: [
       "I'm a Digital Marketing Specialist with 2 years of experience handling both paid and organic marketing campaigns for different types of businesses. I run Meta Ads (Facebook and Instagram Ads) and Google Ads, helping clients increase their reach, generate leads, and improve conversions through strategic campaigns. For organic marketing, I manage social media accounts across different platforms, create content strategies, and maintain consistent online engagement through Social Media Management (SMM). I also handle SEO tasks such as writing blogs and website content, as well as optimizing on-page elements to improve website visibility and search rankings. What makes me stand out is my ability to understand both the creative and analytical side of digital marketing. Aside from running campaigns, I pay close attention to data, key metrics, and campaign performance to make strategic decisions and achieve KPIs. I'm also comfortable presenting reports and insights to clients in a clear and professional manner."
@@ -317,7 +320,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/YyvMEsMT-JQ"
+      src: "https://videos.linkage.ph/intro/va-2561.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2561.jpg",
+      duration: "2:05"
     },
     description: [
       "Results-driven and systems-obsessed, I am a GoHighLevel Automation and Funnel Specialist with over three years of experience helping home service businesses in the US turn leads into booked jobs through smart systems and strategic automation. I build complete lead-to-booking pipelines inside GHL including landing pages, funnels, SMS and email sequences, calendar booking, and CRM workflows that run on autopilot. My background covers virtual assistant work, customer service, sales calls, graphic design, and admin support for US clients across roofing, solar, windows, landscaping, and pest control. I am certified in GHL Mastery, GHL Automation Mastery, and Funnel Strategy. I work independently, communicate clearly across time zones, and take full ownership from setup to handoff. I show up ready to work and I deliver."
@@ -447,7 +452,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 8,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/WJ-2Mr_2e58"
+      src: "https://videos.linkage.ph/intro/va-4346.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4346.jpg",
+      duration: "0:56"
     },
     description: [
       "Versatile Virtual Assistant with expertise in video editing and web development support. Experienced in creating engaging video content, motion graphics, short-form, long-form edits, website management, front-end development assistance."
@@ -559,7 +566,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 0,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/ca02576c51ec4616be76536fb07127f5"
+      src: "https://videos.linkage.ph/intro/va-8534.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8534.jpg",
+      duration: "1:10"
     },
     description: [
       "Virtual Assistant with video editing expertise, specializing in short-form content, ads, and long-form videos. Focused on delivering engaging visuals, efficient workflows, and reliable support for content creators and brands."
@@ -649,7 +658,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/Ya-RTMpalrA"
+      src: "https://videos.linkage.ph/intro/va-6915.mp4",
+      poster: "https://videos.linkage.ph/posters/va-6915.jpg",
+      duration: "1:05"
     },
     description: [
       "I am results-driven digital marketing professional with a strong passion for creating scroll-stopping content that captures attention and drives engagement. Experienced across multiple areas of digital marketing, including social media management, content creation, campaign execution, and performance analysis. Skilled in developing content strategies that align with brand goals, connecting with target audiences, and turning creative ideas into measurable results."
@@ -781,7 +792,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 4,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1192136508?fl=pl&fe=sh"
+      src: "https://videos.linkage.ph/intro/va-9214.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9214.jpg",
+      duration: "1:29"
     },
     description: [
       "I'm a detail-oriented Digital Marketing and Administrative Professional with experience in social media management, content creation, email marketing, and website support. I enjoy helping brands grow through strategic content, organized systems, and creative marketing solutions. Over the past year, I've worked with businesses focused on digital marketing, education, and women's empowerment, where I managed social media content, built landing pages, assisted with email campaigns, and supported daily operations. I'm skilled in tools like Canva, WordPress, Squarespace, ClickFunnels, ActiveCampaign, Go High Level, and Google Workspace. Known for being organized, proactive, and easy to work with, I take pride in delivering quality work, meeting deadlines, and supporting teams behind the scenes. I'm passionate about continuous learning and helping businesses build a stronger online presence while creating meaningful connections with their audience."
@@ -957,7 +970,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 8,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/e8d25aaf678b48f59669cd3f7392a2ea"
+      src: "https://videos.linkage.ph/intro/va-0059.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0059.jpg",
+      duration: "1:22"
     },
     description: [
       "I'm a results-driven Lead Generation Specialist and Virtual Assistant with experience in prospecting, outreach, CRM management, and client engagement. I specialize in identifying high-quality leads, building targeted prospect lists, and creating personalized outreach strategies that help businesses increase response rates and generate meaningful opportunities. What makes me an exceptional VA is my ability to combine strategic thinking with execution. I'm proactive, detail-oriented, highly adaptable, and committed to delivering measurable results. I don't just complete tasks - I look for ways to improve processes, increase efficiency, and contribute to business growth. With experience using tools such as LinkedIn, CRM platforms, email outreach systems, and social media for lead generation, I understand how to connect businesses with the right audience while maintaining professionalism and strong communication. I thrive in fast-paced environments, learn quickly, and always aim to provide reliable support that clients can trust."
@@ -1098,7 +1113,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.youtube.com/watch?v=RpQCKl_dlBk"
+      src: "https://videos.linkage.ph/intro/va-0898.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0898.jpg",
+      duration: "0:49"
     },
     description: [
       "I create visual content for campaigns, social media, digital platforms, and internal communications. With 5 years of experience in multimedia production, I help turn ideas into clear, engaging, and brand-aligned creative outputs."
@@ -1232,7 +1249,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 7,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/faeb92da9d5f41fcb82a4c9980d86ff3"
+      src: "https://videos.linkage.ph/intro/va-1054.mp4",
+      poster: "https://videos.linkage.ph/posters/va-1054.jpg",
+      duration: "1:05"
     },
     description: [
       "Licensed Professional Teacher with 7+ years of experience across education, personal virtual assistance, customer service, and AI data annotation. Has 4 years of classroom teaching experience in English and over 3 years supporting clients as a Virtual Assistant, handling call and email management, scheduling, research, and administrative tasks while consistently exceeding KPIs. Experienced in AI and freelance annotation work, including search relevance, image, and voice data labeling, following strict SOPs and quality standards. Detail-oriented, reliable, and adaptable in remote, fast-paced environments."
@@ -1412,7 +1431,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/XHU4SvFTjOI"
+      src: "https://videos.linkage.ph/intro/va-4116.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4116.jpg",
+      duration: "2:03"
     },
     description: [
       "Virtual Assistant | GoHighLevel Automation Specialist | E-Commerce & Digital Growth Strategist | Customer Service Professional I help businesses scale smarter through AI automation, GoHighLevel systems, conversion-focused marketing, and streamlined digital operations. My expertise lies in transforming manual workflows into fully automated 24/7 systems that increase efficiency, generate qualified leads, improve customer engagement, and drive consistent revenue growth. With years of hands-on experience building and scaling my own e-commerce business, I bring real-world operational expertise in sales, customer acquisition, social media marketing, and business automation. I specialize in combining e-commerce strategies with high-converting digital content and automation systems that turn attention into bookings, engagement into sales, and customers into loyal long-term clients. In addition to my entrepreneurial background, I also have experience as a Customer Service Representative in the BPO industry, where I developed strong communication, problem-solving, customer retention, and client relationship management skills. This experience strengthened my ability to handle customer interactions professionally while maintaining excellent service standards in fast-paced environments. I'm highly skilled in AI-powered productivity, digital marketing execution, CRM management, content creation, and business automation using industry-leading tools and platforms. Tools & Platforms: ChatGPT, Gemini, Claude, Grok, HeyGen, GoHighLevel, Notion, Canva, CapCut, Filmora, Adobe Photoshop, PicsArt, Google Workspace, Microsoft Office, Zoom, Slack, Discord, Microsoft Teams 🚀 Specializations: • GoHighLevel Automation & CRM Management • AI Systems & Workflow Automation • E-Commerce Operations • Social Media Marketing & Content Strategy • Lead Generation & Conversion Optimization • Customer Service & Client Support • Administrative Support & Business Operations • Digital Branding & Growth Strategy • Graphics design & Video Editing"
@@ -1632,7 +1653,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 13,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.youtube.com/watch?v=LgR3sSwVrms"
+      src: "https://videos.linkage.ph/intro/va-9462.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9462.jpg",
+      duration: "2:04"
     },
     description: [
       "I've been an executive assistant for 5 years, supporting C-level executives with their business operations and personal lifestyle. I also have 8 years of work experience in the BPO industry. I experience working as customer service, technical support, sales rep, and back office support."
@@ -1813,7 +1836,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 6,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtube.com/shorts/rM52cExXNi4?si=0hB2wrsnr79ux_ze"
+      src: "https://videos.linkage.ph/intro/va-5429.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5429.jpg",
+      duration: "1:45"
     },
     description: [
       "I have over Six years of experience as a versatile Multimedia Artist and Virtual Assistant, specializing in bridging the gap between creative vision and efficient technical delivery. My background began in freelance administration, where I managed data entry and store operations for Shopify and Etsy platforms, building a strong foundation in organizational accuracy and deadline-driven workflows. Currently, I serve as a Senior Multimedia Artist and Video Editor in a fast-paced agency environment, managing high-volume content production for a diverse client base. What makes me an exceptional virtual assistant is my \"creative technologist\" mindset; I am a Computer Science student with expertise in both the Adobe Creative Cloud suite and advanced AI tools like Higgsfield, Luma AI, and ElevenLabs. Whether I am designing UI/UX layouts in Figma or directing high-detail video projects, I leverage my technical background to solve complex problems and deliver professional, polished results."
@@ -1932,7 +1957,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/6a7028c9bd8a470f96fea19737987c51"
+      src: "https://videos.linkage.ph/intro/va-9308.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9308.jpg",
+      duration: "0:47"
     },
     description: [
       "Hi, I'm a Lead Generation Specialist with nearly 5 years of experience helping businesses generate high-quality leads through LinkedIn. I specialize in using LinkedIn-particularly Sales Navigator-to identify the right decision-makers and manage the entire outreach process. This includes sending personalized connection requests, engaging in meaningful conversations, nurturing prospects, and booking calls directly between clients and qualified leads. Over the years, I've managed multiple LinkedIn accounts across different industries, many of which have successfully generated sales. I've found that strong results come from a combination of consistent outreach, targeted messaging, and genuine relationship-building."
@@ -2015,7 +2042,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/xWxv495Tp-o"
+      src: "https://videos.linkage.ph/intro/va-8268.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8268.jpg",
+      duration: "0:56"
     },
     description: [
       "I help businesses stay organised and operate efficiently. With three years of experience as an Executive Assistant, I support calendar management, administrative tasks, and daily operations to keep workflows running smoothly. I also have two years of experience in customer service within the financial sector that strengthened my communication skills, attention to detail, and ability to handle sensitive information with discretion. I'm proficient in Google Workspace, Microsoft Office, and CRM systems for managing client data and tracking leads. I'm reliable, detail-oriented, and proactive, with strong communication skills and the ability to work independently."
@@ -2140,7 +2169,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 6,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/3fc0e5f367d744babc1525e9c8409a3d"
+      src: "https://videos.linkage.ph/intro/va-4146.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4146.jpg",
+      duration: "2:00"
     },
     description: [
       "Detail-oriented and highly organized Virtual Assistant with over six years of combined experience in executive support, administrative coordination, client communication, and technical operations. Experienced in managing calendars, inboxes, documentation, domain setup, SaaS integrations, and client system configuration. Proficient in Google Workspace, Microsoft 365, Cloudflare, Instantly, Smartlead, GoLogin, Slack, and project management tools. Known for proactive problem-solving, process improvement, and delivering accurate, on-time results with minimal supervision."
@@ -2299,7 +2330,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 6,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://streamable.com/ky26ai"
+      src: "https://videos.linkage.ph/intro/va-0347.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0347.jpg",
+      duration: "1:00"
     },
     description: [
       "I am a versatile professional with a strong foundation in Project Management, specializing in multimedia arts projects such as video game advertisements, asset creation, and e-commerce initiatives. My career spans diverse industries, where I have successfully combined creativity, organization, and business acumen to deliver impactful results. Beyond project management, I bring valuable experience in sales and customer engagement. I have worked as a TeleSales Operator and gained in-person sales expertise representing Castrol engine oil through a distributor, honing my ability to build client relationships and drive revenue growth. Additionally, my background in the BPO industry with Sterling Global Solutions has equipped me with skills in communication, problem-solving, and adaptability in fast-paced environments. With this blend of project leadership, multimedia expertise, and sales experience, I am committed to contributing innovative solutions and fostering collaboration that drives both creative and commercial success."
@@ -2393,7 +2426,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/3d29149c6d5045839910bd08221da506"
+      src: "https://videos.linkage.ph/intro/va-9793.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9793.jpg",
+      duration: "1:52"
     },
     description: [
       "I help brands scale using high-performing AI video creatives and conversion-focused funnels. With a background in AI video editing and digital marketing, I specialize in producing short-form content that captures attention and drives measurable results. As a Virtual Assistant, I go beyond basic execution. I bring a deep understanding of direct-response marketing, creative strategy, and audience behavior, allowing me to create content that aligns with business goals not just aesthetics. My edge lies in speed, adaptability, and the ability to leverage AI tools efficiently while maintaining, emotional touch in every video. I'm not just an editor I'm a performance-focused creative partner."
@@ -2474,7 +2509,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 7,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/ZzuAzMiOImg"
+      src: "https://videos.linkage.ph/intro/va-1488.mp4",
+      poster: "https://videos.linkage.ph/posters/va-1488.jpg",
+      duration: "1:21"
     },
     description: [
       "I'm a Graphic Designer and Video Editor with over 7 years of experience creating ecommerce visuals, social media content, ad creatives, Amazon listing images, A+ Content, and branded marketing assets. I specialize in clean, conversion-focused design and also use AI tools in my workflow to speed up production and improve creative output."
@@ -2600,7 +2637,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://www.loom.com/share/a0c4121595f24132bea6a84bfb53d2d6"
+      src: "https://videos.linkage.ph/intro/va-6967.mp4",
+      poster: "https://videos.linkage.ph/posters/va-6967.jpg",
+      duration: "1:42"
     },
     description: [
       "I specialize in building systems that keep businesses moving efficiently behind the scenes. With over 2 years of experience in application operations and workflow automation, and more than 1 year of hands-on work in funnel systems, CRM automation, and GoHighLevel workflows, I focus on creating processes that reduce manual work and keep both teams and customers moving seamlessly from one stage to the next. My experience spans both enterprise operations and revenue-focused automation systems. On the enterprise side, I manage workflow continuity, process optimization, and automation initiatives that strengthen task routing, issue resolution, and internal service delivery. On the growth systems side, I build funnels, CRM workflows, lead nurturing sequences, booking flows, onboarding systems, and automated client journeys designed around how customers actually move, respond, and convert. What makes my work different is that I don't just build isolated automations, I design systems around the full operational flow, from internal business processes to customer-facing journeys. My core strengths include: • Workflow Systems Design • Application Operations • CRM & Funnel Automation • GoHighLevel Workflows • Lead Follow-up Sequences • Client Onboarding Systems • Power Automate & Process Optimization • Enterprise Workflow Routing I'm focused on building systems that turn repetitive work into scalable workflows and create more intelligent ways for businesses to operate."
@@ -2741,7 +2780,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/ed801ce5467a40d0a045dda1a3edcdba"
+      src: "https://videos.linkage.ph/intro/va-5309.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5309.jpg",
+      duration: "1:02"
     },
     description: [
       "I have over two years of experience in customer service, where I developed strong administrative and organizational skills while handling chat, email, and outbound communications. Much of my work involved managing information, updating records, coordinating with clients, and ensuring that tasks were completed accurately and on time. I'm experienced in using tools such as Google Workspace, Microsoft Outlook, Canva, Xero, and Strategy X, which I've used for email management, data entry, document preparation, and basic reporting. I'm comfortable handling repetitive tasks with a high level of accuracy and always double-check my work to minimize errors. I'm highly organized, detail-oriented, and reliable. I prioritize tasks effectively, follow processes closely, and maintain clear communication to ensure nothing is missed. I also adapt quickly to new systems and workflows, making it easy for me to support different administrative needs. What makes me a strong administrative virtual assistant is my ability to stay organized, manage time efficiently, and consistently deliver accurate work while supporting daily operations behind the scenes."
@@ -2901,7 +2942,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/f846ac7a2d1c4412837a6c4b0a86d5d9"
+      src: "https://videos.linkage.ph/intro/va-2706.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2706.jpg",
+      duration: "1:43"
     },
     description: [
       "I have over 10 years of experience in customer service and more than 3 years of experience as a Virtual Assistant, supporting clients with a wide range of administrative and operational tasks. My background includes handling inbound and outbound calls, scheduling appointments, managing emails and calendars, data entry, reporting, and coordinating with clients and teams to ensure smooth daily operations. My expertise lies in organization, communication, and attention to detail. I'm experienced in working in fast-paced environments where accuracy and efficiency are critical, and I'm comfortable using tools like CRM systems, scheduling platforms, and Google Workspace. What makes me an exceptional Virtual Assistant is my proactive approach and ability to work independently. I don't just complete tasks, I anticipate needs, identify potential issues, and take initiative to improve processes. I am reliable, adaptable, and committed to delivering high-quality support that helps clients focus on their priorities and grow their business."
@@ -3040,7 +3083,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 11,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/72a98325ca2448e29fbc833e3eb53800"
+      src: "https://videos.linkage.ph/intro/va-9437.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9437.jpg",
+      duration: "1:56"
     },
     description: [
       "Dynamic Finance Supervisor with 11 years of experience leading finance operations in the manufacturing and fast market consumer goods industry. Successfully managed AR collections and credit policies for over 240 accounts, achieving consistent cash flow performance and compliance. Seeking a senior finance role to drive financial excellence and operational efficiency through specialized skills in bookkeeping, full- cycle accounting, and regulatory reporting."
@@ -3190,7 +3235,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 10,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.youtube.com/shorts/iO9JTSlETI8"
+      src: "https://videos.linkage.ph/intro/va-0438.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0438.jpg",
+      duration: "1:53"
     },
     description: [
       "Finance and accounting professional with 10 years of experience across banking, real estate, outsourcing, and consulting. Currently a Senior Accountant specializing in financial reporting, reconciliation, audit support and cash flow management. Experienced in working with international clients and delivering accurate, insight-driven financial analysis. Expertise -Financial reporting, reconciliation, and forecasting -Accounts payable/receivable and invoice management -Audit support and compliance processes -Data accuracy and financial analysis -Stakeholder collaboration and financial advisory -Contract management, pricing, and revenue recognition Systems Used: SAP, Xero, MYOB, Fiserv, MISYS and ERIC system"
@@ -3327,7 +3374,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/bef0495aa92f4426a362496c5285a57d"
+      src: "https://videos.linkage.ph/intro/va-1297.mp4",
+      poster: "https://videos.linkage.ph/posters/va-1297.jpg",
+      duration: "1:32"
     },
     description: [
       "I bring solid experience working with U.S. clients, managing full-cycle accounting, reconciliations, and month-end close, and I stand out as a virtual assistant through my consistency, accuracy, and ability to meet deadlines."
@@ -3440,7 +3489,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 15,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://streamable.com/vcn7pb"
+      src: "https://videos.linkage.ph/intro/va-9379.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9379.jpg",
+      duration: "2:00"
     },
     description: [
       "I have more than 15 years of working experiences in General Accounting, Payables & Receivables, Bank Reconciliation, Financial Reporting, Forecasting and Budgeting, Cost Accounting, Managing People, Management Accounting, Payroll and Taxation."
@@ -3547,7 +3598,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/-x4wioMmctU?si=OBvXd4u4fhAqHahr"
+      src: "https://videos.linkage.ph/intro/va-4687.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4687.jpg",
+      duration: "1:00"
     },
     description: [
       "Certified Public Accountant (CPA) with experience in accounting, audit, and financial reporting across industries including retail, consulting, and hospitality. Skilled in bookkeeping tasks such as transaction tracking, reconciliations, rent invoicing, and maintaining accurate financial records. Experienced in building Excel-based tracking systems to organize data, monitor transactions, and ensure accuracy in reporting and follow-through. Proficient in Oracle NetSuite with exposure to QuickBooks, and strong skills in Excel and Google Workspace. Detail-oriented, organized, and reliable, with a strong focus on accuracy, structure, and meeting deadlines in remote work environments."
@@ -3664,7 +3717,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/SJ89dHRApp4"
+      src: "https://videos.linkage.ph/intro/va-9580.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9580.jpg",
+      duration: "2:40"
     },
     description: [
       "Hi! This is this VA. I am a detail-oriented virtual assistant with a strong background in design, layout, and administrative support, as well as copywriting. I'm highly skilled in Canva, Adobe Photoshop, and publishing tools, allowing me to craft balanced, professional visuals that engage audiences. I've been trained in GoHighLevel (GHL), enabling me to design automations that generate leads, streamline workflows, and drive business growth. I also build automations that organize tasks and scale operations efficiently. In the academe, I supported the marketing content team by approving design layouts and proofreading captions to ensure the right tone. Before that, I worked in a print shop specializing in large-format printing, producing banners, tarpaulins, and oversized marketing materials. I've also edited videos using CapCut and Canva Video Editor. I'm excited to bring my creativity and organizational skills to support your business goals. Let's connect and see how I can help!"
@@ -3787,7 +3842,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/08db2c3d485d4204ab0292373752f769"
+      src: "https://videos.linkage.ph/intro/va-0803.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0803.jpg",
+      duration: "1:00"
     },
     description: [
       "GoHighLevel Specialist focused on building optimized funnels, automations, and CRM systems that drive measurable results."
@@ -3974,7 +4031,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1180389647?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-8211.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8211.jpg",
+      duration: "1:11"
     },
     description: [
       "I am a Virtual Assistant with 5+ years of remote experience and a background in BPO customer service. Skilled in social media management, AI video creation, data research, web design, and SEO. Detail-oriented and committed to helping clients grow their online presence and manage digital tasks efficiently."
@@ -4151,7 +4210,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/53455d12d09c424598e839ede22c2bd5"
+      src: "https://videos.linkage.ph/intro/va-3733.mp4",
+      poster: "https://videos.linkage.ph/posters/va-3733.jpg",
+      duration: "1:29"
     },
     description: [
       "I'm a virtual assistant specializing in GoHighLevel, with a focus on building funnels, automations, and CRM systems that help businesses stay organized and run more efficiently. I have experience creating lead generation, booking, and sales funnels, along with workflows for follow-ups, confirmations, reminders, and internal notifications. Alongside this, I support day-to-day operations through email and calendar management, data organization, project coordination, and documentation. I'm also comfortable with content proofreading, social media scheduling, and creating training guides to help teams stay aligned. What sets me apart is my ability to combine technical setup with practical organization. I focus on building systems that are clear, easy to manage, and tailored to how a business actually operates. I'm detail-oriented, reliable, and committed to delivering work that supports both efficiency and consistency."
@@ -4312,7 +4373,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available in 2 weeks",
     introVideo: {
-      url: "https://www.loom.com/share/3793c616e9be445e93f188f62460aa2f"
+      src: "https://videos.linkage.ph/intro/va-7997.mp4",
+      poster: "https://videos.linkage.ph/posters/va-7997.jpg",
+      duration: "1:20"
     },
     description: [
       "an Automation Specialist with a background in mechanical engineering and hands-on experience in building scalable marketing and workflow systems. After three years in engineering, he transitioned into data and automation, where he developed a strong interest in optimizing business processes using digital tools. He began working with Microsoft Power Platform, particularly Power Automate, before expanding his expertise into platforms such as ManyChat, Zapier, GoHighLevel, and n8n. this VA focuses on designing automation solutions that improve lead generation, streamline client communication, and reduce manual workload for businesses. With real-world project experience, he has implemented systems that automate inquiries, manage follow-ups, and enhance engagement-helping businesses operate more efficiently and respond to leads faster. He is especially skilled in integrating tools and creating end-to-end workflows that connect front-end platforms like social media messaging to backend systems such as CRMs. this VA is driven by continuous learning and takes a proactive approach to identifying opportunities for improvement. He brings a balance of technical understanding, problem-solving, and adaptability, making him a valuable contributor to teams focused on growth, efficiency, and scalable operations."
@@ -4441,7 +4504,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1176844534/ccabc8677c"
+      src: "https://videos.linkage.ph/intro/va-8055.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8055.jpg",
+      duration: "1:50"
     },
     description: [
       "I specialize in GoHighLevel CRM systems, automation, and funnel builds. I design end-to-end workflows, integrate tools like Zapier and APIs, and build scalable systems that improve lead flow, conversions, and overall operations for agencies."
@@ -4562,7 +4627,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://www.loom.com/share/a5ff594210174bf6bbd20059909470da"
+      src: "https://videos.linkage.ph/intro/va-8297.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8297.jpg",
+      duration: "1:09"
     },
     description: [
       "Detail-oriented Virtual Assistant with a background in customer support, digital marketing, and eCommerce, specializing in GoHighLevel (GHL). Experienced in managing CRM systems, building funnels, setting up automations, and supporting email and SMS campaigns. I help business owners streamline operations, nurture leads, and stay organized through efficient backend support. Proficient in Shopify, Canva, Google Workspace, and GHL, delivering reliable, high-quality service that improves workflow and client engagement."
@@ -4717,7 +4784,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/d42dbd7c4e0045a99928a4d74d0339cd"
+      src: "https://videos.linkage.ph/intro/va-2836.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2836.jpg",
+      duration: "2:20"
     },
     description: [
       "I am a detail-oriented Virtual Assistant and GoHighLevel Specialist with hands-on training in CRM management, workflow automation, funnel building, calendar setup, and email/SMS follow-up systems. Through my VA training with Linkage Development, I developed practical skills in organizing contacts, managing pipelines, creating funnels and forms, setting up automations, and supporting business operations in a clear and structured way. I am especially passionate about helping clients who are new to GoHighLevel. I understand that many business owners need more than just someone to build inside the platform they need someone who can simplify the system, keep things organized, and make their processes easier to manage. My goal is to help clients streamline their operations, improve lead follow-up, reduce manual tasks, and create smoother workflows that support business growth. Alongside my technical skills, I also bring strong communication, reliability, and attention to detail as a Virtual Assistant. I value being organized, proactive, and easy to work with, and I always aim to provide dependable support that helps clients save time and stay focused on their business."
@@ -4851,7 +4920,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://www.loom.com/share/dda7dc02114b4e8696ca2c3295aca873"
+      src: "https://videos.linkage.ph/intro/va-5169.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5169.jpg",
+      duration: "0:38"
     },
     description: [
       "Software Engineer building production-grade web products end-to-end across frontend, backend, data workflows, and infrastructure. Strong in translating ambiguous requirements into reliable shipped systems, partnering with stakeholders, and owning execution from architecture through production."
@@ -5003,7 +5074,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 7,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtu.be/Xjcydd5x5CU?si=m6_6OChg2HrJJWUY"
+      src: "https://videos.linkage.ph/intro/va-1149.mp4",
+      poster: "https://videos.linkage.ph/posters/va-1149.jpg",
+      duration: "1:55"
     },
     description: [
       "I'm a Virtual Assistant experienced in admin support, lead management, and client communication. I've handled inquiries, follow-ups, and appointment setting for service-based clients, helping turn leads into scheduled calls. I'm comfortable with CRM tools like Go High Level, AI tools like Otter AI, Gemini, and Chatgpt, Google Workspace, and Canva for basic content support. I focus on staying organized, responsive, and making sure tasks and leads are handled properly from start to finish."
@@ -5159,7 +5232,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 8,
     availabilityStatus: "Available in 2 weeks",
     introVideo: {
-      url: "https://www.youtube.com/watch?v=JTGvedm4DQ8"
+      src: "https://videos.linkage.ph/intro/va-3206.mp4",
+      poster: "https://videos.linkage.ph/posters/va-3206.jpg",
+      duration: "1:57"
     },
     description: [
       "I have over eight years of experience working as a Virtual Assistant and Transaction Coordinator, where I supported agents by managing transactions from contract to closing, coordinating schedules, handling client communications, preparing documents, generating reports, and maintaining accurate timelines to ensure smooth closings. My expertise includes transaction management, calendar and email coordination, CRM organization, lead generation support, document compliance tracking, and workflow optimization. I've also undergone training on Go High Level (GHL). What makes me an exceptional Virtual Assistant is my reliability, attention to detail, and ability to anticipate what agents need before issues arise. I understand how important timelines, communication, and accuracy are, so I make it a priority to stay proactive, organized, and solution-focused. I work independently with minimal supervision while making sure clients and team members always feel supported and informed. Overall, I bring strong operational support, consistency, and a client-focused mindset that helps agents stay productive and deliver a better experience to their clients."
@@ -5278,7 +5353,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 8,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/eb9920aa414142a2b1354773d46233c4"
+      src: "https://videos.linkage.ph/intro/va-4756.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4756.jpg",
+      duration: "2:00"
     },
     description: [
       "I'm a General Virtual Assistant with over 8 years of experience supporting businesses with administrative operations, data management, and e-commerce support. I specialize in extensive research, organizing or managing data, handling documentation, conducting research, and supporting day-to-day back-office tasks to keep operations running efficiently. I'm highly proficient in tools such as Microsoft Excel, Google Sheets, Asana, Slack, WordPress, Trello, and many more. I also have a basic experience managing CRM data, creating digital assets, and assisting with content updates. In addition, I bring a strong background in e-commerce, particularly in Amazon product research, data analysis, keyword research, amazon wholesale outreach and product listing on Amazon, eBay, Etsy, Faire and Walmart I'm known for being detail-oriented, reliable, and organized, with a strong commitment to maintaining accuracy, efficiency, and confidentiality in every task I handle."
@@ -5440,7 +5517,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 4,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/97531301fd6c4fb4993406b01e1d9e68"
+      src: "https://videos.linkage.ph/intro/va-9870.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9870.jpg",
+      duration: "1:48"
     },
     description: [
       "I've spent the last four years navigating the fast-paced world of lead generation and B2B marketing, but my approach is built on something very simple: genuine connection. My career began behind the scenes in non-voice lead generation, but I was given the opportunity to explore more on a role that required me to interact with prospects. This led me to roles where I spent my days engaging directly with native English-speaking professionals and Financial Advisors. I've learned that whether you're discussing B2B strategy or handling a complex customer service call, the key to success is a mix of critical thinking, high-level communication, and a calm, optimistic outlook. I'm a firm believer that work should be driven by integrity and a touch of humility. While I've refined my skills over the years, I still show up every day with a \"student\" mindset-ready to learn something new and adapt to whatever challenge comes my way."
@@ -5549,7 +5628,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 7,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://youtu.be/AELVO4pIILw"
+      src: "https://videos.linkage.ph/intro/va-5694.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5694.jpg",
+      duration: "1:37"
     },
     description: [
       "I bring over seven years of experience in Customer Service with top BPO companies, where I honed strong communication, technical, and problem-solving skills. I also have hands-on VA experience in commercial insurance and social media management - including scheduling posts, managing engagements, and editing graphics for our clothing brand. This mix of corporate expertise and creative VA skills makes me adaptable, resourceful, and highly effective in helping business owners streamline operations and grow."
@@ -5706,7 +5787,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 14,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/2a483309ca3a490e91ea6c36544d8cee"
+      src: "https://videos.linkage.ph/intro/va-0501.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0501.jpg",
+      duration: "1:52"
     },
     description: [
       "I am a highly experienced customer support and training professional with over 14 years of experience in the BPO industry. I bring a strong background in operations support, client communication, and training facilitation, making her well-equipped to deliver efficient and reliable remote administrative and customer service support. Throughout my career, I worked extensively with global clients, handling customer inquiries via phone, email, and chat while maintaining high service standards. As a Product Trainer, I have developed training materials, facilitated virtual and on-site training sessions, and collaborated with cross-functional teams to improve performance and ensure operational excellence. My experience also includes coaching team members, analyzing performance data, and providing actionable feedback to enhance productivity. I am highly organized, detail-oriented, and proficient in various business tools including Microsoft Office, Salesforce, Okta, Zoom, MS Teams, other client platforms. My background in customer service, training, and collections has strengthened her ability to manage tasks efficiently, communicate effectively with clients, and provide dependable administrative and operational support in a remote environment. With my strong work ethic, adaptability, and commitment to delivering quality results, I am dedicated to supporting businesses in streamlining processes, improving customer experience, and achieving operational goals."
@@ -5876,7 +5959,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 15,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/df817e20fed04ce1ae542d50b1431d17"
+      src: "https://videos.linkage.ph/intro/va-7111.mp4",
+      poster: "https://videos.linkage.ph/posters/va-7111.jpg",
+      duration: "3:30"
     },
     description: [
       "A versatile Virtual Assistant with 10+ years of experience across customer service, sales support, and administrative operations from various business industries. Skilled at managing calendars and inboxes; coordinating bookings, reservations, and procurement; and producing accurate, decision-ready reports. Advanced with Salesforce CRM, Hubspot, SAP, MS Office, and booking platforms (Rezdy, FareHarbor, Ponorez, Singenuity, GHL, Five9, Dialpad), plus inventory tools (SOS Inventory, Dok32). Collaborative, detail-driven, and proactive-recognized for resolving issues quickly, strengthening client relationships, and delivering reliable results in fast-paced, remote environments."
@@ -6041,7 +6126,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://youtube.com/shorts/8twTNY4Qy24"
+      src: "https://videos.linkage.ph/intro/va-0777.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0777.jpg",
+      duration: "1:40"
     },
     description: [
       "I am a Registered Respiratory Therapist in the Philippines with professional experience at The Medical City Clark and St. Luke's Medical Center. My healthcare background has trained me to work in high-pressure environments where accuracy, organization, and clear communication are essential. In addition, I have experience as a Technical Support Representative at Expert Global Solutions and Sitel, where I handled customer inquiries, resolved concerns efficiently, and maintained accurate documentation using internal systems. I also worked as a Dietary Aide under Compass Group Canada, where teamwork, time management, and service quality were key priorities. To transition into the virtual space, I completed a Digital Marketing Virtual Assistant course with VAPPH. I am proficient in Canva, Wix, Trello, Google Calendar, and Microsoft Office (Word, Excel, PowerPoint), with basic familiarity with WordPress and Figma. I am comfortable managing administrative tasks, organizing workflows, creating digital content, and supporting day-to-day operations remotely. What makes me an exceptional Virtual Assistant is my strong work ethic, attention to detail, and ability to remain calm and efficient under pressure. My healthcare background has instilled in me a high level of accountability, confidentiality, and precision. Meanwhile, my technical support experience has strengthened my communication skills, problem-solving ability, and adaptability in dynamic environments. I am dependable, proactive, and continuously eager to learn new tools and systems to provide high-quality support. Most importantly, I genuinely enjoy supporting clients and helping businesses operate more efficiently."
@@ -6184,7 +6271,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 4,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://youtu.be/jbVW23y8mcA?si=sXvHrV6Lkk8iBlL0"
+      src: "https://videos.linkage.ph/intro/va-8029.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8029.jpg",
+      duration: "1:34"
     },
     description: [
       "Equal parts creative thinker and organized problem-solver. Detail-oriented Virtual Assistant with a background in communications, digital marketing, and creative project management. Experienced in supporting businesses through content creation, administrative coordination, client communication, and brand development."
@@ -6340,7 +6429,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/710a979c74264688a497fadc9cf73312"
+      src: "https://videos.linkage.ph/intro/va-8606.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8606.jpg",
+      duration: "1:51"
     },
     description: [
       "I'm a detail-oriented professional with experience across customer service, logistics, and virtual assistance. My background has allowed me to work in fast-paced environments, manage administrative and operational tasks, and support clients through coordination, system support, and communication. I'm adaptable, reliable, and comfortable working under pressure, with a strong focus on delivering quality results. I enjoy learning new skills and contributing positively to the teams I work with."
@@ -6479,7 +6570,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1161996934/40e23b96d3?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-8391.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8391.jpg",
+      duration: "1:23"
     },
     description: [
       "I'm a GoHighLevel expert with hands-on experience building and managing advanced CRM systems, automations, and funnels. I specialize in complex workflows, integrations, and scalable setups that streamline operations and improve conversions. I work independently, take full ownership of systems, and focus on solving problems before they impact the business."
@@ -6593,7 +6686,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 6,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1189750866?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-7011.mp4",
+      poster: "https://videos.linkage.ph/posters/va-7011.jpg",
+      duration: "2:13"
     },
     description: [
       "Dedicated and versatile professional with over 6 years of experience in customer support and virtual assistance. Seeking to leverage a strong background in personal task management, travel coordination, and administrative support to contribute to a team's success and streamline client operations."
@@ -6705,7 +6800,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Available in 1 month",
     introVideo: {
-      url: "https://vimeo.com/1161521004?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-7832.mp4",
+      poster: "https://videos.linkage.ph/posters/va-7832.jpg",
+      duration: "1:23"
     },
     description: [
       "Hi my name is AJ, I am a Google Certified Professional. My expertise is GoHighLevel (GHL) and Business Intelligence. My mission is simple: Automate. Scale. Decide Smarter. With over 50 successful projects, I help businesses streamline their CRM, build high-converting funnels, and turn raw data into actionable insights. My expertise spans GHL workflows, data analytics, and UX design, ensuring your operations are both efficient and user-friendly. What makes me an exceptional VA? I never stop learning. In a fast-paced digital world, a VA's most vital trait is adaptability. By constantly mastering new tools and certifications, I ensure your business always stays ahead of the curve."
@@ -6817,7 +6914,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1164152035?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-8860.mp4",
+      poster: "https://videos.linkage.ph/posters/va-8860.jpg",
+      duration: "0:54"
     },
     description: [
       "Experienced Virtual Professional with over 3 years in property management and 2+ years in customer service. Skilled in leasing, tenant communication, and maintenance coordination, with hands-on expertise in AppFolio for managing workflows, payments, and reporting. Strong background in sales and client support, combining real estate knowledge with excellent communication and problem-solving abilities to deliver efficient, high-quality service in remote settings."
@@ -6926,7 +7025,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 2,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://www.loom.com/share/1fbf1609f22b4045aa95bd9ea564cab8"
+      src: "https://videos.linkage.ph/intro/va-2363.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2363.jpg",
+      duration: "1:25"
     },
     description: [
       "CRM & Automation Specialist with deep hands-on expertise in GoHighLevel. I build and optimize workflows, pipelines, and backend systems that keep operations scalable and revenue-focused. Known for ownership, precision, and reliability, with a long-term goal of growing into greater operational leadership and driving continuous improvement across teams."
@@ -7074,7 +7175,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 10,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1164072116?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-4572.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4572.jpg",
+      duration: "1:38"
     },
     description: [
       "I am a highly experienced Freelance Virtual Assistant with over 10 years in the industry. I can offer a broad skill set that includes administrative support, phone handling, and customer service. My background spans across various roles in the BPO sector such as Sales Representative, Technical Support Specialist, Team Leader, and Customer Service Associate. I am articulate in English communication, well-organized, and reliable. I bring a strong commitment to delivering excellent support and seamless client experiences."
@@ -7227,7 +7330,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 6,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1163768680?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-5780.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5780.jpg",
+      duration: "1:48"
     },
     description: [
       "Dedicated Customer Support and Virtual Assistant with over 6 years of experience providing high-quality support through email, chat, and phone. Skilled in handling escalations, order concerns, refunds, account management, and administrative tasks with professionalism and accuracy. Recognized for being dependable, detail-oriented, and quick to adapt, with strong communication skills and commitment to integrity and client satisfaction. Seeking a long-term opportunity to contribute expertise, support business operations, and grow a dynamic team."
@@ -7364,7 +7469,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1163751207?share=copy&fl=sv&fe=ci"
+      src: "https://videos.linkage.ph/intro/va-1163.mp4",
+      poster: "https://videos.linkage.ph/posters/va-1163.jpg",
+      duration: "5:46"
     },
     description: [
       "To secure a position where I can apply my experience in cold calling, lead generation, and customer communication while contributing to the company's goals. I aim to grow professionally in a dynamic and supportive environment where I can deliver excellent results, develop new skills, and add value through dedication, adaptability, and strong work ethic."
@@ -7509,7 +7616,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1159411144?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-3312.mp4",
+      poster: "https://videos.linkage.ph/posters/va-3312.jpg",
+      duration: "2:10"
     },
     description: [
       "Experienced Virtual Assistant and Customer Service Professional specializing in client support, workflow automation, and multi-account management. Proven ability to streamline operations and improve efficiency through CRM tools such as Salesforce and GoHighLevel, with a strong focus on automation, email and calendar management, and administrative optimization. Skilled in delivering high-level support across customer service, research, travel coordination, and event planning while managing multiple priorities in fast-paced environments. Known for being highly organized, solutions-driven, and consistently delivering reliable, high-quality results that enhance client productivity and experience."
@@ -7639,7 +7748,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1159113731?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-4743.mp4",
+      poster: "https://videos.linkage.ph/posters/va-4743.jpg",
+      duration: "1:06"
     },
     description: [
       "A strong history of exceeding customer expectations and performance quality targets. Skilled in navigating stressful situations while staying calm, collected, and professional. Knowledgeable about products and services, skilled in upselling and cross-selling. Connects with customers from all walks of life with diligence and empathy. Follows procedures carefully and handles issues completely and accurately."
@@ -7737,9 +7848,7 @@ const sources: VaSource[] = [
     memberSinceShort: "February 2026",
     yearsOfExperience: 11,
     availabilityStatus: "Not available",
-    introVideo: {
-      url: "https://vimeo.com/1162326682?share=copy&fl=sv&fe=ci"
-    },
+    introVideo: null,
     description: [
       "With extensive experience spanning executive support, IT consulting, customer service, and operations management, I bring a results-driven approach to every project. As an Executive Support Specialist Supervisor and Senior Project Manager, I excel in streamlining workflows, managing escalations, and leading high-performing teams to deliver top-tier service."
     ],
@@ -7879,7 +7988,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 4,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1161468220?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-9522.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9522.jpg",
+      duration: "1:29"
     },
     description: [
       "Results-driven SEO Specialist with 4 years of experience in on-page and off-page optimization, boosting organic rankings, traffic, and brand visibility. Skilled in keyword research, content strategy, technical SEO, and link-building campaigns with proven success in recovering sites from Google algorithm updates. Known for increasing website rankings, and collaborating with content and development teams to implement best SEO practices."
@@ -7963,7 +8074,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 1,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1159106492?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-9616.mp4",
+      poster: "https://videos.linkage.ph/posters/va-9616.jpg",
+      duration: "1:36"
     },
     description: [
       "Systems Engineer and Workflow Automation Specialist blending technical programming skill with marketing system expertise. Expert-level proficiency in GoHighLevel (GHL), funnel architecture, and CRM management (HubSpot) with over 1 year of experience in deploying scalable, cross-platform solutions (Zapier, Webhooks, Twilio). Highly proficient in core languages (Python, Java, C++) and academic knowledge of AI/Machine Learning principles. Detail-oriented, adept at process management (SOPs, Reporting), and capable of translating complex business needs into efficient automated systems."
@@ -8044,7 +8157,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 8,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1159742435?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-5906.mp4",
+      poster: "https://videos.linkage.ph/posters/va-5906.jpg",
+      duration: "1:24"
     },
     description: [
       "Experienced Technical Support Representative with over 5 years of experience providing exceptional customer service and troubleshooting technical issues. Recently gained hands-on experience as a Virtual Assistant and completed training in cold calling/ appointment setting role. Highly adaptable, reliable, and dedicated to delivering quality results in every task."
@@ -8165,7 +8280,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 6,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1159097757?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-1158.mp4",
+      poster: "https://videos.linkage.ph/posters/va-1158.jpg",
+      duration: "2:14"
     },
     description: [
       "Pleasure to have you ! Ever since I started to work from home as a Virtual Assistant, I found myself more efficient, resourceful and way more organized. I also learned so many things about virtual reality and how capable I can be to handle multiple tasks and projects. I love accepting challenges as I know what I am doing more than anything"
@@ -8316,7 +8433,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 3,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1159138224?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-0630.mp4",
+      poster: "https://videos.linkage.ph/posters/va-0630.jpg",
+      duration: "2:15"
     },
     description: [
       "Detail-oriented Ticket Buyer and Data Entry professional with strong experience in account management, ticket pulling for UK-based events, and time-sensitive tasks with high accuracy. Proven contributor to sales and team productivity, with excellent communication skills, data privacy awareness, and multitasking ability. Background in customer service, market research, and technical studies in Computer Engineering, consistently delivering efficient and reliable results in fast-paced environments."
@@ -8462,7 +8581,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 7,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1159313897?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-2536.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2536.jpg",
+      duration: "2:19"
     },
     description: [
       "Results-driven Virtual Assistant with a proven track record of delivering excellent client support and efficient task management. Skilled in managing schedules, coordinating projects, and ensuring smooth communication across teams. Seeking an opportunity where I can apply my skills in task management, communication, and client support while growing professionally in a dynamic environment."
@@ -8585,7 +8706,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 8,
     availabilityStatus: "Not available",
     introVideo: {
-      url: "https://vimeo.com/1159331114?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-2813.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2813.jpg",
+      duration: "1:09"
     },
     description: [
       "Results-driven professional with 7+ years of experience in customer service, executive support, and virtual assistance. Skilled in Salesforce CRM, calendar and email management, and appointment scheduling across medical, travel, shopping, and home services. Recognized for consistent 120% scorecard performance and multiple Top Teammate Awards at TaskUs. Proven strengths in adaptability, client relations, and process efficiency."
@@ -8695,7 +8818,9 @@ const sources: VaSource[] = [
     yearsOfExperience: 5,
     availabilityStatus: "Available Now",
     introVideo: {
-      url: "https://vimeo.com/1159082512?fl=ip&fe=ec"
+      src: "https://videos.linkage.ph/intro/va-2002.mp4",
+      poster: "https://videos.linkage.ph/posters/va-2002.jpg",
+      duration: "1:03"
     },
     description: [
       "With over five years of teaching experience, I've helped ESL students from China and South Korea improve their conversational English, and supported Filipino children in Math, English, and Science. These roles honed my communication, adaptability, and people skills. Now, as an Accounts Executive at a web design company, I manage client relationships, coordinate with creative teams, and ensure projects run smoothly from start to finish. I enjoy roles that blend education, communication, and organization-always driven by growth and collaboration"

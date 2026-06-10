@@ -1,12 +1,11 @@
 ---
 import type { IntroVideo } from '../data/vas';
-import { introVideoEmbed } from '../data/video';
 
 interface Props {
   video: IntroVideo;
 }
 const { video } = Astro.props;
-const embed = introVideoEmbed(video.url);
+const hostedVideo = video.src && video.poster;
 ---
 
 <section class="pf-video">
@@ -21,22 +20,23 @@ const embed = introVideoEmbed(video.url);
     {video.duration && <span class="pf-video-badge">{video.duration}</span>}
   </h2>
 
-  {embed.kind === 'iframe' ? (
+  {hostedVideo ? (
     <div class="pf-video-frame">
-      <iframe
-        src={embed.src}
-        title="VA introduction video"
-        loading="lazy"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-        allowfullscreen
-      ></iframe>
+      <video
+        src={video.src}
+        poster={video.poster}
+        controls
+        controlsList="nodownload noremoteplayback"
+        disablepictureinpicture
+        preload="none"
+        playsinline
+        aria-label="VA introduction video"
+      ></video>
     </div>
   ) : (
-    <a class="pf-video-link" href={embed.src} target="_blank" rel="noopener noreferrer">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-      Watch introduction video
-    </a>
+    <div class="pf-video-frame pf-video-pending" role="status" aria-live="polite">
+      <span>Introduction video is being prepared.</span>
+    </div>
   )}
 </section>
 
@@ -77,20 +77,21 @@ const embed = introVideoEmbed(video.url);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-soft);
   }
-  .pf-video-frame iframe {
+  .pf-video-frame video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
+    display: block;
+    object-fit: contain;
   }
-  .pf-video-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
+  .pf-video-pending {
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.82);
     font-size: 14px;
-    color: var(--color-primary);
+    font-weight: 700;
+    text-align: center;
   }
-  .pf-video-link:hover { text-decoration: underline; }
 </style>

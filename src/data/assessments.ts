@@ -123,6 +123,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage Executive Assistant', chain: 'Polygon', tokenSample: 'Token #5190', addressSample: '0x7a…1c4' },
+    promoVideo: { src: '/videos/executive-assistant-certification-promo.mp4', poster: '/videos/executive-assistant-certification-poster.jpg' },
   },
   {
     slug: 'customer-support-specialist',
@@ -291,6 +292,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage Project Coordinator', chain: 'Polygon', tokenSample: 'Token #5021', addressSample: '0x4f…7e3' },
+    promoVideo: { src: '/videos/project-coordination-promo.mp4', poster: '/videos/project-coordination-poster.jpg' },
   },
   {
     slug: 'english-business-communication',
@@ -359,6 +361,7 @@ export const assessments: Assessment[] = [
       { label: 'Distinction', range: '97–100%', note: 'Exceptional speed with near-perfect accuracy.' },
     ],
     earn: { certName: 'Linkage Data Entry', chain: 'Polygon', tokenSample: 'Token #3712', addressSample: '0x6c…9a0' },
+    promoVideo: { src: '/videos/data-entry-accuracy-speed-promo.mp4', poster: '/videos/data-entry-accuracy-speed-poster.jpg' },
   },
   {
     slug: 'lead-generation-crm',
@@ -391,6 +394,7 @@ export const assessments: Assessment[] = [
     ],
     scoreBands: defaultBands,
     earn: { certName: 'Linkage Lead Generation & CRM', chain: 'Polygon', tokenSample: 'Token #4655', addressSample: '0x0d…5b6' },
+    promoVideo: { src: '/videos/lead-generation-crm-promo.mp4', poster: '/videos/lead-generation-crm-poster.jpg' },
   },
   {
     slug: 'ecommerce-store-management',
