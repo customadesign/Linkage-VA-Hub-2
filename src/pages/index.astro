@@ -52,11 +52,26 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
       </div>
 
       <div class="hero-media">
-        <div class="collage">
-          <img src="https://picsum.photos/seed/linkage-team1/600/420" alt="Virtual assistant team collaborating" loading="eager" width="600" height="420" />
-          <img src="https://picsum.photos/seed/linkage-team2/600/420" alt="Remote worker at a laptop" loading="eager" width="600" height="420" />
-          <img src="https://picsum.photos/seed/linkage-team3/600/420" alt="Team in a meeting" loading="lazy" width="600" height="420" />
-        </div>
+        <figure class="hero-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/images/hero-team-800.webp 800w, /images/hero-team.webp 1600w"
+              sizes="(max-width: 1024px) min(92vw, 560px), 46vw"
+            />
+            <img
+              src="/images/hero-team.jpg"
+              srcset="/images/hero-team-800.jpg 800w, /images/hero-team.jpg 1600w"
+              sizes="(max-width: 1024px) min(92vw, 560px), 46vw"
+              width="1600"
+              height="2000"
+              alt="The Linkage team of vetted Filipino virtual assistants at their Philippines office"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </figure>
         <div class="happy-clients">
           <div class="avatars">
             {homeVas.slice(0, 5).map((va) => (
@@ -158,7 +173,23 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
         </div>
       </div>
       <div class="value-media">
-        <img src="https://picsum.photos/seed/linkage-desk/720/560" alt="Virtual assistant working at a multi-monitor desk" loading="lazy" width="720" height="560" />
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/images/value-team-800.webp 800w, /images/value-team.webp 1200w"
+            sizes="(max-width: 1024px) 92vw, 40vw"
+          />
+          <img
+            src="/images/value-team.jpg"
+            srcset="/images/value-team-800.jpg 800w, /images/value-team.jpg 1200w"
+            sizes="(max-width: 1024px) 92vw, 40vw"
+            width="1200"
+            height="900"
+            alt="A Linkage virtual assistant working at her dual-monitor workstation"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </div>
     </div>
   </section>
@@ -388,16 +419,48 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
   .trust-ico { color: var(--color-primary); display: inline-flex; }
 
   .hero-media { position: relative; }
-  .collage {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 14px;
+  /* Soft brand-tinted halo behind the photo for depth (kept within
+     horizontal bounds to avoid any mobile overflow). */
+  .hero-media::before {
+    content: "";
+    position: absolute;
+    inset: 22px 8px -24px 8px;
+    border-radius: 30px;
+    background: radial-gradient(120% 120% at 78% 18%, rgba(13, 114, 185, 0.20), rgba(27, 37, 89, 0.10) 58%, transparent 76%);
+    filter: blur(10px);
+    z-index: 0;
   }
-  .collage img { border-radius: 16px; object-fit: cover; width: 100%; height: 100%; aspect-ratio: 4 / 3; }
-  .collage img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+  .hero-photo {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow:
+      0 30px 60px -24px rgba(27, 37, 89, 0.40),
+      0 10px 22px -14px rgba(13, 114, 185, 0.30);
+  }
+  /* Crisp edge + faint vertical sheen so the photo reads cleanly on the light hero. */
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(27, 37, 89, 0.07) 90%);
+    pointer-events: none;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+  }
   .happy-clients {
     position: absolute;
+    z-index: 2;
     right: 14px;
     bottom: -18px;
     background: #fff;
@@ -571,11 +634,15 @@ const trustBadges = ['Vetted Profiles', 'Verified Skills', 'Certified Talent'];
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
     .stats > div { padding: 0; }
     .step-arrow { display: none; }
-    .hero-media { margin-top: 24px; }
+    /* Stacked hero: cap the portrait width and centre it so it never
+       balloons to full container width. */
+    .hero-media { margin: 24px auto 0; max-width: 560px; }
     .cta-media { display: none; }
   }
   @media (max-width: 640px) {
     .hero-copy h1 { font-size: 36px; }
+    /* Friendlier, less-tall crop on phones — keeps the team band, drops dead space. */
+    .hero-photo { aspect-ratio: 4 / 3; }
     .section-head h2 { font-size: 24px; }
     .grid-3, .steps { grid-template-columns: 1fr; }
     .searchbar { flex-wrap: wrap; border-radius: 18px; }
