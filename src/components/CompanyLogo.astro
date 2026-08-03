@@ -1,23 +1,21 @@
 ---
-// Company logo marks for the job board.
+// Renders an employer's logo, or their initials when we don't have one.
 //
-// These are ORIGINAL artwork drawn for the demo employers in
-// src/data/marketplace.ts. They deliberately do not imitate the branding of
-// any real company — each is an abstract geometric mark evoking the sector.
-//
-// Everything is drawn with `currentColor`, so the mark inherits whatever the
-// parent sets (the `.job-logo` wrapper sets `color: var(--logo)` from the
-// listing's `logoColor`). No per-logo colour wiring needed.
-//
-// Any company without a mark here falls back to initials, which is what
-// real employer-posted jobs will use until they upload a logo.
+// Real logos carry their own colours, so they sit on a plain white tile
+// rather than inheriting the listing's `--logo` hue — that tint is only used
+// for the initials fallback (see the `.job-logo` / `.no-logo` styles in the
+// consuming components).
+
+import { logoFor } from '../data/companyLogos';
 
 interface Props {
   company: string;
+  /** Rendered pixel size of the mark. Assets are 128px for 2x displays. */
   size?: number;
 }
 
-const { company, size = 32 } = Astro.props;
+const { company, size = 36 } = Astro.props;
+const src = logoFor(company);
 
 const initials = company
   .split(' ')
@@ -25,127 +23,29 @@ const initials = company
   .filter((c) => /[a-z0-9]/i.test(c ?? ''))
   .slice(0, 2)
   .join('');
-
-const key = company.trim().toLowerCase();
-const known = [
-  'nimbus ventures',
-  'brightdesk',
-  'coral & co.',
-  'keystone realty',
-  'atlas logistics',
-  'safeguard insurance',
-].includes(key);
 ---
 
 {
-  known ? (
-    <svg
+  src ? (
+    <img
+      class="logo-img"
+      src={src}
       width={size}
       height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      role="img"
-      aria-label={`${company} logo`}
-    >
-      {key === 'nimbus ventures' && (
-        <>
-          {/* Cloud mass with a rising vector — "nimbus" + venture growth. */}
-          <circle cx="9.2" cy="12.4" r="3.1" fill="currentColor" opacity=".34" />
-          <circle cx="14.4" cy="11.4" r="3.9" fill="currentColor" opacity=".34" />
-          <rect x="6.1" y="13.2" width="11.8" height="4.3" rx="2.15" fill="currentColor" opacity=".34" />
-          <path
-            d="M12 16.8V9.1m0 0L9.7 11.5M12 9.1l2.3 2.4"
-            stroke="currentColor"
-            stroke-width="1.85"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </>
-      )}
-
-      {key === 'brightdesk' && (
-        <>
-          {/* Support conversation — bubble with a reply tail. */}
-          <rect x="4.4" y="6.6" width="15.2" height="9.6" rx="3" fill="currentColor" opacity=".34" />
-          <path d="M8.8 16.2v2.9l3.7-2.9z" fill="currentColor" opacity=".34" />
-          <circle cx="9.3" cy="11.4" r="1.05" fill="currentColor" />
-          <circle cx="12" cy="11.4" r="1.05" fill="currentColor" />
-          <circle cx="14.7" cy="11.4" r="1.05" fill="currentColor" />
-        </>
-      )}
-
-      {key === 'coral & co.' && (
-        <>
-          {/* Stylised bloom / coral fan for a fashion label. */}
-          <path d="M12 19.2V11.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          <ellipse
-            cx="9.0"
-            cy="10.0"
-            rx="2.4"
-            ry="3.8"
-            transform="rotate(-34 9.0 10.0)"
-            fill="currentColor"
-            opacity=".34"
-          />
-          <ellipse
-            cx="15.0"
-            cy="10.0"
-            rx="2.4"
-            ry="3.8"
-            transform="rotate(34 15.0 10.0)"
-            fill="currentColor"
-            opacity=".34"
-          />
-          <ellipse cx="12" cy="8.0" rx="2.2" ry="3.5" fill="currentColor" opacity=".62" />
-        </>
-      )}
-
-      {key === 'keystone realty' && (
-        <>
-          {/* Keystone set at the crown of an arch. */}
-          <path
-            d="M6 18.6v-4.9a6 6 0 0 1 12 0v4.9"
-            stroke="currentColor"
-            stroke-width="1.85"
-            stroke-linecap="round"
-          />
-          <path d="M10.05 8.9h3.9l1.15 3.35H8.9z" fill="currentColor" />
-        </>
-      )}
-
-      {key === 'atlas logistics' && (
-        <>
-          {/* Globe with meridians — cross-border freight. */}
-          <circle cx="12" cy="12" r="6.7" stroke="currentColor" stroke-width="1.8" />
-          <ellipse cx="12" cy="12" rx="2.85" ry="6.7" stroke="currentColor" stroke-width="1.4" opacity=".62" />
-          <path d="M5.5 9.9h13M5.5 14.1h13" stroke="currentColor" stroke-width="1.4" opacity=".62" />
-        </>
-      )}
-
-      {key === 'safeguard insurance' && (
-        <>
-          {/* Shield and check — cover and claim approval. */}
-          <path
-            d="M12 4.5 18.1 6.9v5.2c0 3.6-2.5 6.3-6.1 7.4-3.6-1.1-6.1-3.8-6.1-7.4V6.9z"
-            fill="currentColor"
-            opacity=".34"
-          />
-          <path
-            d="m9.2 12.1 2.05 2.05L14.9 10.4"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </>
-      )}
-    </svg>
+      alt={`${company} logo`}
+      loading="lazy"
+      decoding="async"
+    />
   ) : (
     <span class="logo-initials">{initials}</span>
   )
 }
 
 <style>
+  .logo-img {
+    display: block;
+    object-fit: contain;
+  }
   .logo-initials {
     font-weight: 800;
     text-transform: uppercase;

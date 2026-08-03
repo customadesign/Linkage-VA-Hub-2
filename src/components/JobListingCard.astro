@@ -1,6 +1,7 @@
 ---
 import type { JobListing } from '../data/marketplace';
 import CompanyLogo from './CompanyLogo.astro';
+import { logoFor } from '../data/companyLogos';
 
 interface Props {
   job: JobListing;
@@ -41,8 +42,11 @@ const salaryNum = /\/?\s*hr|hour/i.test(job.salary) ? salaryTop * 160 : salaryTo
   data-f-level={job.experience.toLowerCase()}
 >
   <div class="job-main">
-    <div class="job-logo" style={`--logo:${job.logoColor}`}>
-      <CompanyLogo company={job.company} size={32} />
+    <div
+      class:list={['job-logo', { 'no-logo': !logoFor(job.company) }]}
+      style={`--logo:${job.logoColor}`}
+    >
+      <CompanyLogo company={job.company} size={36} />
     </div>
     <div class="job-head">
       <div class="job-title-row">
@@ -102,18 +106,26 @@ const salaryNum = /\/?\s*hr|hour/i.test(job.salary) ? salaryTop * 160 : salaryTo
     transform: translateY(-2px);
   }
   .job-main { display: flex; align-items: flex-start; gap: 16px; }
+  /* Real logos bring their own colour, so they sit on a neutral chip. */
   .job-logo {
     flex: none;
     width: 52px;
     height: 52px;
     border-radius: 14px;
-    background: color-mix(in srgb, var(--logo) 14%, #fff);
+    background: #fff;
+    border: 1px solid var(--color-border);
     color: var(--logo);
     display: grid;
     place-items: center;
     font-weight: 800;
     font-size: 18px;
     text-transform: uppercase;
+    overflow: hidden;
+  }
+  /* Initials fallback keeps the tinted treatment. */
+  .job-logo.no-logo {
+    background: color-mix(in srgb, var(--logo) 14%, #fff);
+    border-color: transparent;
   }
   .job-head { flex: 1; min-width: 0; }
   .job-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MarketplaceCta from '../../components/MarketplaceCta.astro';
 import { jobListings, getJobListing, similarJobs } from '../../data/marketplace';
 import CompanyLogo from '../../components/CompanyLogo.astro';
+import { logoFor } from '../../data/companyLogos';
 
 export function getStaticPaths() {
   return jobListings.map((job) => ({ params: { slug: job.slug } }));
@@ -41,8 +42,11 @@ const details = [
 
       <div class="job-hero-main">
         <div class="job-hero-left">
-          <div class="job-logo" style={`--logo:${job.logoColor}`}>
-            <CompanyLogo company={job.company} size={40} />
+          <div
+            class:list={['job-logo', { 'no-logo': !logoFor(job.company) }]}
+            style={`--logo:${job.logoColor}`}
+          >
+            <CompanyLogo company={job.company} size={46} />
           </div>
           <div>
             <h1>{job.title}</h1>
@@ -218,17 +222,24 @@ const details = [
     flex-wrap: wrap;
   }
   .job-hero-left { display: flex; gap: 18px; align-items: flex-start; }
+  /* Real logos bring their own colour, so they sit on a neutral chip. */
   .job-logo {
     flex: none;
     width: 64px; height: 64px;
     border-radius: 16px;
-    background: color-mix(in srgb, var(--logo) 14%, #fff);
+    background: #fff;
+    border: 1px solid var(--color-border);
     color: var(--logo);
     display: grid;
     place-items: center;
     font-weight: 800;
     font-size: 22px;
     text-transform: uppercase;
+    overflow: hidden;
+  }
+  .job-logo.no-logo {
+    background: color-mix(in srgb, var(--logo) 14%, #fff);
+    border-color: transparent;
   }
   .job-hero-left h1 { font-size: clamp(24px, 3.2vw, 32px); margin: 0 0 6px; }
   .job-org { margin: 0; color: var(--color-text-muted); font-size: 15px; }
