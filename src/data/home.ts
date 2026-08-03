@@ -51,7 +51,7 @@ export const steps = [
   {
     icon: 'lock',
     title: 'Fund escrow, approve, release',
-    body: 'You fund the job into escrow so your VA knows the money is real. It stays there until you approve the work. Only then does it release — and only then do we take 5%.',
+    body: 'You fund the job into escrow so your VA knows the money is real. It stays there until you approve the work. Only then does it release — and only then do we take 10%.',
   },
 ];
 
@@ -83,7 +83,7 @@ export const comparison = {
     },
     {
       model: 'Linkage',
-      cost: 'Free to post, browse, message, and manage. A flat 5% on release. Nothing else.',
+      cost: 'Free to post, browse, message, and manage. A flat 10% on release. Nothing else.',
       protection: 'Escrow-backed. Funds release only when you approve the work.',
       highlight: true,
     },

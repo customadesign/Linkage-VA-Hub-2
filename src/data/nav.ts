@@ -91,6 +91,8 @@ export const footerColumns = [
       { label: 'Cross-Border Payments', href: '/payments' },
       { label: 'For Businesses', href: '/employer' },
       { label: 'Contact', href: '/business-intake' },
+      { label: 'Privacy Policy', href: '/privacy' },
+      { label: 'Terms of Service', href: '/terms' },
     ],
   },
 ];

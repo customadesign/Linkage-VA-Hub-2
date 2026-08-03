@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy | Linkage VA Hub"
+  description="Linkage VA Hub Privacy Policy — how we collect, use, and protect your personal data on our Filipino virtual assistant marketplace."
+>
+  <section class="legal-page">
+    <div class="container legal-content">
+      <h1>Privacy Policy</h1>
+      <p class="legal-draft-notice"><strong>Draft template</strong> — This document is provided for informational purposes and is pending review by Philippine counsel. It does not constitute final legal advice.</p>
+
+      <p><em>Effective date: June 11, 2026</em></p>
+
+      <h2>1. Who We Are</h2>
+      <p>
+        Linkage VA Hub ("Linkage", "we", "us", "our") operates the website <a href="/">linkage.ph</a> — a Philippines-based
+        two-sided marketplace connecting international employers with Filipino virtual assistants (VAs). Our registered
+        office is in Angeles City, Pampanga, Philippines.
+      </p>
+
+      <h2>2. What Data We Collect</h2>
+      <p>We collect the following categories of personal data:</p>
+      <ul>
+        <li><strong>Account data</strong> — name, email address, phone number, country of residence.</li>
+        <li><strong>Profile data</strong> — professional headshots, intro videos, certificates, work history, skills, bio text.</li>
+        <li><strong>Messaging data</strong> — conversations between employers and VAs through our platform messaging system.</li>
+        <li><strong>Payment data</strong> — transaction records for stablecoin escrow payments (USDC, USDT, USD1). We do not store private keys or raw card numbers.</li>
+        <li><strong>Usage data</strong> — device information, browser type, IP address, pages visited, and interaction patterns.</li>
+        <li><strong>Cookie data</strong> — session cookies, preference cookies (e.g., currency selection), and analytics cookies.</li>
+      </ul>
+
+      <h2>3. How We Use Your Data</h2>
+      <p>We process your data to:</p>
+      <ul>
+        <li>Operate and improve the marketplace — matching employers with VAs, displaying profiles, and facilitating hires.</li>
+        <li>Process non-custodial stablecoin escrow payments — funds are held via our payment partner and released only on employer approval of milestones.</li>
+        <li>Communicate with you — service updates, payment receipts, milestone notifications, and support responses.</li>
+        <li>Detect fraud, enforce our Terms of Service, and maintain platform safety.</li>
+        <li>Anonymize and aggregate data for analytics and service improvement.</li>
+      </ul>
+
+      <h2>4. Legal Basis for Processing</h2>
+      <p>
+        As a Philippines-based entity, we comply with the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong>.
+        We process your data based on: your consent (account creation, profile publishing), contract performance (service delivery,
+        payment processing), legitimate interests (fraud prevention, platform improvement), and legal obligations (anti-money-laundering
+        regulations applicable to payment processing).
+      </p>
+
+      <h2>5. Stablecoin &amp; Payment Data</h2>
+      <p>
+        Linkage facilitates non-custodial stablecoin escrow through a regulated payment partner. The escrow flow:
+        employer funds → held in stablecoin (USDC/USDT/USD1) → released upon employer approval. A flat 10% transaction
+        fee is deducted at the point of release. We store transaction records and status but never hold or access your
+        private keys.
+      </p>
+
+      <h2>6. Data Sharing</h2>
+      <p>We share data only with:</p>
+      <ul>
+        <li><strong>Payment partners</strong> — to process stablecoin escrow transactions.</li>
+        <li><strong>Cloud infrastructure providers</strong> — Supabase (database, auth), Vercel (hosting), Cloudflare R2 (file storage).</li>
+        <li><strong>Analytics providers</strong> — to understand platform usage and improve our service.</li>
+        <li><strong>Law enforcement</strong> — when required by Philippine law or valid legal process.</li>
+      </ul>
+      <p>We never sell your personal data to third parties.</p>
+
+      <h2>7. Data Retention</h2>
+      <p>
+        We retain your account data while your account is active. Profile data (headshots, videos, certificates) is retained
+        until you delete your account. Transaction and messaging data are retained for 5 years as required by Philippine
+        financial regulations. You may request deletion at any time (subject to legal retention requirements).
+      </p>
+
+      <h2>8. Your Rights</h2>
+      <p>Under the Data Privacy Act, you have the right to:</p>
+      <ul>
+        <li>Access your personal data.</li>
+        <li>Correct inaccurate data.</li>
+        <li>Request deletion (right to be forgotten).</li>
+        <li>Withdraw consent at any time.</li>
+        <li>Lodge a complaint with the National Privacy Commission (NPC).</li>
+      </ul>
+      <p>To exercise these rights, email us at <a href="mailto:privacy@linkage.ph">privacy@linkage.ph</a>.</p>
+
+      <h2>9. Cookies</h2>
+      <p>
+        We use essential cookies for authentication and session management, preference cookies for currency display (USD/PHP),
+        and analytics cookies to understand platform usage. You may disable non-essential cookies through your browser settings.
+      </p>
+
+      <h2>10. Security</h2>
+      <p>
+        We implement industry-standard security measures including TLS encryption in transit, encrypted data at rest via
+        Supabase, and row-level security (RLS) policies. Stablecoin escrow uses smart-contract-level holds with
+        approval-gated release. No system is perfectly secure, and we encourage you to use strong, unique passwords.
+      </p>
+
+      <h2>11. International Users</h2>
+      <p>
+        Linkage is a Philippines-based platform. If you access our service from outside the Philippines, your data
+        will be transferred to and processed in the Philippines. By using our service, you consent to this transfer.
+      </p>
+
+      <h2>12. Children's Privacy</h2>
+      <p>
+        Linkage is not intended for use by individuals under 18. We do not knowingly collect data from minors.
+        If we learn we have collected data from someone under 18, we will delete it promptly.
+      </p>
+
+      <h2>13. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. We will notify you of material changes via email
+        or platform notification. Continued use of the platform after changes constitutes acceptance.
+      </p>
+
+      <h2>14. Contact</h2>
+      <p>
+        For privacy inquiries: <a href="mailto:privacy@linkage.ph">privacy@linkage.ph</a><br />
+        For general support: <a href="mailto:support@linkage.ph">support@linkage.ph</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding: 64px 0 96px;
+    background: var(--color-bg, #f4f6fb);
+  }
+  .legal-content {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 56px 48px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .legal-content h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-dark-900, #141e3c);
+    margin-bottom: 8px;
+  }
+  .legal-draft-notice {
+    background: #fef9c3;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #92400e;
+    margin: 20px 0 8px;
+  }
+  .legal-content h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-dark-900, #141e3c);
+    margin-top: 36px;
+    margin-bottom: 12px;
+  }
+  .legal-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-muted, #5a6478);
+    margin-bottom: 12px;
+  }
+  .legal-content ul {
+    margin: 0 0 16px 24px;
+    padding: 0;
+  }
+  .legal-content li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-muted, #5a6478);
+    margin-bottom: 6px;
+  }
+  .legal-content a {
+    color: var(--color-primary, #2563eb);
+    text-decoration: none;
+  }
+  .legal-content a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .legal-content {
+      padding: 32px 20px;
+    }
+    .legal-content h1 {
+      font-size: 22px;
+    }
+    .legal-content h2 {
+      font-size: 16px;
+    }
+  }
+</style>

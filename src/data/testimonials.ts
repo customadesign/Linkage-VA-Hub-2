@@ -100,5 +100,5 @@ export const proofPoints: ProofPoint[] = [
   { value: '64', label: 'Vetted VA profiles live on the platform' },
   { value: '49', label: 'Distinct verified skills across the roster' },
   { value: '2011', label: 'Placing Filipino talent since' },
-  { value: '5%', label: 'Flat fee — charged only when you approve the work' },
+  { value: '10%', label: 'Flat fee — charged only when you approve the work' },
 ];
