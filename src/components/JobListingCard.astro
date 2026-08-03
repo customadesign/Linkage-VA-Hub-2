@@ -1,16 +1,12 @@
 ---
 import type { JobListing } from '../data/marketplace';
+import CompanyLogo from './CompanyLogo.astro';
 
 interface Props {
   job: JobListing;
   order?: number;
 }
 const { job, order = 0 } = Astro.props;
-const initials = job.company
-  .split(' ')
-  .map((w) => w[0])
-  .slice(0, 2)
-  .join('');
 
 const searchText = [
   job.title,
@@ -45,7 +41,9 @@ const salaryNum = /\/?\s*hr|hour/i.test(job.salary) ? salaryTop * 160 : salaryTo
   data-f-level={job.experience.toLowerCase()}
 >
   <div class="job-main">
-    <div class="job-logo" style={`--logo:${job.logoColor}`} aria-hidden="true">{initials}</div>
+    <div class="job-logo" style={`--logo:${job.logoColor}`}>
+      <CompanyLogo company={job.company} size={32} />
+    </div>
     <div class="job-head">
       <div class="job-title-row">
         <h3 class="job-title"><a href={`/job/${job.slug}`}>{job.title}</a></h3>

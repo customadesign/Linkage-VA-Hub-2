@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MarketplaceCta from '../../components/MarketplaceCta.astro';
 import { jobListings, getJobListing, similarJobs } from '../../data/marketplace';
+import CompanyLogo from '../../components/CompanyLogo.astro';
 
 export function getStaticPaths() {
   return jobListings.map((job) => ({ params: { slug: job.slug } }));
@@ -12,11 +13,6 @@ const job = getJobListing(slug!);
 if (!job) {
   return Astro.redirect('/find-a-job');
 }
-const initials = job.company
-  .split(' ')
-  .map((w) => w[0])
-  .slice(0, 2)
-  .join('');
 const related = similarJobs(job.slug, 3);
 
 const details = [
@@ -45,7 +41,9 @@ const details = [
 
       <div class="job-hero-main">
         <div class="job-hero-left">
-          <div class="job-logo" style={`--logo:${job.logoColor}`} aria-hidden="true">{initials}</div>
+          <div class="job-logo" style={`--logo:${job.logoColor}`}>
+            <CompanyLogo company={job.company} size={40} />
+          </div>
           <div>
             <h1>{job.title}</h1>
             <p class="job-org">{job.company} <span class="dot">•</span> {job.companyType}</p>
