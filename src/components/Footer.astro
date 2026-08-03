@@ -7,57 +7,39 @@ const year = 2026;
 
 <footer class="site-footer">
   <div class="container-wide">
-    <div class="footer-top">
-      <ul class="legal-inline">
-        <li><a href="/employer">Privacy Policy</a></li>
-        <li><a href="/employer">Site Map</a></li>
-      </ul>
-      <div class="follow">
-        <span>Follow us</span>
-        <div class="socials" aria-label="Social media">
-          <a href="#" class="social" aria-label="Linkage on Facebook">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9.5c0-.3.2-.5.5-.5z"/></svg>
-          </a>
-          <a href="#" class="social" aria-label="Linkage on LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 9v8H4V9h3zM5.5 4a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM20 17h-3v-4.2c0-1.1-.5-1.8-1.4-1.8-.8 0-1.3.5-1.5 1.1-.1.2-.1.5-.1.8V17h-3V9h3v1.2c.4-.6 1.2-1.5 2.8-1.5 2 0 3.2 1.3 3.2 4z"/></svg>
-          </a>
-          <a href="#" class="social" aria-label="Linkage on Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="#" class="social" aria-label="Linkage on X">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h4.5l4 5.7L16 3h4l-6.4 8.4L21 21h-4.5l-4.4-6.2L7 21H3l6.8-9z"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-grid">
+    <!-- Collapsed menu bar. Every link is rendered in the DOM (details/summary
+         only hides them visually), so the whole site stays crawlable even
+         though the top nav is down to three items. -->
+    <div class="footer-menu">
       {
         footerColumns.map((col) => (
-          <nav class="footer-col" aria-label={col.heading}>
-            <h3>{col.heading}</h3>
+          <details class="footer-col">
+            <summary>{col.heading}</summary>
             <ul>
               {col.links.map((l) => (
                 <li><a href={l.href}>{l.label}</a></li>
               ))}
             </ul>
-          </nav>
+          </details>
         ))
       }
 
-      <div class="footer-col footer-subscribe">
-        <h3>Subscribe</h3>
-        <form class="subscribe-form" onsubmit="event.preventDefault(); this.reset();">
-          <label class="sr-only" for="footer-email">Your email address</label>
-          <input id="footer-email" type="email" name="email" placeholder="Your email address" required />
-          <button type="submit">Send</button>
-        </form>
-        <h3 class="legal-heading">Legal</h3>
-        <ul>
-          <li><a href="/employer">Terms</a></li>
-          <li><a href="/employer">Privacy</a></li>
-        </ul>
-      </div>
+      <details class="footer-col footer-connect">
+        <summary>Connect With Us</summary>
+        <!-- Handles verified against the live linkage.ph footer (2026-08-04).
+             Do not add a network here without confirming the account exists. -->
+        <div class="socials" aria-label="Social media">
+          <a href="https://www.facebook.com/LinkageWebDevelopment" rel="noopener" class="social" aria-label="Linkage on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9.5c0-.3.2-.5.5-.5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/linkage-web-development/" rel="noopener" class="social" aria-label="Linkage on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 9v8H4V9h3zM5.5 4a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM20 17h-3v-4.2c0-1.1-.5-1.8-1.4-1.8-.8 0-1.3.5-1.5 1.1-.1.2-.1.5-.1.8V17h-3V9h3v1.2c.4-.6 1.2-1.5 2.8-1.5 2 0 3.2 1.3 3.2 4z"/></svg>
+          </a>
+          <a href="https://twitter.com/LinkageWeb" rel="noopener" class="social" aria-label="Linkage on X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h4.5l4 5.7L16 3h4l-6.4 8.4L21 21h-4.5l-4.4-6.2L7 21H3l6.8-9z"/></svg>
+          </a>
+        </div>
+      </details>
     </div>
 
     <div class="footer-bottom">
@@ -104,7 +86,6 @@ const year = 2026;
             }
           </ul>
         </div>
-        <button type="button" class="selector">English <span aria-hidden="true">▾</span></button>
       </div>
     </div>
   </div>
@@ -112,91 +93,71 @@ const year = 2026;
 
 <style>
   .site-footer {
-    background: #fff;
+    background: var(--color-bg-alt);
     color: var(--color-text-muted);
-    padding: 26px 0 24px;
     border-top: 1px solid var(--color-border);
   }
-  .footer-top {
+
+  .footer-menu {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--color-border);
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 34px;
+    padding: 26px 0 30px;
   }
-  .legal-inline {
+  .footer-col { min-width: 0; }
+  .footer-col summary {
     list-style: none;
-    display: flex;
-    gap: 28px;
-    margin: 0;
-    padding: 0;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--color-dark-900);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    white-space: nowrap;
   }
-  .legal-inline a:hover { color: var(--color-primary); }
-  .follow { display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--color-dark-900); }
-  .socials { display: flex; gap: 10px; }
+  .footer-col summary::-webkit-details-marker { display: none; }
+  .footer-col summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 1.8px solid currentColor;
+    border-bottom: 1.8px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.18s ease;
+  }
+  .footer-col[open] summary::after { transform: translateY(1px) rotate(225deg); }
+  .footer-col summary:hover { color: var(--color-primary-700); }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+  }
+  .footer-col li { margin-bottom: 11px; }
+  .footer-col a {
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+  .footer-col a:hover { color: var(--color-primary); }
+
+  .socials { display: flex; gap: 10px; margin-top: 10px; }
   .social {
     width: 34px; height: 34px;
     display: grid; place-items: center;
     border-radius: 9px;
     border: 1px solid var(--color-border);
+    background: #fff;
     color: var(--color-text-muted);
   }
   .social:hover { color: var(--color-primary); border-color: var(--color-primary); }
 
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 32px;
-    padding: 38px 0;
-  }
-  .footer-col h3 {
-    color: var(--color-dark-900);
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 18px;
-  }
-  .footer-col ul { list-style: none; margin: 0; padding: 0; }
-  .footer-col li { margin-bottom: 12px; }
-  .footer-col a { font-size: 14px; color: var(--color-text-muted); }
-  .footer-col a:hover { color: var(--color-primary); }
-  .legal-heading { margin-top: 26px; }
-
-  .subscribe-form {
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-    max-width: 240px;
-  }
-  .subscribe-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px 12px;
-    border: 0;
-    font-family: inherit;
-    font-size: 13px;
-    color: var(--color-text);
-  }
-  .subscribe-form input:focus { outline: none; }
-  .subscribe-form button {
-    border: 0;
-    background: none;
-    padding: 10px 14px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--color-dark-900);
-    cursor: pointer;
-  }
-  .subscribe-form button:hover { color: var(--color-primary); }
-
   .footer-bottom {
-    padding-top: 22px;
+    padding: 20px 0 24px;
     border-top: 1px solid var(--color-border);
     display: flex;
     justify-content: space-between;
@@ -208,7 +169,8 @@ const year = 2026;
   }
   .footer-bottom p { margin: 0; }
   .footer-brand { display: flex; align-items: center; gap: 14px; }
-  .footer-logo { height: 28px; width: auto; display: block; }
+  .footer-logo { height: 26px; width: auto; display: block; }
+
   .selectors { display: flex; gap: 12px; }
   .selector {
     border: 1px solid var(--color-border);
@@ -234,7 +196,7 @@ const year = 2026;
     padding: 6px;
     position: absolute;
     bottom: calc(100% + 6px);
-    left: 0;
+    right: 0;
     min-width: 100%;
     background: #fff;
     border: 1px solid var(--color-border);
@@ -260,13 +222,22 @@ const year = 2026;
   .selector-menu button:hover { background: var(--color-bg, #f4f6fb); color: var(--color-primary); }
   .selector-menu button[aria-selected='true'] { font-weight: 700; color: var(--color-primary); }
 
-  @media (max-width: 1024px) {
-    .footer-grid { grid-template-columns: 1fr 1fr 1fr; row-gap: 32px; }
-  }
-  @media (max-width: 600px) {
-    .footer-top { flex-direction: column; align-items: flex-start; }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
-    .footer-col { min-width: 0; }
+  @media (max-width: 900px) {
+    .footer-menu {
+      display: block;
+      padding: 8px 0 16px;
+    }
+    .footer-col {
+      display: block;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .footer-col summary {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 2px;
+      white-space: normal;
+    }
+    .footer-col ul { padding-bottom: 10px; }
     .footer-bottom { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -306,4 +277,16 @@ const year = 2026;
       if (e.key === 'Escape') close();
     });
   }
+
+  // Desktop: only one footer column open at a time, matching the competitor's
+  // single-panel behaviour. Mobile keeps native multi-open accordion.
+  const cols = document.querySelectorAll<HTMLDetailsElement>('.footer-col');
+  cols.forEach((col) => {
+    col.addEventListener('toggle', () => {
+      if (!col.open || window.matchMedia('(max-width: 900px)').matches) return;
+      cols.forEach((other) => {
+        if (other !== col) other.open = false;
+      });
+    });
+  });
 </script>

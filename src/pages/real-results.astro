@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import {
+  employerTestimonials,
+  workerTestimonials,
+  proofPoints,
+} from '../data/testimonials';
+---
+
+<BaseLayout
+  title="Real Results | Linkage VA Hub"
+  description="Named, verifiable feedback from Linkage clients and from the Filipino specialists who work through us. No anonymous or invented reviews."
+>
+  <!-- HERO -->
+  <section class="rr-hero">
+    <div class="container">
+      <h1>Real results from <span class="h-accent">real, named people</span></h1>
+      <p class="rr-sub">
+        Every quote below is attributed to a named person and taken verbatim from a
+        Linkage or eSystems Management property. We do not publish anonymous reviews,
+        stock photography testimonials, or invented statistics.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROOF BAND -->
+  <section class="rr-proof">
+    <div class="container-wide">
+      <dl class="proof-grid">
+        {proofPoints.map((p) => (
+          <div>
+            <dt>{p.value}</dt>
+            <dd>{p.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <section class="section rr-tabs-section">
+    <div class="container-wide">
+      <div class="rr-tabs" role="tablist" aria-label="Whose results to show">
+        <button
+          class="rr-tab is-active"
+          role="tab"
+          id="tab-employer"
+          aria-controls="panel-employer"
+          aria-selected="true"
+          data-rr-tab="employer"
+        >
+          <Icon name="briefcase" size={18} /> Employers
+        </button>
+        <button
+          class="rr-tab"
+          role="tab"
+          id="tab-worker"
+          aria-controls="panel-worker"
+          aria-selected="false"
+          data-rr-tab="worker"
+        >
+          <Icon name="headset" size={18} /> Workers
+        </button>
+      </div>
+
+      <!-- EMPLOYER PANEL -->
+      <div class="rr-panel" id="panel-employer" role="tabpanel" aria-labelledby="tab-employer">
+        <ul class="rr-grid">
+          {employerTestimonials.map((t) => (
+            <li class="rr-card">
+              <span class="rr-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote>{t.quote}</blockquote>
+              <footer>
+                <strong>{t.name}</strong>
+                {t.role && <span class="rr-role">{t.role}</span>}
+                <span class="rr-service">{t.service}</span>
+              </footer>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Honest note. Remove this block once VA-hiring testimonials land in
+             src/data/testimonials.ts. -->
+        <aside class="rr-note">
+          <span class="rr-note-ico"><Icon name="info" size={20} /></span>
+          <div>
+            <strong>About these quotes</strong>
+            <p>
+              These are genuine Linkage client testimonials, but they describe our web
+              development and marketing work rather than a VA placement. We would rather
+              label them accurately than reframe them as something they are not. Hired a
+              Linkage VA? <a href="/business-intake">Tell us how it went</a> — we would
+              like to publish it here.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- WORKER PANEL -->
+      <div class="rr-panel" id="panel-worker" role="tabpanel" aria-labelledby="tab-worker" hidden>
+        <ul class="rr-grid">
+          {workerTestimonials.map((t) => (
+            <li class="rr-card">
+              <span class="rr-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote>{t.quote}</blockquote>
+              <footer>
+                <strong>{t.name}</strong>
+                {t.role && <span class="rr-role">{t.role}</span>}
+                <span class="rr-service">{t.service}</span>
+              </footer>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEE FOR YOURSELF -->
+  <section class="section rr-browse section-centered">
+    <div class="container">
+      <h2>The best proof is the roster itself</h2>
+      <p class="section-lede">
+        Rather than take our word for it, read the actual profiles. Every VA on Linkage
+        writes their own bio, lists verified skills, and carries certifications you can
+        check independently.
+      </p>
+      <div class="rr-browse-cta">
+        <a class="btn btn-primary btn-lg" href="/find-a-virtual-assistant">Browse all talent</a>
+        <a class="btn btn-outline btn-lg" href="/verify">Verify a certificate</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="rr-final">
+    <div class="container">
+      <h2>Ready to add somebody to your team?</h2>
+      <p>Posting is free. You only pay 5% when you approve finished work.</p>
+      <div class="rr-final-actions">
+        <a class="btn btn-primary btn-lg" href="/post-a-job">Post a job</a>
+        <a class="btn btn-accent btn-lg" href="/find-a-job">Find jobs</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rr-hero {
+    padding: 76px 0 60px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, var(--color-bg) 100%);
+  }
+  .rr-sub {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 18px;
+    color: var(--color-text-muted);
+  }
+
+  .rr-proof { background: var(--color-dark-900); padding: 48px 0; }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin: 0;
+  }
+  .proof-grid dt {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .proof-grid dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .rr-tabs-section { background: #fff; }
+  .rr-tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 44px;
+    flex-wrap: wrap;
+  }
+  .rr-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    background: var(--color-bg);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-pill);
+    padding: 12px 26px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .rr-tab:hover { color: var(--color-primary); }
+  .rr-tab.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+
+  .rr-panel[hidden] { display: none; }
+
+  .rr-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+  }
+  .rr-card {
+    position: relative;
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .rr-quote-mark {
+    position: absolute;
+    top: 10px;
+    right: 26px;
+    font-size: 68px;
+    line-height: 1;
+    color: var(--color-primary);
+    opacity: 0.16;
+    font-family: Georgia, serif;
+  }
+  .rr-card blockquote {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.62;
+    color: var(--color-text);
+    flex: 1;
+    position: relative;
+  }
+  .rr-card footer { display: flex; flex-direction: column; gap: 3px; }
+  .rr-card strong { font-size: 16px; color: var(--color-dark-900); }
+  .rr-role { font-size: 14px; color: var(--color-text-muted); }
+  .rr-service {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .rr-note {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 30px;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .rr-note-ico { color: var(--color-primary); flex: none; display: inline-flex; }
+  .rr-note strong { display: block; color: var(--color-dark-900); margin-bottom: 6px; }
+  .rr-note p { margin: 0; font-size: 15px; color: var(--color-text-muted); }
+  .rr-note a { color: var(--color-primary); font-weight: 600; text-decoration: underline; }
+
+  .rr-browse { background: var(--color-bg); }
+  .rr-browse-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+
+  .rr-final {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 80px 0;
+    text-align: center;
+  }
+  .rr-final h2 { color: #fff; margin-bottom: 12px; }
+  .rr-final p { color: rgba(255, 255, 255, 0.86); font-size: 17px; margin: 0 auto 32px; }
+  .rr-final-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .rr-final .btn-primary { background: #fff; color: var(--color-primary); }
+  .rr-final .btn-primary:hover { background: #eaf3fa; }
+
+  @media (max-width: 900px) {
+    .proof-grid { grid-template-columns: 1fr 1fr; }
+    .rr-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .rr-hero { padding: 48px 0 40px; }
+    .proof-grid dt { font-size: 30px; }
+    .rr-browse-cta .btn, .rr-final-actions .btn { width: 100%; }
+  }
+</style>
+
+<script>
+  // Tab switch. Panels are both present in the DOM so every quote stays
+  // crawlable; only visibility toggles.
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-rr-tab]');
+  const panels = {
+    employer: document.getElementById('panel-employer'),
+    worker: document.getElementById('panel-worker'),
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.rrTab as 'employer' | 'worker';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      (Object.keys(panels) as Array<'employer' | 'worker'>).forEach((k) => {
+        const panel = panels[k];
+        if (panel) panel.hidden = k !== key;
+      });
+    });
+  });
+</script>

@@ -1,13 +1,9 @@
 ---
-import { navItems } from '../data/nav';
+import { navItems, APP_SIGN_IN, APP_SIGN_UP } from '../data/nav';
 import Icon from './Icon.astro';
 
-// Top-level order is intentional; only the dropdown items are alphabetized (MUR-805).
-const navGroups = navItems.map((group) =>
-  group.children
-    ? { ...group, children: [...group.children].sort((a, b) => a.label.localeCompare(b.label)) }
-    : group
-);
+// Order is authored, not sorted: the employer path comes first everywhere.
+const navGroups = navItems;
 ---
 
 <header class="site-header">
@@ -29,12 +25,14 @@ const navGroups = navItems.map((group) =>
           navGroups.map((group) => (
             group.children ? (
               <li class="nav-item">
-                <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+                {/* A real link, not a disclosure button: the dropdown opens on
+                    hover/focus-within, and activating it goes to the full page. */}
+                <a class="nav-trigger" href={group.href}>
                   {group.label}
                   <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
                     <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                </button>
+                </a>
                 <div class="dropdown">
                   <ul>
                     {group.children.map((it) => (
@@ -59,12 +57,10 @@ const navGroups = navItems.map((group) =>
     </nav>
 
     <div class="header-actions">
-      <a class="signin-link" href="/sign-in">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        Sign In
-      </a>
-      <a class="btn btn-primary btn-sm" href="/post-a-job">Post A Job</a>
-      <a class="btn btn-outline btn-sm" href="/find-a-job">Find A Job</a>
+      <a class="btn btn-primary btn-sm" href="/post-a-job">Post a Job</a>
+      <a class="btn btn-accent btn-sm" href="/find-a-job">Find Jobs</a>
+      <a class="auth-link" href={APP_SIGN_IN}>Log In</a>
+      <a class="auth-link auth-link-strong" href={APP_SIGN_UP}>Sign Up</a>
     </div>
 
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -100,9 +96,12 @@ const navGroups = navItems.map((group) =>
         ))
       }
       <li class="m-actions">
-        <a class="btn btn-ghost btn-block" href="/sign-in">Sign In</a>
-        <a class="btn btn-primary btn-block" href="/post-a-job">Post A Job</a>
-        <a class="btn btn-outline btn-block" href="/find-a-job">Find A Job</a>
+        <a class="btn btn-primary btn-block" href="/post-a-job">Post a Job</a>
+        <a class="btn btn-accent btn-block" href="/find-a-job">Find Jobs</a>
+        <div class="m-auth">
+          <a class="btn btn-ghost" href={APP_SIGN_IN}>Log In</a>
+          <a class="btn btn-outline" href={APP_SIGN_UP}>Sign Up</a>
+        </div>
       </li>
     </ul>
   </div>
@@ -163,7 +162,7 @@ const navGroups = navItems.map((group) =>
   }
   .nav-trigger svg { transition: transform 0.2s ease; }
   .nav-item:hover .nav-trigger,
-  .nav-trigger[aria-expanded='true'] { color: var(--color-primary); }
+  .nav-item:focus-within .nav-trigger { color: var(--color-primary); }
   .nav-item:hover .nav-trigger svg { transform: rotate(180deg); }
   .nav-link {
     display: inline-flex; align-items: center; gap: 6px;
@@ -225,15 +224,27 @@ const navGroups = navItems.map((group) =>
     align-items: center;
     gap: 12px;
   }
-  .signin-link {
+  /* Sized to a 44px-tall hit area rather than the 22px the text alone gives,
+     so these clear the WCAG 2.5.8 minimum target size. */
+  .auth-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    min-height: 44px;
+    padding-inline: 8px;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
     color: var(--color-dark-900);
+    white-space: nowrap;
   }
-  .signin-link:hover { color: var(--color-primary); }
+  .auth-link:hover { color: var(--color-primary); }
+  .auth-link-strong { color: var(--color-primary); }
+  /* Divider between the action pills and the plain auth links. */
+  .header-actions .auth-link:first-of-type {
+    margin-left: 4px;
+    padding-left: 18px;
+    border-left: 1px solid var(--color-border);
+  }
 
   .menu-toggle {
     display: none;
@@ -303,6 +314,8 @@ const navGroups = navItems.map((group) =>
     gap: 12px;
     padding-top: 18px;
   }
+  .m-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .m-auth .btn { width: 100%; }
 
   @media (max-width: 1100px) {
     .primary-nav, .header-actions { display: none; }

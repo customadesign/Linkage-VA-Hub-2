@@ -10,85 +10,87 @@ export interface NavItem {
   children?: NavChild[];
 }
 
-// Top-level nav with the 5 dropdown menus (see design/components/dropdown-*.png).
-// Child links point at their eventual routes (built across the 7-issue series).
+// Auth lives on the platform app, not on this marketing site.
+export const APP_SIGN_IN = 'https://app.linkage.ph/sign-in';
+export const APP_SIGN_UP = 'https://app.linkage.ph/sign-up';
+
+// Deliberately small: three text items plus the two action pills. Everything
+// else that used to sit in the four mega-menus now lives in the footer
+// (see footerColumns), which keeps it reachable and crawlable.
 export const navItems: NavItem[] = [
   {
-    label: 'Hire Talent',
+    label: 'How It Works',
+    href: '/how-it-works',
     children: [
-      { label: 'Browse Talent', href: '/find-a-virtual-assistant', icon: 'users' },
-      { label: 'How Hiring Works', href: '/employer', icon: 'clipboard' },
-      { label: 'Business Intake', href: '/business-intake', icon: 'briefcase' },
-    ],
-  },
-  {
-    label: 'Training',
-    children: [
-      { label: 'Training Overview', href: '/start-training', icon: 'presentation' },
-      { label: 'Course Catalog', href: '/course-catalog', icon: 'book' },
-      { label: 'Certification', href: '/verify', icon: 'certificate' },
-      { label: 'Start Training', href: '/start-training', icon: 'play' },
-    ],
-  },
-  {
-    label: 'Find Work',
-    children: [
-      { label: "For VA's", href: '/job-seekers', icon: 'headset' },
-      { label: 'Apply as a VA', href: '/apply-as-va', icon: 'monitor' },
-      { label: 'Career Path', href: '/job-seekers', icon: 'steps' },
-      { label: 'Certification Profile', href: '/va-profile/va-5179/certificate/', icon: 'badge' },
-    ],
-  },
-  {
-    label: 'Why Linkage',
-    children: [
-      { label: 'Cross-Border Payments', href: '/payments', icon: 'globe' },
-      { label: 'Community', href: '/employer', icon: 'community' },
-      { label: 'About', href: '/about', icon: 'info' },
-      { label: 'Blockchain-Backed Records', href: '/verify', icon: 'blocks' },
-      { label: 'Resources', href: '/employer', icon: 'folder' },
+      { label: 'For Employers', href: '/how-it-works#employers', icon: 'briefcase' },
+      { label: 'For VAs', href: '/how-it-works#vas', icon: 'headset' },
+      { label: 'How Payment Works', href: '/how-it-works#payment', icon: 'wallet' },
     ],
   },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Real Results', href: '/real-results' },
 ];
+
+// Skills below are real values taken from src/data/vas.ts, so every link
+// returns actual profiles on /find-a-virtual-assistant?q=<skill>.
+const skillLink = (label: string) => ({
+  label,
+  href: `/find-a-virtual-assistant?q=${encodeURIComponent(label)}`,
+});
 
 export const footerColumns = [
   {
-    heading: 'Navigation',
+    heading: 'Employers',
     links: [
-      { label: 'Hire Talent', href: '/find-a-virtual-assistant' },
-      { label: 'Training', href: '/start-training' },
-      { label: 'Find Work', href: '/find-a-job' },
-      { label: 'Why Linkage', href: '/employer' },
+      { label: 'How It Works', href: '/how-it-works#employers' },
+      { label: 'Post a Job', href: '/post-a-job' },
+      { label: 'Browse Talent', href: '/find-a-virtual-assistant' },
       { label: 'Pricing', href: '/pricing' },
+      { label: 'Real Results', href: '/real-results' },
+      { label: 'Business Intake', href: '/business-intake' },
     ],
   },
   {
-    heading: 'Marketplace',
+    heading: 'Workers',
     links: [
-      { label: 'Enter Marketplace', href: '/find-a-virtual-assistant' },
-      { label: 'Cross-Border Payments', href: '/payments' },
-      { label: 'For Businesses', href: '/employer' },
-      { label: 'For VAs', href: '/job-seekers' },
-      { label: 'Marketplace Preview', href: '/find-a-virtual-assistant' },
+      { label: 'How It Works', href: '/how-it-works#vas' },
+      { label: 'Find a Job', href: '/find-a-job' },
+      { label: 'Apply as a VA', href: '/apply-as-va' },
+      { label: 'Career Path', href: '/job-seekers' },
+      { label: 'Certification Profile', href: '/va-profile/va-5179/certificate/' },
     ],
   },
   {
-    heading: 'Training',
+    heading: 'Training & Certification',
     links: [
       { label: 'Training Overview', href: '/start-training' },
       { label: 'Course Catalog', href: '/course-catalog' },
-      { label: 'Certification', href: '/verify' },
       { label: 'Start Training', href: '/start-training' },
+      { label: 'Verify a Certificate', href: '/verify' },
     ],
   },
   {
-    heading: 'Community',
+    heading: 'Talent by Skill',
     links: [
-      { label: 'Mission', href: '/employer' },
+      skillLink('Calendar Management'),
+      skillLink('Inbox Management'),
+      skillLink('Data Entry'),
+      skillLink('GoHighLevel'),
+      skillLink('Email Support'),
+      skillLink('Adobe Photoshop'),
+      skillLink('Canva'),
+      skillLink('HubSpot'),
+      skillLink('Social Media Scheduling'),
+      { label: 'Browse All Talent', href: '/find-a-virtual-assistant' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
       { label: 'About', href: '/about' },
-      { label: 'Resources', href: '/employer' },
-      { label: 'Contact', href: '/employer' },
+      { label: 'Cross-Border Payments', href: '/payments' },
+      { label: 'For Businesses', href: '/employer' },
+      { label: 'Contact', href: '/business-intake' },
     ],
   },
 ];

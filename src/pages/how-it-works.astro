@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { steps, notAnAgency } from '../data/home';
+
+// The VA-side mirror of the employer flow. Kept local to this page because it
+// is the only place the jobseeker journey is described end-to-end.
+const vaSteps = [
+  {
+    icon: 'monitor',
+    title: 'Create your profile',
+    body: 'Apply as a VA and build a profile that shows real work: your skills, your background, and what you want to be hired for.',
+  },
+  {
+    icon: 'certificate',
+    title: 'Get certified',
+    body: 'Take the skills assessments in the course catalog. A verified certificate sits on your profile so employers can check your ability instead of guessing.',
+  },
+  {
+    icon: 'search',
+    title: 'Apply, or get found',
+    body: 'Apply to open roles, or let employers find you through skill search. There is no fee to apply and no cut taken from your rate.',
+  },
+  {
+    icon: 'coins',
+    title: 'Get paid on approval',
+    body: 'The employer funds escrow before you start, so you can see the money is committed. When your work is approved, it releases to you.',
+  },
+];
+
+const paymentFlow = [
+  {
+    num: 1,
+    title: 'Employer funds escrow',
+    body: 'Before work begins, the employer deposits the agreed amount into escrow. Both sides can see the money is real and committed.',
+  },
+  {
+    num: 2,
+    title: 'Work happens on-platform',
+    body: 'Time logs, messages, and deliverables live in one place, so there is a documented record if anyone ever needs it.',
+  },
+  {
+    num: 3,
+    title: 'Employer approves, funds release',
+    body: 'Nothing moves until the employer approves. On release, the VA is paid and Linkage takes a flat 5% of the transaction — the only fee, ever.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What does it cost to post a job or browse talent?',
+    a: 'Nothing. Posting, browsing, messaging, time tracking, and job management are all free. The only charge is 5% of a transaction, taken when funds release.',
+  },
+  {
+    q: 'Do you mark up the VA’s rate?',
+    a: 'No. The rate you agree with your VA is the rate they earn. Linkage does not sit between you and your hire, and does not take a cut of their wage.',
+  },
+  {
+    q: 'Do I have to sign a contract or commit to a minimum?',
+    a: 'No contracts, no term limits, no minimum spend, and no subscription. Hire full-time, part-time, or for a single project.',
+  },
+  {
+    q: 'How do I know a VA can actually do the work?',
+    a: 'Every profile is verified, and VAs can complete skills assessments that produce a certificate you can check on the /verify page before you hire.',
+  },
+  {
+    q: 'What if the work is not delivered?',
+    a: 'Funds stay in escrow until you approve. If the work is not delivered, the money has not left escrow, and disputes are resolved item by item with the full record attached.',
+  },
+];
+---
+
+<BaseLayout
+  title="How It Works | Linkage VA Hub"
+  description="How hiring on Linkage works for employers and for VAs: post free, browse verified profiles, interview your way, and pay through escrow with a flat 5% fee charged only on approval."
+>
+  <!-- HERO -->
+  <section class="hiw-hero">
+    <div class="container">
+      <h1>Hire direct. <span class="h-accent">Pay on approval.</span></h1>
+      <p class="hiw-sub">
+        Linkage is not an agency and not a recruiter. It is a marketplace where you find
+        Filipino talent yourself, agree terms directly, and pay through escrow so nobody
+        has to take anybody on trust.
+      </p>
+      <div class="hiw-tabs">
+        <a class="btn btn-primary" href="#employers">I want to hire</a>
+        <a class="btn btn-outline" href="#vas">I want to work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOYERS -->
+  <section class="section" id="employers">
+    <div class="container-wide">
+      <div class="section-centered">
+        <span class="hiw-eyebrow"><Icon name="briefcase" size={16} /> For employers</span>
+        <h2>Four steps to a hire</h2>
+        <p class="section-lede">
+          You control every stage. We do not pick the person for you and we never stand
+          between you and your staff.
+        </p>
+      </div>
+      <ol class="hiw-steps">
+        {steps.map((step, i) => (
+          <li class="hiw-step">
+            <span class="hiw-num">{i + 1}</span>
+            <div>
+              <span class="hiw-ico"><Icon name={step.icon} size={26} /></span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="hiw-cta">
+        <a class="btn btn-primary btn-lg" href="/post-a-job">Post a job — free</a>
+        <a class="btn btn-outline btn-lg" href="/find-a-virtual-assistant">Browse talent</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NO LIST -->
+  <section class="section hiw-nolist">
+    <div class="container section-centered">
+      <h2>{notAnAgency.heading}</h2>
+      <ul class="no-list">
+        {notAnAgency.items.map((i) => (
+          <li><span class="no-mark" aria-hidden="true">&times;</span>{i}</li>
+        ))}
+      </ul>
+      <p class="hiw-kicker">{notAnAgency.kicker}</p>
+    </div>
+  </section>
+
+  <!-- VAs -->
+  <section class="section" id="vas">
+    <div class="container-wide">
+      <div class="section-centered">
+        <span class="hiw-eyebrow"><Icon name="headset" size={16} /> For virtual assistants</span>
+        <h2>How to get hired on Linkage</h2>
+        <p class="section-lede">
+          Free to join, free to apply, and no percentage taken out of what you earn.
+        </p>
+      </div>
+      <ol class="hiw-steps">
+        {vaSteps.map((step, i) => (
+          <li class="hiw-step">
+            <span class="hiw-num">{i + 1}</span>
+            <div>
+              <span class="hiw-ico"><Icon name={step.icon} size={26} /></span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="hiw-cta">
+        <a class="btn btn-accent btn-lg" href="/apply-as-va">Apply as a VA</a>
+        <a class="btn btn-outline btn-lg" href="/find-a-job">Find jobs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section class="section hiw-payment" id="payment">
+    <div class="container-wide">
+      <div class="section-centered">
+        <span class="hiw-eyebrow hiw-eyebrow-light"><Icon name="lock" size={16} /> How payment works</span>
+        <h2>Your money sits in escrow until you approve</h2>
+        <p class="section-lede">
+          Paying somebody 8,000 miles away is the part that makes people hesitate. This is
+          how Linkage removes that risk for both sides.
+        </p>
+      </div>
+      <ol class="pay-steps">
+        {paymentFlow.map((s) => (
+          <li class="pay-step">
+            <span class="pay-num">{s.num}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="hiw-cta">
+        <a class="btn btn-primary btn-lg" href="/payments">See how cross-border payments work</a>
+        <a class="btn btn-outline btn-lg" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section hiw-faq">
+    <div class="container">
+      <div class="section-centered">
+        <h2>Common questions</h2>
+      </div>
+      <ul class="faq-list">
+        {faqs.map((f) => (
+          <li>
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hiw-hero {
+    padding: 76px 0 68px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, var(--color-bg) 100%);
+  }
+  .hiw-sub {
+    max-width: 660px;
+    margin: 0 auto 32px;
+    font-size: 18px;
+    color: var(--color-text-muted);
+  }
+  .hiw-tabs { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .hiw-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: var(--radius-pill);
+    padding: 7px 16px;
+    margin-bottom: 18px;
+  }
+  .hiw-eyebrow-light { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+  .hiw-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin: 44px 0 0;
+    padding: 0;
+  }
+  .hiw-step {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    position: relative;
+  }
+  .hiw-num {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-primary-soft);
+  }
+  .hiw-ico { color: var(--color-primary); display: inline-flex; margin-bottom: 14px; }
+  .hiw-step h3 { font-size: 18px; margin-bottom: 8px; }
+  .hiw-step p { font-size: 15px; color: var(--color-text-muted); margin: 0; }
+
+  .hiw-cta {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 44px;
+  }
+
+  /* No-list */
+  .hiw-nolist { background: var(--color-bg); }
+  .no-list {
+    list-style: none;
+    margin: 30px auto;
+    padding: 0;
+    max-width: 520px;
+    text-align: left;
+  }
+  .no-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 17px;
+    color: var(--color-text-muted);
+    margin-bottom: 14px;
+  }
+  .no-mark { color: var(--color-accent); font-weight: 800; font-size: 19px; line-height: 1.35; flex: none; }
+  .hiw-kicker { font-size: 20px; font-weight: 700; color: var(--color-dark-900); margin: 0; }
+
+  /* Payment */
+  .hiw-payment { background: var(--color-dark-900); }
+  .hiw-payment h2 { color: #fff; }
+  .hiw-payment .section-lede { color: rgba(255, 255, 255, 0.74); }
+  .pay-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 44px 0 0;
+    padding: 0;
+  }
+  .pay-step {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+  }
+  .pay-num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .pay-step h3 { color: #fff; font-size: 18px; margin-bottom: 8px; }
+  .pay-step p { color: rgba(255, 255, 255, 0.74); font-size: 15px; margin: 0; }
+  .hiw-payment .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+  .hiw-payment .btn-outline:hover { background: #fff; color: var(--color-dark-900); }
+
+  /* FAQ */
+  .hiw-faq { background: #fff; }
+  .faq-list { list-style: none; margin: 40px 0 0; padding: 0; }
+  .faq-list li { border-bottom: 1px solid var(--color-border); }
+  .faq-list summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 40px 20px 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-dark-900);
+    position: relative;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: '+';
+    position: absolute;
+    right: 6px;
+    top: 18px;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-primary);
+  }
+  .faq-list details[open] summary::after { content: '\2013'; }
+  .faq-list p {
+    margin: 0;
+    padding: 0 40px 22px 0;
+    font-size: 16px;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .hiw-steps { grid-template-columns: 1fr 1fr; }
+    .pay-steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .hiw-hero { padding: 48px 0 44px; }
+    .hiw-steps { grid-template-columns: 1fr; }
+    .hiw-cta .btn, .hiw-tabs .btn { width: 100%; }
+  }
+</style>

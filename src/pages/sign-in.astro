@@ -1,295 +1,54 @@
 ---
+// Auth moved to the platform app (app.linkage.ph). This route stays alive so
+// existing inbound links and bookmarks land somewhere useful instead of 404ing.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import MarketplaceCta from '../components/MarketplaceCta.astro';
-import FormValidator from '../components/FormValidator.astro';
-
-const accountTypes = [
-  {
-    value: 'jobseeker',
-    icon: 'briefcase',
-    title: 'Jobseekers',
-    features: ['Find Jobs', 'Nominated to Filipinos', 'Contact Employers', 'Apply for Home-Based Jobs'],
-  },
-  {
-    value: 'employer',
-    icon: 'users',
-    title: 'Employers',
-    features: ['Post Jobs', 'Bookmark Candidates', 'Contact Workers', 'Hire Virtual Staff'],
-  },
-];
-
-const pathCards = [
-  { icon: 'badge', title: 'Apply For VA Jobs', href: '/apply-as-va' },
-  { icon: 'store', title: 'VA Services Offered', href: '/find-a-virtual-assistant' },
-  { icon: 'monitor', title: 'Work From Home As VA', href: '/start-training' },
-  { icon: 'users', title: 'Hire A VA Online', href: '/post-a-job' },
-];
+import { APP_SIGN_IN, APP_SIGN_UP } from '../data/nav';
 ---
 
 <BaseLayout
-  title="Sign In / Sign Up — Linkage VA Hub"
-  description="Create your Linkage account as a jobseeker or employer, or sign in to your existing account."
+  title="Sign In | Linkage VA Hub"
+  description="Signing in to Linkage happens on the Linkage app at app.linkage.ph."
 >
-  <section class="signup-hero">
+  <!-- Inline so the redirect fires before the page paints; the markup below is
+       the no-JS fallback. -->
+  <script is:inline>
+    window.location.replace('https://app.linkage.ph/sign-in');
+  </script>
+
+  <section class="redirect">
     <div class="container">
-      <p class="eyebrow">Start Your Career</p>
-      <h1>Sign Up Now!</h1>
-
-      <form class="account-form" data-validate data-success="#signin-success">
-        <fieldset class="account-grid" data-required-group>
-          <legend class="sr-only">Choose your account type</legend>
-          {
-            accountTypes.map((t) => (
-              <label class="account-card">
-                <input type="radio" name="accountType" value={t.value} />
-                <span class="radio-dot" aria-hidden="true" />
-                <span class="account-head">
-                  <span class="account-ico"><Icon name={t.icon} size={22} /></span>
-                  <span class="account-title">{t.title}</span>
-                </span>
-                <span class="account-features">
-                  {t.features.map((f) => (
-                    <span class="feat">
-                      <Icon name="check" size={16} />
-                      {f}
-                    </span>
-                  ))}
-                </span>
-              </label>
-            ))
-          }
-        </fieldset>
-        <p class="group-error">Please choose an account type to continue.</p>
-
-        <button type="submit" class="btn btn-primary create-btn">Create an Account</button>
-
-        <p class="have-account">
-          Already have a Linkage.ph Account? <a href="/sign-in">Sign In</a>
-        </p>
-      </form>
-
-      <div class="form-success" id="signin-success">
-        <span class="ok-mark"><Icon name="check" size={28} /></span>
-        <h2>Account created!</h2>
-        <p>Welcome to Linkage. Check your email to verify your account and get started.</p>
-        <a class="btn btn-primary" href="/">Go to Dashboard</a>
+      <h1>Taking you to the Linkage app</h1>
+      <p>
+        Signing in happens at app.linkage.ph. If you are not redirected
+        automatically, use a button below.
+      </p>
+      <div class="redirect-actions">
+        <a class="btn btn-primary btn-lg" href={APP_SIGN_IN}>Log in</a>
+        <a class="btn btn-outline btn-lg" href={APP_SIGN_UP}>Create an account</a>
       </div>
+      <p class="redirect-back"><a href="/">Back to the Linkage home page</a></p>
     </div>
   </section>
-
-  <section class="how-section">
-    <div class="container how-inner">
-      <div class="how-art">
-        <img
-          src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=70"
-          alt="A team of virtual assistants collaborating at their workstations"
-          width="900"
-          height="600"
-          loading="lazy"
-        />
-      </div>
-      <div class="how-copy">
-        <h2>See How It Works So You Can Do It Yourself</h2>
-        <p>
-          Choose from <strong>Our Database Of 100,000+</strong> Filipino Workers. You'll Hire
-          Them Like Freelancers / Contractors And Pay Them Direct.
-        </p>
-        <div class="how-actions">
-          <a class="btn btn-outline" href="/find-a-job">Find A Job</a>
-          <a class="btn btn-primary" href="/post-a-job">Post A Job</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="paths-section">
-    <div class="container">
-      <p class="eyebrow center">How to</p>
-      <h2 class="paths-title">Find A Part-Time / Full-Time</h2>
-      <p class="paths-sub">Remote VA Services In The Philippines</p>
-
-      <div class="paths-grid">
-        {
-          pathCards.map((c) => (
-            <a class="path-card" href={c.href}>
-              <span class="path-ico"><Icon name={c.icon} size={30} /></span>
-              <span class="path-title">{c.title}</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <MarketplaceCta />
-  <FormValidator />
 </BaseLayout>
 
-<script>
-  // Highlight the selected account card.
-  document.querySelectorAll<HTMLInputElement>('input[name="accountType"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      document.querySelectorAll('.account-card').forEach((c) => c.classList.remove('selected'));
-      radio.closest('.account-card')?.classList.add('selected');
-    });
-  });
-</script>
-
 <style>
-  .signup-hero {
-    background: var(--color-section);
-    padding: 56px 0 64px;
+  .redirect {
+    padding: 110px 0 130px;
     text-align: center;
   }
-  .eyebrow {
-    color: var(--color-primary);
-    font-weight: 700;
-    font-size: 14px;
-    margin: 0 0 6px;
-  }
-  .eyebrow.center { text-align: center; }
-  .signup-hero h1 { font-size: clamp(28px, 3.4vw, 38px); color: var(--color-heading); margin-bottom: 32px; }
-
-  .account-form { max-width: 760px; margin: 0 auto; }
-  .account-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    border: 0;
-    margin: 0;
-    padding: 0;
-  }
-  .account-card {
-    position: relative;
-    text-align: left;
-    background: #fff;
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 22px 22px 20px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .account-card:hover { border-color: var(--color-primary); }
-  .account-card.selected {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(13, 114, 185, 0.12);
-  }
-  .account-card input { position: absolute; opacity: 0; pointer-events: none; }
-  .radio-dot {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 20px;
-    height: 20px;
-    border: 2px solid var(--color-border);
-    border-radius: 50%;
-    transition: border-color 0.15s ease;
-  }
-  .account-card.selected .radio-dot {
-    border-color: var(--color-primary);
-    background:
-      radial-gradient(circle, var(--color-primary) 0 5px, transparent 6px);
-  }
-  .account-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .account-ico {
-    width: 42px; height: 42px;
-    border-radius: 10px;
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
-    display: grid; place-items: center;
-    flex: none;
-  }
-  .account-title { font-size: 18px; font-weight: 700; color: var(--color-dark-900); }
-  .account-features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 16px;
-  }
-  .feat {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13.5px;
+  .redirect p {
+    max-width: 480px;
+    margin: 0 auto 32px;
+    font-size: 17px;
     color: var(--color-text-muted);
   }
-  .feat :global(svg) { color: var(--color-success); flex: none; }
+  .redirect-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .redirect-back { margin-top: 34px; font-size: 15px; }
+  .redirect-back a { color: var(--color-primary); font-weight: 600; }
+  .redirect-back a:hover { text-decoration: underline; }
 
-  .group-error {
-    display: none;
-    color: #e23b3b;
-    font-size: 13px;
-    margin: 12px 0 0;
-  }
-  [data-required-group].invalid + .group-error { display: block; }
-
-  .create-btn { margin: 28px auto 0; min-width: 220px; }
-  .have-account { margin: 18px 0 0; font-size: 15px; color: var(--color-text-muted); }
-  .have-account a { color: var(--color-primary); font-weight: 700; }
-
-  .how-section { padding: 72px 0; background: #fff; }
-  .how-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: center;
-  }
-  .how-art img {
-    width: 100%;
-    height: 100%;
-    max-height: 360px;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-  }
-  .how-copy h2 { font-size: clamp(24px, 2.6vw, 32px); color: var(--color-heading); margin-bottom: 16px; }
-  .how-copy p { color: var(--color-text-muted); font-size: 16px; max-width: 460px; }
-  .how-copy strong { color: var(--color-primary); }
-  .how-actions { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
-
-  .paths-section { padding: 8px 0 80px; background: #fff; }
-  .paths-title { text-align: center; font-size: clamp(24px, 2.8vw, 32px); color: var(--color-heading); margin-bottom: 6px; }
-  .paths-sub { text-align: center; color: var(--color-text-muted); margin: 0 0 40px; }
-  .paths-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-  }
-  .path-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    text-align: center;
-    padding: 34px 20px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: #fff;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  }
-  .path-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card);
-    border-color: transparent;
-  }
-  .path-ico {
-    width: 64px; height: 64px;
-    border-radius: 16px;
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
-    display: grid; place-items: center;
-  }
-  .path-title { font-weight: 700; font-size: 16px; color: var(--color-dark-900); }
-
-  @media (max-width: 860px) {
-    .how-inner { grid-template-columns: 1fr; gap: 32px; }
-    .how-art { order: 2; }
-    .paths-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 600px) {
-    .account-grid { grid-template-columns: 1fr; }
-    .account-features { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 480px) {
-    .paths-grid { grid-template-columns: 1fr; }
+  @media (max-width: 680px) {
+    .redirect { padding: 70px 0 80px; }
+    .redirect-actions .btn { width: 100%; }
   }
 </style>
