@@ -4,6 +4,13 @@ import MarketplaceCta from '../../components/MarketplaceCta.astro';
 import { jobListings, getJobListing, similarJobs } from '../../data/marketplace';
 import CompanyLogo from '../../components/CompanyLogo.astro';
 import { logoFor } from '../../data/companyLogos';
+import { appAuthUrl, SAVED_JOBS_PATH } from '../../data/nav';
+
+// Saving is a real feature, but it lives in the platform app against real job
+// records — these listings are samples. So the button is an honest sign-in
+// handoff that lands the visitor on their saved list, not a local fake.
+const saveHref = appAuthUrl('sign-in', SAVED_JOBS_PATH);
+const applyHref = appAuthUrl('sign-up');
 
 export function getStaticPaths() {
   return jobListings.map((job) => ({ params: { slug: job.slug } }));
@@ -65,11 +72,11 @@ const details = [
           </div>
         </div>
         <div class="job-hero-actions">
-          <button type="button" class="btn btn-outline btn-sm">
+          <a class="btn btn-outline btn-sm" href={saveHref} title="Sign in to save jobs to your profile">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
             Save
-          </button>
-          <a class="btn btn-primary" href="https://app.linkage.ph/sign-up">Apply Now</a>
+          </a>
+          <a class="btn btn-primary" href={applyHref}>Apply Now</a>
         </div>
       </div>
 
@@ -166,8 +173,8 @@ const details = [
             <span style={`width:${job.applicantsPercent}%`}></span>
           </div>
           <p class="spots">{job.spotsNote}</p>
-          <a class="btn btn-primary btn-block" href="https://app.linkage.ph/sign-up">Apply Now</a>
-          <button type="button" class="btn btn-ghost btn-block">Save Job</button>
+          <a class="btn btn-primary btn-block" href={applyHref}>Apply Now</a>
+          <a class="btn btn-ghost btn-block" href={saveHref}>Sign In to Save</a>
         </div>
 
         <div class="panel side-card">

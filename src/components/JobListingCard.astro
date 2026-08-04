@@ -2,6 +2,7 @@
 import type { JobListing } from '../data/marketplace';
 import CompanyLogo from './CompanyLogo.astro';
 import { logoFor } from '../data/companyLogos';
+import { appAuthUrl, SAVED_JOBS_PATH } from '../data/nav';
 
 interface Props {
   job: JobListing;
@@ -56,9 +57,14 @@ const salaryNum = /\/?\s*hr|hour/i.test(job.salary) ? salaryTop * 160 : salaryTo
       <p class="job-company">{job.company} <span class="dot">•</span> {job.companyType}</p>
     </div>
     <div class="job-tools">
-      <button type="button" class="icon-btn" aria-label="Save job">
+      <a
+        class="icon-btn"
+        href={appAuthUrl('sign-in', SAVED_JOBS_PATH)}
+        aria-label="Sign in to save this job to your profile"
+        title="Sign in to save"
+      >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
-      </button>
+      </a>
       <button type="button" class="icon-btn" aria-label="Share job">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.1 11l7.8-4M8.1 13l7.8 4"/></svg>
       </button>

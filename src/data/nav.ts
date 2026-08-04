@@ -14,6 +14,23 @@ export interface NavItem {
 export const APP_SIGN_IN = 'https://app.linkage.ph/sign-in';
 export const APP_SIGN_UP = 'https://app.linkage.ph/sign-up';
 
+/**
+ * Builds an auth link that carries where the visitor should land once they are
+ * signed in — e.g. Save Job on a listing sends them to their saved list.
+ *
+ * `next` must be an in-app path, never an absolute URL: the app validates it
+ * server-side and silently falls back to the role's home page if it isn't one,
+ * so a bad value here degrades to "signed in on the dashboard" rather than
+ * breaking. Keep both sides in sync (see src/lib/safeRedirect.ts in the app).
+ */
+export function appAuthUrl(kind: 'sign-in' | 'sign-up', next?: string): string {
+  const base = kind === 'sign-in' ? APP_SIGN_IN : APP_SIGN_UP;
+  return next ? `${base}?next=${encodeURIComponent(next)}` : base;
+}
+
+/** Where a "save this for later" action sends a visitor who isn't signed in. */
+export const SAVED_JOBS_PATH = '/va/jobs/saved';
+
 // Deliberately small: three text items plus the two action pills. Everything
 // else that used to sit in the four mega-menus now lives in the footer
 // (see footerColumns), which keeps it reachable and crawlable.
